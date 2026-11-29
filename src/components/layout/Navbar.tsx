@@ -57,23 +57,23 @@ export const Navbar: React.FC = () => {
         : 'bg-white/95 backdrop-blur-md border-b border-slate-200/60'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-[72px]">
+        <div className="flex items-center justify-between h-[80px]">
 
           {/* ── Official Local Logo Asset (Zero External WP Hotlink Dependency) ── */}
           <Link href="/" className="flex items-center gap-3 shrink-0">
             {!logoError ? (
               <div
-                className="relative w-[182px] h-[36px] overflow-hidden flex items-center"
+                className="relative w-[195px] h-[42px] sm:w-[240px] sm:h-[52px] overflow-hidden flex items-center"
               >
                 <Image
                   src="/assets/logo.webp"
                   alt="SwayamUrja Renewable Energy Pvt. Ltd."
-                  width={182}
-                  height={36}
+                  width={240}
+                  height={52}
                   style={{
                     objectFit: 'contain',
-                    width: '182px',
-                    height: '36px',
+                    width: '100%',
+                    height: '100%',
                     display: 'block',
                   }}
                   priority

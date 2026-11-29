@@ -49,6 +49,49 @@ export interface CMSTestimonial {
   savingsText: string;
   commentEn: string;
   commentMr: string;
+  avatar?: string;
+}
+
+export interface CMSServiceItem {
+  id: string;
+  enabled: boolean;
+  iconKey: string;
+  titleEn: string;
+  titleMr: string;
+  descEn: string;
+  descMr: string;
+  highlightEn: string;
+  highlightMr: string;
+  bgImage: string;
+}
+
+export interface CMSFaqItem {
+  id: string;
+  category: 'residential' | 'ci' | 'netmetering' | 'bess_om';
+  qEn: string;
+  qMr: string;
+  aEn: string;
+  aMr: string;
+}
+
+export interface CMSDownloadDoc {
+  id: string;
+  titleEn: string;
+  titleMr: string;
+  descEn: string;
+  descMr: string;
+  meta: string;
+  href: string;
+  fileName: string;
+}
+
+export interface ConsultationPopupSettings {
+  enabled: boolean;
+  delaySeconds: number;
+  titleEn: string;
+  titleMr: string;
+  subtitleEn: string;
+  subtitleMr: string;
 }
 
 export interface CMSArticle {
@@ -174,6 +217,10 @@ export interface SiteContent {
   testimonials: CMSTestimonial[];
   articles: CMSArticle[];
   openJobs: CMSJob[];
+  services?: CMSServiceItem[];
+  faqs?: CMSFaqItem[];
+  downloads?: CMSDownloadDoc[];
+  consultationPopup?: ConsultationPopupSettings;
   videoSection?: VideoSectionContent;
   layoutSections?: HomepageSection[];
 }

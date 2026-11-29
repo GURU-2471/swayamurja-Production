@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { isAuthenticatedAdmin, isAuthenticatedSuperAdmin } from '@/lib/auth';
 
-const ALLOWED_FOLDERS = new Set(['clients', 'team', 'projects', 'video', 'general']);
+const ALLOWED_FOLDERS = new Set(['clients', 'team', 'projects', 'video', 'downloads', 'general']);
 
 const IMAGE_MIME_TO_EXT: Record<string, string[]> = {
   'image/jpeg': ['.jpg', '.jpeg'],
@@ -17,7 +17,12 @@ const VIDEO_MIME_TO_EXT: Record<string, string[]> = {
   'video/webm': ['.webm'],
 };
 
+const PDF_MIME_TO_EXT: Record<string, string[]> = {
+  'application/pdf': ['.pdf'],
+};
+
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
+const MAX_PDF_BYTES = 20 * 1024 * 1024; // 20 MB
 const MAX_VIDEO_BYTES = 50 * 1024 * 1024; // 50 MB
 
 /**
@@ -50,6 +55,9 @@ function hasValidMagicBytes(buf: Buffer, mimeType: string): boolean {
   if (mimeType === 'video/webm') {
     return buf[0] === 0x1a && buf[1] === 0x45 && buf[2] === 0xdf && buf[3] === 0xa3;
   }
+  if (mimeType === 'application/pdf') {
+    return buf.subarray(0, 5).toString('ascii') === '%PDF-';
+  }
   return false;
 }
 
@@ -77,10 +85,11 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'Invalid upload destination folder.' }, { status: 400 });
     }
 
-    // 3. Determine image vs video rules
+    // 3. Determine image vs video vs pdf rules
     const mimeType = (file.type || '').toLowerCase();
     const ext = path.extname(file.name || '').toLowerCase();
     const isVideo = safeFolder === 'video' || mimeType.startsWith('video/');
+    const isPdf = safeFolder === 'downloads' || mimeType === 'application/pdf';
 
     if (isVideo) {
       if (!isAuthenticatedSuperAdmin(req)) {
@@ -99,6 +108,20 @@ export async function POST(req: NextRequest) {
       if (file.size > MAX_VIDEO_BYTES) {
         return NextResponse.json(
           { success: false, error: 'Video exceeds maximum allowed size of 50 MB.' },
+          { status: 413 }
+        );
+      }
+    } else if (isPdf) {
+      const allowedExts = PDF_MIME_TO_EXT[mimeType];
+      if (!allowedExts || !allowedExts.includes(ext)) {
+        return NextResponse.json(
+          { success: false, error: 'Unsupported document format. Only PDF files are permitted.' },
+          { status: 400 }
+        );
+      }
+      if (file.size > MAX_PDF_BYTES) {
+        return NextResponse.json(
+          { success: false, error: 'PDF exceeds maximum allowed size of 20 MB.' },
           { status: 413 }
         );
       }

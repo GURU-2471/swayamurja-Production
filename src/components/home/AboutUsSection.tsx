@@ -32,6 +32,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { AboutUsContent, CMSTeamMember } from '@/lib/types';
+import { DEFAULT_DOWNLOADS } from '@/lib/cms-extended-defaults';
 import {
   CEO_DOSSIER,
   EMPANELMENTS,
@@ -1095,26 +1096,10 @@ export const AboutUsSection: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {[
-              {
-                titleEn: 'Company Profile',
-                titleMr: 'कंपनी प्रोफाइल (२८ पाने)',
-                descEn: 'Complete 28-page corporate profile covering EPC, Wind & Solar Advisory, BESS, empanelments & 610+ project portfolio.',
-                descMr: 'EPC, पवन व सौर सल्लागार, BESS, शासकीय मान्यता आणि ६१०+ प्रकल्पांचा संपूर्ण २८-पानी अहवाल.',
-                meta: 'PDF · 28 Pages',
-                href: '/downloads/SwayamUrja-Company-Profile.pdf',
-                fileName: 'SwayamUrja-Company-Profile.pdf',
-              },
-              {
-                titleEn: 'Company Brochure',
-                titleMr: 'कंपनी ब्रोशर (माहितीपुस्तिका)',
-                descEn: 'Quick-reference corporate brochure highlighting MITRA values, core solar EPC services, and key industrial clients.',
-                descMr: 'MITRA मूल्ये, प्रमुख सोलर EPC सेवा आणि नामवंत औद्योगिक ग्राहकांची संक्षिप्त माहितीपुस्तिका.',
-                meta: 'PDF · 2 Pages',
-                href: '/downloads/SwayamUrja-Brochure.pdf',
-                fileName: 'SwayamUrja-Brochure.pdf',
-              },
-            ].map((doc) => (
+            {(content?.downloads && content.downloads.length > 0
+              ? content.downloads
+              : DEFAULT_DOWNLOADS
+            ).map((doc) => (
               <div
                 key={doc.fileName}
                 className="rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-emerald-300 p-6 transition-colors flex flex-col justify-between gap-5"

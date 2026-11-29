@@ -16,6 +16,7 @@ import {
   CMSTeamMember,
   AboutUsContent 
 } from '@/lib/types';
+import { CmsExtendedManager } from '@/components/admin/CmsExtendedManager';
 import { 
   ShieldCheck, 
   Search, 
@@ -69,7 +70,7 @@ export default function AdminPage() {
   const [authError, setAuthError] = useState('');
 
   // Active Navigation Tab
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'leads' | 'clients' | 'about' | 'projects' | 'articles' | 'testimonials' | 'jobs' | 'stats' | 'tariffs' | 'contact' | 'theme'>('dashboard');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'leads' | 'clients' | 'about' | 'projects' | 'articles' | 'testimonials' | 'jobs' | 'extended' | 'stats' | 'tariffs' | 'contact' | 'theme'>('dashboard');
 
   // Theme Studio State
   const [themeForm, setThemeForm] = useState<SiteTheme>(DEFAULT_THEME);
@@ -1094,7 +1095,25 @@ export default function AdminPage() {
             </span>
           </button>
 
-                    <button
+          <button
+            type="button"
+            onClick={() => setActiveTab('extended')}
+            className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl font-bold text-sm transition-colors cursor-pointer ${
+              activeTab === 'extended'
+                ? 'bg-emerald-800 text-white shadow-md'
+                : 'bg-white text-slate-700 hover:bg-slate-50 border border-slate-200'
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <Zap className="w-4 h-4" />
+              <span>Services, FAQs &amp; PDFs</span>
+            </div>
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">
+              NEW
+            </span>
+          </button>
+
+          <button
             type="button"
             onClick={() => setActiveTab('clients')}
             className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl font-bold text-sm transition-colors cursor-pointer ${
@@ -2161,6 +2180,27 @@ export default function AdminPage() {
                   </div>
                 ))}
               </div>
+            </div>
+          )}
+
+          {/* ============================================================== */}
+          {/* TAB: SERVICES, FAQs, PDF DOWNLOADS & 30s POPUP CRUD             */}
+          {/* ============================================================== */}
+          {activeTab === 'extended' && cmsContent && (
+            <div className="space-y-4">
+              <div>
+                <h2 className="text-xl font-extrabold text-slate-900 font-['Outfit']">
+                  EPC Services, FAQs, PDF Downloads &amp; Popup Studio
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Toggle EV Charging Stations, manage EPC cards, Homepage FAQs, Company Profile/Brochure PDFs, and the 30s Consultation Popup.
+                </p>
+              </div>
+              <CmsExtendedManager
+                cmsContent={cmsContent}
+                saveCmsChanges={saveCmsChanges}
+                variant="light"
+              />
             </div>
           )}
 
@@ -3596,6 +3636,43 @@ export default function AdminPage() {
                   onChange={(e) => setTestimonialForm({ ...testimonialForm, systemSize: e.target.value })}
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold"
                 />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  Customer Profile Photo (Optional — Leave blank for default avatar)
+                </label>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    placeholder="/uploads/general/customer.jpg (optional)"
+                    value={testimonialForm.avatar || ''}
+                    onChange={(e) => setTestimonialForm({ ...testimonialForm, avatar: e.target.value })}
+                    className="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                  />
+                  <label className="shrink-0 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">
+                    Upload
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const f = e.target.files?.[0];
+                        if (!f) return;
+                        const fd = new FormData();
+                        fd.append('file', f);
+                        fd.append('folder', 'general');
+                        const res = await fetch('/api/upload', { method: 'POST', body: fd });
+                        const d = await res.json();
+                        if (d.success && d.url) {
+                          setTestimonialForm((prev) => ({ ...prev, avatar: d.url }));
+                        } else {
+                          alert(d.error || 'Avatar upload failed');
+                        }
+                      }}
+                    />
+                  </label>
+                </div>
               </div>
 
               <div className="sm:col-span-2">

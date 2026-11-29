@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { CmsExtendedManager } from '@/components/admin/CmsExtendedManager';
 import {
   ShieldAlert,
   Users,
@@ -2139,13 +2140,33 @@ export default function SuperAdminPage() {
 
         {/* TAB 5: VISITOR CONTENT OVERVIEW */}
         {activeTab === 'content' && (
-          <div className="space-y-6">
+          <div className="space-y-8">
             <div>
               <h2 className="text-base font-bold text-white">Visitor Content CRUD Modules</h2>
               <p className="text-xs text-slate-400">
                 All published content is accessible to both SwayamUrja staff and Super Admin.
               </p>
             </div>
+
+            {cmsContent && (
+              <CmsExtendedManager
+                cmsContent={cmsContent}
+                variant="dark"
+                saveCmsChanges={async (updated) => {
+                  const res = await fetch('/api/content', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(updated),
+                  });
+                  const d = await res.json();
+                  if (d.success) {
+                    setCmsContent(d.data || updated);
+                  } else {
+                    alert(d.error || 'Failed to save changes.');
+                  }
+                }}
+              />
+            )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">

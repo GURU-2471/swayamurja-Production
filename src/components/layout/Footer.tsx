@@ -40,16 +40,16 @@ export const Footer: React.FC = () => {
               aria-label="SwayamUrja Renewable Energy Pvt. Ltd."
             >
               {!logoError ? (
-                <div className="bg-white/95 px-3.5 py-2 rounded-xl border border-white/10 inline-flex items-center">
+                <div className="bg-white px-4 py-2.5 rounded-xl border border-white/15 inline-flex items-center shadow-sm">
                   <Image
                     src="/assets/logo.webp"
                     alt="SwayamUrja Renewable Energy Pvt. Ltd."
-                    width={182}
-                    height={36}
+                    width={248}
+                    height={52}
                     style={{
                       objectFit: 'contain',
-                      width: '182px',
-                      height: '36px',
+                      width: '248px',
+                      height: '52px',
                       display: 'block',
                     }}
                     unoptimized

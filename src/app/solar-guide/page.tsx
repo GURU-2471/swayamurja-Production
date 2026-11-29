@@ -39,7 +39,45 @@ export default function SolarGuidePage() {
     content?.blogLinkedInUrl ||
     'https://www.linkedin.com/company/swayamurja-renewable-energy-pvt-ltd/';
 
-  const filteredGuides = SOLAR_GUIDES.filter((guide) => {
+  // Merge CMS-managed articles from Admin Blog CRUD into /solar-guide seamlessly
+  const mapCmsCategory = (raw: string): Exclude<GuideCategoryId, 'all'> => {
+    const c = (raw || '').toLowerCase();
+    if (c.includes('subsidy') || c.includes('surya')) return 'pm-surya-ghar';
+    if (c.includes('meter') || c.includes('msedcl') || c.includes('policy')) return 'net-metering';
+    if (c.includes('commercial') || c.includes('industrial') || c.includes('c&i')) return 'ci-solar';
+    if (c.includes('bess') || c.includes('battery') || c.includes('hybrid')) return 'bess-hybrid';
+    if (c.includes('o&m') || c.includes('audit') || c.includes('maint')) return 'om-audits';
+    return 'pricing-roi';
+  };
+
+  const cmsGuides: SolarGuideArticle[] = (content?.articles || []).map((art) => ({
+    slug: `cms-${art.id}`,
+    category: mapCmsCategory(art.category),
+    readTimeEn: art.readTime || '4 min read',
+    readTimeMr: art.readTime || '४ मिनिटे वाचन',
+    updatedEn: art.publishDate || '2026',
+    updatedMr: art.publishDate || '२०२६',
+    coverImage: art.image || '/uploads/projects/24k-kolte-patil-pune-60kw.jpg',
+    titleEn: art.titleEn,
+    titleMr: art.titleMr || art.titleEn,
+    summaryEn: art.excerptEn,
+    summaryMr: art.excerptMr || art.excerptEn,
+    takeawaysEn: [art.excerptEn],
+    takeawaysMr: [art.excerptMr || art.excerptEn],
+    sections: [
+      {
+        id: 'overview',
+        headingEn: 'Detailed Overview',
+        headingMr: 'सविस्तर माहिती',
+        bodyEn: art.contentEn || art.excerptEn,
+        bodyMr: art.contentMr || art.contentEn || art.excerptMr,
+      },
+    ],
+  }));
+
+  const allGuides: SolarGuideArticle[] = [...SOLAR_GUIDES, ...cmsGuides];
+
+  const filteredGuides = allGuides.filter((guide) => {
     const matchesCat = activeCategory === 'all' || guide.category === activeCategory;
     if (!matchesCat) return false;
     if (!searchQuery.trim()) return true;

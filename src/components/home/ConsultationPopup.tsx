@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
 import { useContent } from '@/context/ContentContext';
+import { DEFAULT_CONSULTATION_POPUP } from '@/lib/cms-extended-defaults';
 import { X, CheckCircle2, ShieldCheck, PhoneCall, Loader2 } from 'lucide-react';
 
 const BILL_RANGES = [
@@ -30,13 +31,17 @@ export const ConsultationPopup: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  // Show once per homepage load after 30 seconds
+  const popupCfg = content?.consultationPopup || DEFAULT_CONSULTATION_POPUP;
+
+  // Show once per homepage load after configured delay (default 30 seconds)
   useEffect(() => {
+    if (popupCfg.enabled === false) return;
+    const ms = Math.max(3, Number(popupCfg.delaySeconds) || 30) * 1000;
     const timer = setTimeout(() => {
       setOpen(true);
-    }, 30_000);
+    }, ms);
     return () => clearTimeout(timer);
-  }, []);
+  }, [popupCfg.enabled, popupCfg.delaySeconds]);
 
   // Close on Escape key
   useEffect(() => {
@@ -198,20 +203,10 @@ export const ConsultationPopup: React.FC = () => {
                   id="consultation-popup-title"
                   className="text-xl sm:text-2xl font-bold text-slate-900 font-['Outfit'] leading-tight"
                 >
-                  {isMr ? (
-                    <>
-                      मोफत सोलर सल्ला व <span className="text-emerald-700">₹७८,००० पर्यंत अनुदान</span>
-                    </>
-                  ) : (
-                    <>
-                      Save up to <span className="text-emerald-700">₹78,000</span> with PM Surya Ghar
-                    </>
-                  )}
+                  {isMr ? popupCfg.titleMr : popupCfg.titleEn}
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600">
-                  {isMr
-                    ? 'घरे, गृहनिर्माण संस्था व व्यावसायिक प्रकल्पांसाठी मोफत साईट सर्वेक्षण बुक करा.'
-                    : 'Book a free solar consultation & site survey for Residential, Society & Commercial roofs.'}
+                  {isMr ? popupCfg.subtitleMr : popupCfg.subtitleEn}
                 </p>
               </div>
 
