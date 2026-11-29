@@ -170,7 +170,7 @@ export const Navbar: React.FC = () => {
               href="/solar-guide"
               aria-current={pathname === '/solar-guide' ? 'page' : undefined}
               className={`py-1 hover:text-emerald-700 transition-colors duration-200 ${
-                pathname === '/solar-guide' ? 'text-emerald-700 font-bold border-b-2 border-emerald-600' : ''
+                pathname === '/solar-guide' ? 'text-emerald-700 font-bold' : ''
               }`}
             >
               {isMr ? 'सोलर गाईड' : 'Solar Guide'}

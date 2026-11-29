@@ -71,7 +71,7 @@ const SERVICES: ServiceItem[] = [
       'जमीन संपादन, शासकीय परवानग्या, सिव्हिल व HT/LT पायाभूत सुविधांसह संकल्पनेपासून कार्यान्वित करण्यापर्यंत ग्राउंड-माउंटेड सोलर पार्क.',
     highlightEn: 'Turnkey Utility EPC',
     highlightMr: 'टर्नकी युटिलिटी EPC',
-    bgImage: '/uploads/projects/13mw-utility-solar.jpg',
+    bgImage: '/uploads/video/13mw-solar-plant-poster.webp',
   },
   {
     id: 'hybrid',
@@ -127,7 +127,7 @@ const SERVICES: ServiceItem[] = [
       'पवन, सौर आणि कृषी प्रकल्पांसाठी अचूक हवाई सर्वेक्षण, थर्मल हॉटस्पॉट तपासणी, सावली विश्लेषण आणि GIS मॅपिंग.',
     highlightEn: 'Aerial & Thermal GIS',
     highlightMr: 'हवाई व थर्मल GIS',
-    bgImage: '/uploads/projects/13mw-utility-solar.jpg',
+    bgImage: '/uploads/video/13mw-solar-plant-poster.webp',
   },
   {
     id: 'energy-audits',
@@ -215,18 +215,18 @@ export const ServicesSection: React.FC = () => {
                 key={item.id}
                 className="group relative rounded-2xl overflow-hidden border border-slate-200 hover:border-emerald-400 shadow-sm hover:shadow-xl transition-[box-shadow,border-color] duration-200 flex flex-col min-h-[280px] bg-slate-900"
               >
-                {/* Background Portfolio Image + High-Contrast Scrim */}
+                {/* Background Portfolio Image + Balanced Scrim */}
                 <Image
                   src={item.bgImage}
                   alt={isMr ? item.titleMr : item.titleEn}
                   fill
-                  className="object-cover object-center opacity-40 group-hover:opacity-50 transition-opacity duration-300"
+                  className="object-cover object-center opacity-80 group-hover:opacity-90 transition-opacity duration-300"
                   unoptimized
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/85 to-slate-900/70 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/55 to-slate-900/30 pointer-events-none" />
 
                 {/* Card Content */}
-                <div className="relative z-10 p-6 flex flex-col flex-1 text-white">
+                <div className="relative z-10 p-6 flex flex-col flex-1 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">
                   <div className="flex items-start justify-between gap-3 mb-4">
                     <div className="w-11 h-11 rounded-xl bg-emerald-600/90 text-white flex items-center justify-center shrink-0 border border-emerald-400/30">
                       <Icon className="w-5 h-5" />

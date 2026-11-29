@@ -1084,17 +1084,17 @@ export const AboutUsSection: React.FC = () => {
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-['Outfit']">
               {isMr
-                ? 'कंपनी प्रोफाइल, ब्रोशर आणि माहितीपत्रक (PDF)'
-                : 'Company Profile, Brochure & Pamphlets'}
+                ? 'कंपनी प्रोफाइल आणि ब्रोशर (PDF)'
+                : 'Company Profile & Brochure'}
             </h2>
             <p className="text-sm text-slate-600 mt-2">
               {isMr
                 ? 'आमची संपूर्ण ओळख, प्रकल्प पोर्टफोलिओ आणि सेवा माहिती ऑनलाइन पहा किंवा थेट PDF डाउनलोड करा.'
-                : 'View online or download our official corporate profile, service brochure, and residential solar pamphlet.'}
+                : 'View online or download our official corporate profile and service brochure.'}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {[
               {
                 titleEn: 'Company Profile',
@@ -1113,15 +1113,6 @@ export const AboutUsSection: React.FC = () => {
                 meta: 'PDF · 2 Pages',
                 href: '/downloads/SwayamUrja-Brochure.pdf',
                 fileName: 'SwayamUrja-Brochure.pdf',
-              },
-              {
-                titleEn: 'Solar Information Pamphlet',
-                titleMr: 'सोलर माहितीपत्रक (पॅम्फलेट)',
-                descEn: 'Handy 1-page summary flyer for residential & commercial solar inquiries, benefits, and contact details.',
-                descMr: 'निवासी व व्यावसायिक सोलर प्रकल्पांचे फायदे आणि संपर्क तपशील देणारे उपयुक्त १-पानी माहितीपत्रक.',
-                meta: 'PDF · 1 Page',
-                href: '/downloads/SwayamUrja-Pamphlet.pdf',
-                fileName: 'SwayamUrja-Pamphlet.pdf',
               },
             ].map((doc) => (
               <div
