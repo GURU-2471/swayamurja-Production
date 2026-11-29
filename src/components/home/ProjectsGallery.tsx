@@ -42,7 +42,7 @@ export const ProjectsGallery: React.FC = () => {
         <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12">
           {[
             { id: 'all', label: isMr ? 'सर्व प्रकल्प' : 'All Projects' },
-            { id: 'utility', label: isMr ? '१३ MW युटिलिटी' : '13 MW Utility Scale' },
+            { id: 'utility', label: isMr ? 'जमिनीवरील सोलर पार्क' : 'Ground-Mounted Solar Park' },
             { id: 'commercial', label: isMr ? 'औद्योगिक व व्यावसायिक' : 'Commercial & Industrial' },
             { id: 'residential', label: isMr ? 'निवासी रूफटॉप' : 'Residential Rooftop' },
             { id: 'agri', label: isMr ? 'कृषी-सोलर' : 'Agri-Solar' },

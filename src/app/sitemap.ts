@@ -32,6 +32,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     },
     {
+      url: `${baseUrl}/solar-guide`,
+      lastModified: currentDate,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+      alternates: {
+        languages: {
+          'en-IN': `${baseUrl}/solar-guide?lang=en`,
+          'mr-IN': `${baseUrl}/solar-guide?lang=mr`,
+        },
+      },
+    },
+    {
       url: `${baseUrl}/privacy-policy`,
       lastModified: currentDate,
       changeFrequency: 'yearly',

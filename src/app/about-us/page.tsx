@@ -104,8 +104,8 @@ export default function AboutUsPage() {
 
             <p className="text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed max-w-3xl">
               {isMr
-                ? 'स्वयम्ऊर्जा रिन्यूएबल एनर्जी प्रा. लि. ही सौर ऊर्जा, पवन ऊर्जा, बॅटरी एनर्जी स्टोरेज (BESS), ग्रीन हायड्रोजन आणि नियामक सल्लागार क्षेत्रातील संकल्पनेपासून कार्यान्वित होईपर्यंत सेवा देणारी कंपनी आहे — ७०+ स्वयम्ऊर्जा-मित्र अभियंत्यांच्या समर्पित टीमसह.'
-                : 'SwayamUrja Renewable Energy Pvt. Ltd. delivers concept-to-commissioning solutions across Solar, Wind, Battery Energy Storage (BESS), Green Hydrogen, and Regulatory Advisory — powered by 70+ SwayamUrja-MITRA specialists.'}
+                ? 'स्वयम्ऊर्जा रिन्यूएबल एनर्जी प्रा. लि. ही सौर ऊर्जा, पवन ऊर्जा, बॅटरी एनर्जी स्टोरेज (BESS), ग्रीन हायड्रोजन आणि नियामक सल्लागार क्षेत्रातील संकल्पनेपासून कार्यान्वित होईपर्यंत सेवा देणारी कंपनी आहे — ६५+ स्वयम्ऊर्जा-मित्र अभियंत्यांच्या समर्पित टीमसह.'
+                : 'SwayamUrja Renewable Energy Pvt. Ltd. delivers concept-to-commissioning solutions across Solar, Wind, Battery Energy Storage (BESS), Green Hydrogen, and Regulatory Advisory — powered by 65+ SwayamUrja-MITRA specialists.'}
             </p>
           </div>
 
@@ -174,7 +174,13 @@ export default function AboutUsPage() {
               href="#about-team"
               className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/20"
             >
-              {isMr ? '७०+ आमची टीम ↓' : '70+ Team ↓'}
+              {isMr ? '६५+ आमची टीम ↓' : '65+ Team ↓'}
+            </a>
+            <a
+              href="#about-downloads"
+              className="px-3.5 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 transition-colors border border-amber-400/30"
+            >
+              {isMr ? 'प्रोफाइल व ब्रोशर (PDF) ↓' : 'Profile & Brochures ↓'}
             </a>
           </div>
         </div>

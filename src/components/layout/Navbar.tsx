@@ -47,6 +47,7 @@ export const Navbar: React.FC = () => {
     { href: '/about-us#about-focus', label: isMr ? 'प्रमुख कार्यक्षेत्र' : 'Core Focus' },
     { href: '/about-us#about-values', label: isMr ? 'मूल्ये (MITRA)' : 'Core Values (MITRA)' },
     { href: '/about-us#about-team', label: isMr ? 'आमची टीम' : 'Our Team' },
+    { href: '/about-us#about-downloads', label: isMr ? 'कंपनी प्रोफाइल व ब्रोशर' : 'Company Profile & Brochures' },
   ];
 
   return (
@@ -164,7 +165,18 @@ export const Navbar: React.FC = () => {
               {isMr ? 'प्रकल्प' : 'Projects'}
             </Link>
 
-            {/* 4. Blogs (Redirects dynamically to LinkedIn in a new tab) */}
+            {/* 4. Solar Guide (Dedicated Knowledge Hub) */}
+            <Link
+              href="/solar-guide"
+              aria-current={pathname === '/solar-guide' ? 'page' : undefined}
+              className={`py-1 hover:text-emerald-700 transition-colors duration-200 ${
+                pathname === '/solar-guide' ? 'text-emerald-700 font-bold border-b-2 border-emerald-600' : ''
+              }`}
+            >
+              {isMr ? 'सोलर गाईड' : 'Solar Guide'}
+            </Link>
+
+            {/* 5. Blogs (Redirects dynamically to LinkedIn in a new tab) */}
             <a
               href={blogUrl}
               target="_blank"
@@ -330,6 +342,14 @@ export const Navbar: React.FC = () => {
             className="flex items-center py-3 text-[15px] font-semibold text-slate-700 hover:text-amber-600 border-b border-slate-50"
           >
             {isMr ? 'प्रकल्प' : 'Projects'}
+          </Link>
+
+          <Link
+            href="/solar-guide"
+            onClick={() => setMobileOpen(false)}
+            className="flex items-center py-3 text-[15px] font-semibold text-slate-700 hover:text-amber-600 border-b border-slate-50"
+          >
+            {isMr ? 'सोलर गाईड (Solar Guide)' : 'Solar Guide'}
           </Link>
 
           <a

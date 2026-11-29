@@ -13,7 +13,7 @@ if (!fs.existsSync(OUT_DIR)) {
 fs.writeFileSync(path.join(OUT_DIR, '.nojekyll'), '');
 
 const ASSET_PREFIX_RE = new RegExp(
-  `(["'\`(])\\/(?!${BASE_PATH.slice(1)}\\/)(uploads|assets|images|favicon|apple-touch-icon)`,
+  `(["'\`(])\\/(?!${BASE_PATH.slice(1)}\\/)(uploads|assets|images|downloads|favicon|apple-touch-icon)`,
   'g'
 );
 

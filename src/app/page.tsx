@@ -12,8 +12,10 @@ import { MaharashtraMap } from '@/components/home/MaharashtraMap';
 import { SchemesSection } from '@/components/home/SchemesSection';
 import { ProjectsGallery } from '@/components/home/ProjectsGallery';
 import { TestimonialsSection } from '@/components/home/TestimonialsSection';
+import { FaqSection } from '@/components/home/FaqSection';
 import { CareersSection } from '@/components/home/CareersSection';
 import { ContactForm } from '@/components/home/ContactForm';
+import { ConsultationPopup } from '@/components/home/ConsultationPopup';
 import { Footer } from '@/components/layout/Footer';
 import { useContent } from '@/context/ContentContext';
 import { useLanguage } from '@/context/LanguageContext';
@@ -84,11 +86,16 @@ export default function HomePage() {
       case 'clients':
         return <div key={sec.id} className="deferred-section"><ClientsSlider /></div>;
       case 'testimonials':
-        return <div key={sec.id} className="deferred-section"><TestimonialsSection /></div>;
+        return (
+          <React.Fragment key={sec.id}>
+            <div className="deferred-section"><TestimonialsSection /></div>
+            <FaqSection />
+          </React.Fragment>
+        );
       case 'careers':
-        return <div key={sec.id} className="deferred-section"><CareersSection /></div>;
+        return <CareersSection key={sec.id} />;
       case 'contact':
-        return <div key={sec.id} className="deferred-section"><ContactForm /></div>;
+        return <ContactForm key={sec.id} />;
       case 'process':
       case 'showcase':
       case 'blogs':
@@ -118,6 +125,7 @@ export default function HomePage() {
       <Navbar />
       {activeSections.map(renderSectionComponent)}
       <Footer />
+      <ConsultationPopup />
     </main>
   );
 }

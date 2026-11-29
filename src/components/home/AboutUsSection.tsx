@@ -27,6 +27,9 @@ import {
   Trophy,
   BadgeCheck,
   ArrowRight,
+  FileText,
+  Download,
+  ExternalLink,
 } from 'lucide-react';
 import { AboutUsContent, CMSTeamMember } from '@/lib/types';
 import {
@@ -42,8 +45,8 @@ import {
 const TEAM_PHOTO_SLIDES = [
   {
     src: '/uploads/team/swayamurja-mitra-team.jpg',
-    captionEn: 'SwayamUrja-MITRA 70+ Solar EPC Specialists — Engineering & Field Operations',
-    captionMr: 'स्वयम्ऊर्जा-मित्र ७०+ सोलर EPC तज्ज्ञ — अभियांत्रिकी व फिल्ड ऑपरेशन्स टीम',
+    captionEn: 'SwayamUrja-MITRA 65+ Solar EPC Specialists — Engineering & Field Operations',
+    captionMr: 'स्वयम्ऊर्जा-मित्र ६५+ सोलर EPC तज्ज्ञ — अभियांत्रिकी व फिल्ड ऑपरेशन्स टीम',
   },
   {
     src: '/uploads/team/team-slide-1.webp',
@@ -57,8 +60,8 @@ const TEAM_PHOTO_SLIDES = [
   },
   {
     src: '/uploads/team/team-slide-3.webp',
-    captionEn: 'Festive Celebration with Our Growing 70+ Professional Family',
-    captionMr: '७०+ निष्ठावान सदस्यांसह आनंददायी सण व टीम सेलिब्रेशन',
+    captionEn: 'Festive Celebration with Our Growing 65+ Professional Family',
+    captionMr: '६५+ निष्ठावान सदस्यांसह आनंददायी सण व टीम सेलिब्रेशन',
   },
 ];
 
@@ -216,10 +219,10 @@ export const AboutUsSection: React.FC = () => {
       {
         id: 'tm-4',
         name: 'SwayamUrja-MITRA Engineering Team',
-        designationEn: 'Technical Operations, Design & O&M (70+ Professionals)',
-        designationMr: 'तांत्रिक ऑपरेशन्स, डिझाईन आणि ओ अँड एम (७०+ तज्ज्ञ)',
-        bioEn: 'Cross-functional team of 70+ certified electrical engineers, PVsyst solar designers, BESS specialists, and MSEDCL grid-connectivity experts.',
-        bioMr: '७०+ प्रमाणित इलेक्ट्रिकल इंजिनिअर्स, सोलर डिझाइन, BESS आणि महावितरण ग्रीड जोडणी तज्ज्ञांची समर्पित टीम.',
+        designationEn: 'Technical Operations, Design & O&M (65+ Professionals)',
+        designationMr: 'तांत्रिक ऑपरेशन्स, डिझाईन आणि ओ अँड एम (६५+ तज्ज्ञ)',
+        bioEn: 'Cross-functional team of 65+ certified electrical engineers, PVsyst solar designers, BESS specialists, and MSEDCL grid-connectivity experts.',
+        bioMr: '६५+ प्रमाणित इलेक्ट्रिकल इंजिनिअर्स, सोलर डिझाइन, BESS आणि महावितरण ग्रीड जोडणी तज्ज्ञांची समर्पित टीम.',
         photo: '/uploads/team/swayamurja-mitra-team.jpg',
         linkedin: CEO_DOSSIER.companyLinkedIn,
         order: 4,
@@ -914,7 +917,7 @@ export const AboutUsSection: React.FC = () => {
         </div>
 
         {/* ══════════════════════════════════════════════
-            8. 70+ SWAYAMURJA-MITRA TEAM CAROUSEL & LEADERSHIP
+            8. 65+ SWAYAMURJA-MITRA TEAM CAROUSEL & LEADERSHIP
         ══════════════════════════════════════════════ */}
         <div id="about-team" className="scroll-mt-32 space-y-6">
           <div className="text-center">
@@ -927,12 +930,12 @@ export const AboutUsSection: React.FC = () => {
             </h2>
             <p className="text-sm text-slate-600 mt-2 max-w-xl mx-auto">
               {isMr
-                ? 'सौर अभियांत्रिकी, स्ट्रक्चरल डिझाइन, BESS आणि महावितरण ग्रिड जोडणीतील ७०+ तज्ज्ञ'
-                : '70+ certified solar photovoltaic designers, electrical engineers, and regulatory specialists'}
+                ? 'सौर अभियांत्रिकी, स्ट्रक्चरल डिझाइन, BESS आणि महावितरण ग्रिड जोडणीतील ६५+ तज्ज्ञ'
+                : '65+ certified solar photovoltaic designers, electrical engineers, and regulatory specialists'}
             </p>
           </div>
 
-          {/* ── Genuine SwayamUrja-MITRA 70+ Team Photo Carousel (4 Real Slides) ── */}
+          {/* ── Genuine SwayamUrja-MITRA 65+ Team Photo Carousel (4 Real Slides) ── */}
           <div
             className="relative rounded-2xl overflow-hidden border border-slate-200/90 shadow-xl bg-slate-900 text-white max-w-5xl mx-auto"
             onMouseEnter={() => setPaused(true)}
@@ -973,7 +976,7 @@ export const AboutUsSection: React.FC = () => {
                 {slideIdx + 1} / {TEAM_PHOTO_SLIDES.length}
               </div>
 
-              {/* Bottom Caption & 70+ Badge */}
+              {/* Bottom Caption & 65+ Badge */}
               <div className="absolute bottom-0 inset-x-0 p-4 sm:p-6 md:p-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 z-10">
                 <div className="space-y-1.5">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-800/90 text-emerald-300 border border-emerald-400/30 text-xs font-medium">
@@ -982,15 +985,15 @@ export const AboutUsSection: React.FC = () => {
                   </span>
                   <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white font-['Outfit']">
                     {isMr
-                      ? 'स्वयम्ऊर्जा-मित्र (SwayamUrja-MITRA) ७०+ तज्ज्ञांची समर्पित टीम'
-                      : 'Team of 70+ SwayamUrja-MITRA Solar EPC Specialists'}
+                      ? 'स्वयम्ऊर्जा-मित्र (SwayamUrja-MITRA) ६५+ तज्ज्ञांची समर्पित टीम'
+                      : 'Team of 65+ SwayamUrja-MITRA Solar EPC Specialists'}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-200 max-w-2xl leading-relaxed">
                     {isMr ? activeSlide.captionMr : activeSlide.captionEn}
                   </p>
                 </div>
                 <div className="shrink-0 flex items-center gap-3 bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/20 tabular-nums">
-                  <div className="text-2xl sm:text-3xl font-bold text-amber-400 font-['Outfit']">70+</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-amber-400 font-['Outfit']">65+</div>
                   <div className="text-xs text-slate-200 leading-tight">
                     {isMr ? (
                       <>
@@ -1064,6 +1067,102 @@ export const AboutUsSection: React.FC = () => {
                   <p className="text-xs text-slate-600 leading-relaxed pt-1">
                     {isMr ? member.bioMr : member.bioEn}
                   </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* ══════════════════════════════════════════════
+            9. COMPANY PROFILE, BROCHURE & PAMPHLETS DOWNLOADS
+        ══════════════════════════════════════════════ */}
+        <div id="about-downloads" className="scroll-mt-24 space-y-6">
+          <div className="text-center max-w-3xl mx-auto">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-medium mb-3">
+              <FileText className="w-3.5 h-3.5 text-emerald-600" />
+              <span>{isMr ? 'कंपनी साहित्य व डाउनलोड्स' : 'Company Materials & Downloads'}</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-['Outfit']">
+              {isMr
+                ? 'कंपनी प्रोफाइल, ब्रोशर आणि माहितीपत्रक (PDF)'
+                : 'Company Profile, Brochure & Pamphlets'}
+            </h2>
+            <p className="text-sm text-slate-600 mt-2">
+              {isMr
+                ? 'आमची संपूर्ण ओळख, प्रकल्प पोर्टफोलिओ आणि सेवा माहिती ऑनलाइन पहा किंवा थेट PDF डाउनलोड करा.'
+                : 'View online or download our official corporate profile, service brochure, and residential solar pamphlet.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[
+              {
+                titleEn: 'Company Profile',
+                titleMr: 'कंपनी प्रोफाइल (२८ पाने)',
+                descEn: 'Complete 28-page corporate profile covering EPC, Wind & Solar Advisory, BESS, empanelments & 610+ project portfolio.',
+                descMr: 'EPC, पवन व सौर सल्लागार, BESS, शासकीय मान्यता आणि ६१०+ प्रकल्पांचा संपूर्ण २८-पानी अहवाल.',
+                meta: 'PDF · 28 Pages',
+                href: '/downloads/SwayamUrja-Company-Profile.pdf',
+                fileName: 'SwayamUrja-Company-Profile.pdf',
+              },
+              {
+                titleEn: 'Company Brochure',
+                titleMr: 'कंपनी ब्रोशर (माहितीपुस्तिका)',
+                descEn: 'Quick-reference corporate brochure highlighting MITRA values, core solar EPC services, and key industrial clients.',
+                descMr: 'MITRA मूल्ये, प्रमुख सोलर EPC सेवा आणि नामवंत औद्योगिक ग्राहकांची संक्षिप्त माहितीपुस्तिका.',
+                meta: 'PDF · 2 Pages',
+                href: '/downloads/SwayamUrja-Brochure.pdf',
+                fileName: 'SwayamUrja-Brochure.pdf',
+              },
+              {
+                titleEn: 'Solar Information Pamphlet',
+                titleMr: 'सोलर माहितीपत्रक (पॅम्फलेट)',
+                descEn: 'Handy 1-page summary flyer for residential & commercial solar inquiries, benefits, and contact details.',
+                descMr: 'निवासी व व्यावसायिक सोलर प्रकल्पांचे फायदे आणि संपर्क तपशील देणारे उपयुक्त १-पानी माहितीपत्रक.',
+                meta: 'PDF · 1 Page',
+                href: '/downloads/SwayamUrja-Pamphlet.pdf',
+                fileName: 'SwayamUrja-Pamphlet.pdf',
+              },
+            ].map((doc) => (
+              <div
+                key={doc.fileName}
+                className="rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-emerald-300 p-6 transition-colors flex flex-col justify-between gap-5"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-10 h-10 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center shrink-0">
+                      <FileText className="w-5 h-5" />
+                    </div>
+                    <span className="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200/70 tabular-nums">
+                      {doc.meta}
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-bold text-slate-900 font-['Outfit']">
+                    {isMr ? doc.titleMr : doc.titleEn}
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    {isMr ? doc.descMr : doc.descEn}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2.5 pt-3 border-t border-slate-200/80">
+                  <a
+                    href={doc.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-semibold transition-colors"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>{isMr ? 'पहा' : 'View'}</span>
+                  </a>
+                  <a
+                    href={doc.href}
+                    download={doc.fileName}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold transition-colors"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>{isMr ? 'डाउनलोड' : 'Download'}</span>
+                  </a>
                 </div>
               </div>
             ))}

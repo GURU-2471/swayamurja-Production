@@ -22,8 +22,8 @@ export const Footer: React.FC = () => {
     'T9, A-1001, Brahma Business Park, New Kalyani Nagar, Wadgaon Sheri, Pune, Maharashtra 411014';
 
   const defaultDesc = isMr 
-    ? 'स्वयम्ऊर्जा ही महाराष्ट्रातील अग्रगण्य स्वच्छ ऊर्जा EPC कंपनी असून रूफटॉप, १३ मेगावॅट युटिलिटी सोलर, पवन आणि बॅटरी स्टोरेज प्रकल्पांमध्ये कार्यरत आहे.'
-    : 'SwayamUrja Renewable Energy Pvt. Ltd. is Maharashtra’s leading clean-tech EPC company delivering residential rooftop solar, 13 MW+ utility-scale solar plants, wind hybrid installations, and battery energy storage.';
+    ? 'स्वयम्ऊर्जा ही महाराष्ट्रातील अग्रगण्य स्वच्छ ऊर्जा EPC कंपनी असून रूफटॉप, ग्राउंड-माउंटेड सोलर पार्क, पवन आणि बॅटरी स्टोरेज प्रकल्पांमध्ये कार्यरत आहे.'
+    : 'SwayamUrja Renewable Energy Pvt. Ltd. is Maharashtra’s leading clean-tech EPC company delivering residential rooftop solar, ground-mounted solar parks, wind hybrid installations, and battery energy storage.';
 
   const companyBio = t('ft_desc') !== 'ft_desc' ? t('ft_desc') : defaultDesc;
 
@@ -78,13 +78,14 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 text-sm text-slate-400">
               <li><Link href="/about-us" className="hover:text-amber-400 transition-colors">{isMr ? 'आमच्याबद्दल' : 'About Us'}</Link></li>
+              <li><Link href="/about-us#about-downloads" className="hover:text-amber-400 transition-colors">{isMr ? 'कंपनी प्रोफाइल व ब्रोशर' : 'Company Profile & Brochures'}</Link></li>
               <li><Link href="/#calculator" className="hover:text-amber-400 transition-colors">{t('nav_calc')}</Link></li>
-              <li><Link href="/#solapur-map" className="hover:text-amber-400 transition-colors">{t('nav_utility')}</Link></li>
               <li><Link href="/#services" className="hover:text-amber-400 transition-colors">{t('nav_services')}</Link></li>
               <li><Link href="/#projects" className="hover:text-amber-400 transition-colors">{t('nav_projects')}</Link></li>
+              <li><Link href="/solar-guide" className="hover:text-amber-400 transition-colors">{isMr ? 'सोलर मार्गदर्शक (Solar Guide)' : 'Solar Guide & Articles'}</Link></li>
               <li>
                 <a href={blogUrl} target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors inline-flex items-center gap-1">
-                  <span>{isMr ? 'ब्लॉग व माहिती' : 'Solar Blog (LinkedIn)'}</span>
+                  <span>{isMr ? 'ब्लॉग (LinkedIn)' : 'Solar Blog (LinkedIn)'}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </li>
@@ -125,15 +126,21 @@ export const Footer: React.FC = () => {
               {isMr ? 'पुणे मुख्य कार्यालय' : 'Pune Headquarters'}
             </h4>
             <div className="space-y-2.5 text-sm text-slate-400">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-emerald-500 shrink-0 mt-1" />
-                <span className="leading-relaxed">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=SwayamUrja+Renewable+Energy+Brahma+Business+Park+New+Kalyani+Nagar+Wadgaon+Sheri+Pune+Maharashtra+411014"
+                target="_blank"
+                rel="noopener noreferrer"
+                title={isMr ? 'गुगल मॅप्सवर स्थान पहा' : 'Open Pune Headquarters on Google Maps'}
+                className="flex items-start gap-2.5 group hover:text-white transition-colors"
+              >
+                <MapPin className="w-4 h-4 text-emerald-500 group-hover:text-amber-400 shrink-0 mt-1 transition-colors" />
+                <span className="leading-relaxed group-hover:underline underline-offset-2">
                   {isMr 
                     ? 'टी९, ए-१००१, ब्रह्मा बिझनेस पार्क, न्यू कल्याणी नगर, वडगाव शेरी, पुणे, महाराष्ट्र ४११०१४'
                     : contactAddressEn
                   }
                 </span>
-              </div>
+              </a>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-emerald-500 shrink-0" />
                 <a href={`tel:${contactTelHref}`} className="hover:text-white">{contactPhone}</a>

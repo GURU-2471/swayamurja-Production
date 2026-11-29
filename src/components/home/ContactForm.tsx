@@ -195,12 +195,18 @@ export const ContactForm: React.FC = () => {
                   </div>
                   <div>
                     <span className="text-xs text-slate-400 block">{isMr ? 'पुणे मुख्य कार्यालय' : 'Pune Headquarters'}</span>
-                    <span className="font-semibold text-white text-xs leading-relaxed block">
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=SwayamUrja+Renewable+Energy+Brahma+Business+Park+New+Kalyani+Nagar+Wadgaon+Sheri+Pune+Maharashtra+411014"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={isMr ? 'गुगल मॅप्सवर स्थान पहा' : 'Open Pune Headquarters on Google Maps'}
+                      className="font-semibold text-white hover:text-emerald-400 transition-colors text-xs leading-relaxed block underline-offset-2 hover:underline"
+                    >
                       {isMr 
                         ? 'टी९, ए-१००१, ब्रह्मा बिझनेस पार्क, न्यू कल्याणी नगर, वडगाव शेरी, पुणे ४११०१४'
                         : contactAddressEn
                       }
-                    </span>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -339,8 +345,17 @@ export const ContactForm: React.FC = () => {
                         <option value="Commercial & Industrial (C&I)">
                           {isMr ? 'व्यावसायिक आणि औद्योगिक (C&I)' : 'Commercial & Industrial (C&I)'}
                         </option>
-                        <option value="13 MW+ Utility Scale Solar">
-                          {isMr ? '१३ MW+ युटिलिटी स्केल सोलर प्लांट' : '13 MW+ Utility Scale Plant'}
+                        <option value="Ground-Mounted Solar Park">
+                          {isMr ? 'जमिनीवरील सोलर पार्क (Ground-Mounted)' : 'Ground-Mounted Solar Park'}
+                        </option>
+                        <option value="Drone & GIS Services">
+                          {isMr ? 'ड्रोन व GIS सेवा (पवन, सौर व कृषी)' : 'Drone & GIS Services (Wind, Solar & Agri)'}
+                        </option>
+                        <option value="Energy Audits & Power Quality">
+                          {isMr ? 'एनर्जी ऑडिट व पॉवर क्वालिटी' : 'Energy Audits & Power Quality'}
+                        </option>
+                        <option value="Saur Gram Implementation">
+                          {isMr ? 'सौर ग्राम अंमलबजावणी सेवा' : 'Saur Gram Implementation Services'}
                         </option>
                         <option value="Agri-Solar (PM-KUSUM)">
                           {isMr ? 'कृषी-सोलर पंप (पीएम-कुसुम)' : 'Agri-Solar (PM-KUSUM)'}
