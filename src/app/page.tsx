@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Hero } from '@/components/home/Hero';
 import { VideoHero } from '@/components/home/VideoHero';
@@ -57,6 +57,24 @@ export default function HomePage() {
   const { language } = useLanguage();
   const isMr = language === 'mr';
 
+  // Ensure cross-page anchor navigation (e.g. /#careers, /#contact, /#projects) lands accurately
+  useEffect(() => {
+    const scrollToHash = () => {
+      const hash = window.location.hash;
+      if (!hash || hash.length < 2) return;
+      const el = document.getElementById(hash.slice(1));
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+    const t = setTimeout(scrollToHash, 120);
+    window.addEventListener('hashchange', scrollToHash);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener('hashchange', scrollToHash);
+    };
+  }, []);
+
   const sections: HomepageSection[] = (content?.layoutSections && content.layoutSections.length > 0)
     ? content.layoutSections
     : DEFAULT_LAYOUT_SECTIONS;
@@ -76,19 +94,19 @@ export default function HomePage() {
       case 'services':
         return <ServicesSection key={sec.id} />;
       case 'projects':
-        return <div key={sec.id} className="deferred-section"><ProjectsGallery /></div>;
+        return <ProjectsGallery key={sec.id} />;
       case 'map':
-        return <div key={sec.id} className="deferred-section"><MaharashtraMap /></div>;
+        return <MaharashtraMap key={sec.id} />;
       case 'schemes':
-        return <div key={sec.id} className="deferred-section"><SchemesSection /></div>;
+        return <SchemesSection key={sec.id} />;
       case 'calculator':
-        return <div key={sec.id} className="deferred-section"><SolarCalculator /></div>;
+        return <SolarCalculator key={sec.id} />;
       case 'clients':
-        return <div key={sec.id} className="deferred-section"><ClientsSlider /></div>;
+        return <ClientsSlider key={sec.id} />;
       case 'testimonials':
         return (
           <React.Fragment key={sec.id}>
-            <div className="deferred-section"><TestimonialsSection /></div>
+            <TestimonialsSection />
             <FaqSection />
           </React.Fragment>
         );
