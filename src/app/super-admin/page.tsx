@@ -2154,7 +2154,7 @@ export default function SuperAdminPage() {
                 variant="dark"
                 saveCmsChanges={async (updated) => {
                   const res = await fetch('/api/content', {
-                    method: 'POST',
+                    method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(updated),
                   });

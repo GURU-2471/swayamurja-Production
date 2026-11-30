@@ -26,6 +26,7 @@ export const ConsultationPopup: React.FC = () => {
   const [pinCode, setPinCode] = useState('');
   const [phone, setPhone] = useState('');
   const [monthlyBill, setMonthlyBill] = useState('');
+  const [dpdpConsent, setDpdpConsent] = useState(true);
   const [websiteHp, setWebsiteHp] = useState(''); // anti-bot honeypot
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -80,6 +81,10 @@ export const ConsultationPopup: React.FC = () => {
       setErrorMsg(isMr ? 'कृपया मासिक वीज बिल निवडा.' : 'Please select your monthly electricity bill.');
       return;
     }
+    if (!dpdpConsent) {
+      setErrorMsg(isMr ? 'कृपया गोपनीयता धोरणास संमती द्या.' : 'Please accept the Privacy Policy consent to proceed.');
+      return;
+    }
 
     setSubmitting(true);
     try {
@@ -92,6 +97,7 @@ export const ConsultationPopup: React.FC = () => {
           city: `PIN ${pinCode.trim()}`,
           service: 'Free Solar Consultation (Homepage Popup)',
           monthlyBill,
+          dpdpConsent: true,
           message: `30s Consultation Popup Lead | PIN: ${pinCode.trim()} | Monthly Bill: ${monthlyBill}`,
           website: websiteHp,
         }),
@@ -248,7 +254,7 @@ export const ConsultationPopup: React.FC = () => {
                       inputMode="numeric"
                       maxLength={6}
                       required
-                      placeholder={isMr ? 'पिन कोड * (उदा. 411014)' : 'PIN Code * (e.g. 411014)'}
+                      placeholder={isMr ? 'पिन कोड *' : 'PIN Code *'}
                       value={pinCode}
                       onChange={(e) => setPinCode(e.target.value.replace(/[^0-9]/g, ''))}
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:border-emerald-600 tabular-nums"
@@ -321,25 +327,33 @@ export const ConsultationPopup: React.FC = () => {
                   </span>
                 </button>
 
-                <p className="text-[11px] text-slate-500 text-center leading-relaxed">
-                  {isMr ? (
-                    <>
-                      सबमिट करून तुम्ही आमच्या{' '}
-                      <Link href="/privacy-policy" className="underline hover:text-emerald-700">
-                        गोपनीयता धोरणास
-                      </Link>{' '}
-                      सहमती देता.
-                    </>
-                  ) : (
-                    <>
-                      By submitting, you agree to our{' '}
-                      <Link href="/privacy-policy" className="underline hover:text-emerald-700">
-                        Privacy Policy
-                      </Link>
-                      . Zero spam guaranteed.
-                    </>
-                  )}
-                </p>
+                <label className="flex items-start gap-2 text-[11px] text-slate-600 leading-relaxed cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={dpdpConsent}
+                    onChange={(e) => setDpdpConsent(e.target.checked)}
+                    className="mt-0.5 rounded border-slate-300 text-emerald-700 focus:ring-emerald-600"
+                  />
+                  <span>
+                    {isMr ? (
+                      <>
+                        मी{' '}
+                        <Link href="/privacy-policy" className="underline hover:text-emerald-700 font-medium">
+                          गोपनीयता धोरणास (DPDP Act 2023)
+                        </Link>{' '}
+                        सहमती देतो/देते.
+                      </>
+                    ) : (
+                      <>
+                        I consent to SwayamUrja contacting me per the{' '}
+                        <Link href="/privacy-policy" className="underline hover:text-emerald-700 font-medium">
+                          Privacy Policy (DPDP Act 2023)
+                        </Link>
+                        .
+                      </>
+                    )}
+                  </span>
+                </label>
               </form>
             </div>
           )}

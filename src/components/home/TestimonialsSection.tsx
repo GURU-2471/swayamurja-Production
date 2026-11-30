@@ -14,9 +14,10 @@ import {
 } from 'lucide-react';
 
 const DefaultProfileAvatar: React.FC<{ name: string }> = ({ name }) => {
+  const honorifics = new Set(['mr', 'mr.', 'mrs', 'mrs.', 'ms', 'ms.', 'dr', 'dr.', 'shri', 'smt', 'smt.']);
   const initials = name
     .split(/\s+/)
-    .filter(Boolean)
+    .filter((p) => p && !honorifics.has(p.toLowerCase()))
     .slice(0, 2)
     .map((p) => p[0]?.toUpperCase() || '')
     .join('');
@@ -128,11 +129,11 @@ export const TestimonialsSection: React.FC = () => {
             return (
               <div
                 key={item.id}
-                className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs hover:border-emerald-300 transition-colors flex flex-col justify-between relative"
+                className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs hover:border-emerald-300 transition-colors flex flex-col justify-between relative overflow-hidden"
               >
-                <Quote className="w-8 h-8 text-emerald-100 absolute top-5 right-5 pointer-events-none" />
+                <Quote className="w-8 h-8 text-emerald-100/70 absolute bottom-20 right-5 pointer-events-none" />
 
-                <div className="space-y-3.5">
+                <div className="space-y-3.5 relative z-10">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-1 tabular-nums">
                       {[...Array(Math.min(5, Math.max(1, item.rating || 5)))].map((_, i) => (

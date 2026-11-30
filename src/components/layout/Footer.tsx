@@ -25,7 +25,7 @@ export const Footer: React.FC = () => {
     ? 'स्वयम्ऊर्जा ही महाराष्ट्रातील अग्रगण्य स्वच्छ ऊर्जा EPC कंपनी असून रूफटॉप, ग्राउंड-माउंटेड सोलर पार्क, पवन आणि बॅटरी स्टोरेज प्रकल्पांमध्ये कार्यरत आहे.'
     : 'SwayamUrja Renewable Energy Pvt. Ltd. is Maharashtra’s leading clean-tech EPC company delivering residential rooftop solar, ground-mounted solar parks, wind hybrid installations, and battery energy storage.';
 
-  const companyBio = t('ft_desc') !== 'ft_desc' ? t('ft_desc') : defaultDesc;
+  const companyBio = defaultDesc;
 
   return (
     <footer className="bg-slate-950 text-slate-300 pt-16 pb-12 border-t border-emerald-950">
