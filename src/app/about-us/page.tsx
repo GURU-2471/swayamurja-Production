@@ -144,19 +144,13 @@ export default function AboutUsPage() {
               href="#about-vision"
               className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/20"
             >
-              {isMr ? 'उद्देश, दृष्टिकोन व ध्येय ↓' : 'Purpose, Vision & Mission ↓'}
+              {isMr ? 'दृष्टिकोन, ध्येय व कार्यक्षेत्र ↓' : 'Vision, Mission & Core Focus ↓'}
             </a>
             <a
               href="#about-strengths"
               className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/20"
             >
               {isMr ? 'अभियांत्रिकी सामर्थ्य ↓' : 'Strengths & Synergy ↓'}
-            </a>
-            <a
-              href="#about-track-record"
-              className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/20"
-            >
-              {isMr ? 'प्रकल्प अनुभव ↓' : 'Track Record ↓'}
             </a>
             <a
               href="#about-awards"

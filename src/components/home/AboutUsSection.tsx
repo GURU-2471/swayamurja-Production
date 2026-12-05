@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
@@ -12,16 +12,13 @@ import {
   Award,
   ShieldCheck,
   Zap,
-  Factory,
   SunMedium,
-  Home,
   Users,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   GraduationCap,
   Briefcase,
-  Building2,
   Handshake,
   Layers,
   Trophy,
@@ -30,17 +27,18 @@ import {
   FileText,
   Download,
   ExternalLink,
+  Scale,
+  Eye,
+  Activity,
+  Sparkles,
 } from 'lucide-react';
 import { AboutUsContent, CMSTeamMember } from '@/lib/types';
 import { DEFAULT_DOWNLOADS } from '@/lib/cms-extended-defaults';
 import {
   CEO_DOSSIER,
   EMPANELMENTS,
-  EXPANDED_PURPOSE_VISION_MISSION,
   ENGINEERING_STRENGTHS,
-  TRACK_RECORD_TABS,
   AWARDS_TIMELINE,
-  TrackRecordCategory,
 } from '@/lib/about-us-data';
 
 const TEAM_PHOTO_SLIDES = [
@@ -80,9 +78,34 @@ export const AboutUsSection: React.FC = () => {
   const isMr = language === 'mr';
 
   const [ceoTab, setCeoTab] = useState<CeoTab>('gratitude');
-  const [trackTab, setTrackTab] = useState<TrackRecordCategory['id']>('epc');
   const [slideIdx, setSlideIdx] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [mitraVisible, setMitraVisible] = useState(false);
+  const [activeMitra, setActiveMitra] = useState<string | null>(null);
+  const mitraRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = mitraRef.current;
+    if (!el) return;
+    if (
+      typeof window !== 'undefined' &&
+      (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window))
+    ) {
+      setMitraVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setMitraVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (paused) return;
@@ -112,38 +135,46 @@ export const AboutUsSection: React.FC = () => {
       messageEn: CEO_DOSSIER.gratitudeParagraphs[0].en,
       messageMr: CEO_DOSSIER.gratitudeParagraphs[0].mr,
     },
-    visionEn: EXPANDED_PURPOSE_VISION_MISSION.visionStatement.en,
-    visionMr: EXPANDED_PURPOSE_VISION_MISSION.visionStatement.mr,
-    missionEn: EXPANDED_PURPOSE_VISION_MISSION.missionStatement.en,
-    missionMr: EXPANDED_PURPOSE_VISION_MISSION.missionStatement.mr,
+    visionEn: 'To Add Value through the Green Energy Solutions towards a Sustainable Eco-system.',
+    visionMr: 'शाश्वत परिसंस्थेसाठी हरित ऊर्जा उपायांद्वारे मूल्यवर्धन करणे.',
+    missionEn: 'Provide the Best & Reliable Services towards Delightful Experience to the Clients & Stake-Holders.',
+    missionMr: 'ग्राहक आणि सर्व भागधारकांना आनंददायी अनुभव देण्यासाठी सर्वोत्तम व विश्वासार्ह सेवा प्रदान करणे.',
+    coreSectionImage: '/uploads/about/vision-mission-core-focus.webp',
     coreFocus: [
       {
-        titleEn: 'Industrial & Commercial Solar',
-        titleMr: 'औद्योगिक आणि व्यावसायिक सोलर',
-        descEn: 'Turnkey rooftop and ground-mount plants designed for high-consumption factories and commercial hubs.',
-        descMr: 'कारखाने आणि व्यावसायिक संकुलांसाठी उच्च-कार्यक्षम रूफटॉप व ग्राउंड-माउंट प्रकल्प.',
-        icon: 'Factory',
-      },
-      {
-        titleEn: 'Utility-Scale Solar Parks & BESS',
-        titleMr: 'युटिलिटी-स्केल सोलर पार्क व BESS',
-        descEn: 'Multi-megawatt grid-tied solar farms and battery energy storage systems powering regional grids.',
-        descMr: 'महावितरण ग्रीडला वीज पुरवणारे बहु-मेगावॅट सोलर पार्क आणि बॅटरी स्टोरेज प्रकल्प.',
-        icon: 'Zap',
-      },
-      {
-        titleEn: 'Agricultural Solar (PM-KUSUM)',
-        titleMr: 'कृषी सोलर (पीएम-कुसुम)',
-        descEn: 'Daytime uninterrupted irrigation solar pumps and feeder solarization empowering Maharashtra farmers.',
-        descMr: 'शेतकऱ्यांसाठी दिवसा अखंड वीज आणि सिंचन देणारे पीएम-कुसुम सोलर प्रकल्प.',
+        titleEn: 'Clean & Green Energy Solutions',
+        titleMr: 'स्वच्छ व हरित ऊर्जा उपाय',
+        descEn: '',
+        descMr: '',
         icon: 'SunMedium',
       },
       {
-        titleEn: 'Residential Rooftop Solar',
-        titleMr: 'निवासी रूफटॉप सोलर',
-        descEn: 'PM Surya Ghar subsidy-enabled smart rooftop systems cutting home electricity bills to zero.',
-        descMr: 'घरगुती वीज बिल शून्य करणारी पीएम सूर्य घर अनुदानयुक्त रूफटॉप प्रणाली.',
-        icon: 'Home',
+        titleEn: 'Environment, Sustainability & Governance (ESG)',
+        titleMr: 'पर्यावरण, शाश्वतता व सुशासन (ESG)',
+        descEn: '',
+        descMr: '',
+        icon: 'ShieldCheck',
+      },
+      {
+        titleEn: 'Continual Improvement towards Excellence',
+        titleMr: 'उत्कृष्टतेकडे सातत्यपूर्ण सुधारणा',
+        descEn: '',
+        descMr: '',
+        icon: 'Zap',
+      },
+      {
+        titleEn: 'Win-win situation for all the Stake Holders',
+        titleMr: 'सर्व भागधारकांसाठी परस्पर लाभदायक (Win-Win) सहकार्य',
+        descEn: '',
+        descMr: '',
+        icon: 'Handshake',
+      },
+      {
+        titleEn: 'Legacy through the Social Contribution',
+        titleMr: 'सामाजिक योगदानातून चिरस्थायी वारसा',
+        descEn: '',
+        descMr: '',
+        icon: 'Award',
       },
     ],
     coreValues: [
@@ -234,8 +265,14 @@ export const AboutUsSection: React.FC = () => {
   const team: CMSTeamMember[] =
     about.teamMembers && about.teamMembers.length > 0 ? about.teamMembers : [];
 
-  const activeTrackRecord =
-    TRACK_RECORD_TABS.find((t) => t.id === trackTab) || TRACK_RECORD_TABS[0];
+  const corePhoto = about.coreSectionImage || '/uploads/about/vision-mission-core-focus.webp';
+  const MITRA_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+    M: Scale,
+    I: ShieldCheck,
+    T: Eye,
+    R: Activity,
+    A: BadgeCheck,
+  };
 
   return (
     <section id="about" className="py-16 sm:py-20 bg-white relative overflow-hidden">
@@ -516,145 +553,118 @@ export const AboutUsSection: React.FC = () => {
         </div>
 
         {/* ══════════════════════════════════════════════
-            3. EXPANDED PURPOSE, VISION & MISSION
+            3. VISION, MISSION & CORE FOCUS (WITH FRAMED PHOTOGRAPH)
         ══════════════════════════════════════════════ */}
-        <div id="about-vision" className="scroll-mt-24 space-y-8">
+        <div id="about-vision" className="scroll-mt-24 space-y-10">
           <div className="text-center max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 text-xs font-medium mb-3">
               <Compass className="w-3.5 h-3.5 text-amber-600" />
-              <span>{isMr ? 'उद्देश, दृष्टिकोन आणि ध्येय' : 'Purpose, Vision & Mission'}</span>
+              <span>{isMr ? 'दृष्टिकोन, ध्येय आणि प्रमुख कार्यक्षेत्र' : 'Vision, Mission & Core Focus'}</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-['Outfit']">
               {isMr
-                ? 'भारताच्या २०३० (५०० GW) व २०७० (नेट झिरो) उद्दिष्टांशी संलग्न'
-                : 'Aligned with India’s 500 GW (2030) & Net Zero (2070) Mission'}
+                ? 'स्वयम्ऊर्जाची दृष्टी, ध्येय व मुख्य केंद्रबिंदू'
+                : 'Our Vision, Mission & Core Focus'}
             </h2>
           </div>
 
-          {/* Organizational Purpose Banner */}
-          <div className="rounded-2xl bg-emerald-950 text-white p-6 sm:p-8 border border-emerald-900">
-            <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
-              <div className="shrink-0">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  {isMr ? 'आमचा मूळ उद्देश' : 'Our Organizational Purpose'}
-                </span>
-              </div>
-              <p className="text-sm sm:text-base text-slate-100 leading-relaxed font-medium">
-                {isMr
-                  ? EXPANDED_PURPOSE_VISION_MISSION.purpose.mr
-                  : EXPANDED_PURPOSE_VISION_MISSION.purpose.en}
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Expanded Vision Card */}
-            <div className="bg-gradient-to-br from-emerald-50/70 to-white p-6 sm:p-8 rounded-2xl border border-emerald-200/80 shadow-xs space-y-5">
-              <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
-                  <Compass className="w-5 h-5" />
-                </div>
-                <div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Left Column: Vision, Mission & Core Focus Cards */}
+            <div className="lg:col-span-7 flex flex-col gap-5">
+              {/* Vision */}
+              <div className="bg-gradient-to-br from-emerald-50/80 to-white p-6 sm:p-7 rounded-2xl border border-emerald-200/80 shadow-xs space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                    <Compass className="w-5 h-5" />
+                  </div>
                   <h3 className="text-xl font-bold text-slate-900 font-['Outfit']">
-                    {isMr ? 'आमचा दृष्टिकोन (Vision)' : 'Our Vision'}
+                    {isMr ? 'दृष्टिकोन (Vision)' : 'Vision'}
                   </h3>
-                  <p className="text-xs text-emerald-700 font-medium">
-                    {isMr ? 'दीर्घकालीन राष्ट्रीय व सामाजिक प्रभाव' : 'Long-Term National & ESG Impact'}
+                </div>
+                <p className="text-slate-700 text-sm sm:text-base leading-relaxed font-medium">
+                  {isMr
+                    ? about.visionMr || 'शाश्वत परिसंस्थेसाठी हरित ऊर्जा उपायांद्वारे मूल्यवर्धन करणे.'
+                    : about.visionEn || 'To Add Value through the Green Energy Solutions towards a Sustainable Eco-system.'}
+                </p>
+              </div>
+
+              {/* Mission */}
+              <div className="bg-gradient-to-br from-amber-50/80 to-white p-6 sm:p-7 rounded-2xl border border-amber-200/80 shadow-xs space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+                    <Target className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-900 font-['Outfit']">
+                    {isMr ? 'ध्येय (Mission)' : 'Mission'}
+                  </h3>
+                </div>
+                <p className="text-slate-700 text-sm sm:text-base leading-relaxed font-medium">
+                  {isMr
+                    ? about.missionMr || 'ग्राहक आणि सर्व भागधारकांना आनंददायी अनुभव देण्यासाठी सर्वोत्तम व विश्वासार्ह सेवा प्रदान करणे.'
+                    : about.missionEn || 'Provide the Best & Reliable Services towards Delightful Experience to the Clients & Stake-Holders.'}
+                </p>
+              </div>
+
+              {/* Core Focus */}
+              <div id="about-focus" className="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center shrink-0">
+                    <Sparkles className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-900 font-['Outfit']">
+                    {isMr ? 'प्रमुख कार्यक्षेत्र (Core Focus)' : 'Core Focus'}
+                  </h3>
+                </div>
+                <ul className="space-y-2.5">
+                  {about.coreFocus.map((focus, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2.5 text-sm sm:text-base text-slate-700 leading-relaxed"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-1" />
+                      <div>
+                        <span className="font-semibold text-slate-900">
+                          {isMr ? focus.titleMr : focus.titleEn}
+                        </span>
+                        {(isMr ? focus.descMr : focus.descEn) && (
+                          <p className="text-xs text-slate-600 mt-0.5">
+                            {isMr ? focus.descMr : focus.descEn}
+                          </p>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Right Column: Full Uncropped Executive Photograph (Managed by Admin & Super Admin) */}
+            <div className="lg:col-span-5 flex flex-col">
+              <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-white">
+                <img
+                  src={corePhoto}
+                  alt={isMr ? 'स्वयम्ऊर्जा दृष्टिकोन, ध्येय व कार्यक्षेत्र' : 'SwayamUrja Vision, Mission & Core Focus'}
+                  className="w-full h-auto block"
+                />
+                <div className="bg-slate-900 px-5 py-4 text-white flex flex-col gap-1.5 border-t border-slate-800">
+                  <span className="inline-flex w-fit items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 text-xs font-semibold">
+                    ॥ स्वयम्ऊर्जा – शाश्वत ऊर्जा ॥
+                  </span>
+                  <p className="text-xs sm:text-sm text-slate-200 font-medium">
+                    {isMr
+                      ? 'शाश्वत, विश्वासार्ह आणि स्वच्छ ऊर्जा भविष्याचा भागीदार'
+                      : 'Reliable Partner for Sustainable & Clean Energy Solutions'}
                   </p>
                 </div>
               </div>
-
-              <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
-                {isMr
-                  ? EXPANDED_PURPOSE_VISION_MISSION.visionStatement.mr
-                  : EXPANDED_PURPOSE_VISION_MISSION.visionStatement.en}
-              </p>
-
-              <ul className="space-y-2.5 pt-2 border-t border-emerald-100">
-                {EXPANDED_PURPOSE_VISION_MISSION.visionPillars.map((pillar) => (
-                  <li key={pillar.en} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>{isMr ? pillar.mr : pillar.en}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Expanded Mission Card */}
-            <div className="bg-gradient-to-br from-amber-50/70 to-white p-6 sm:p-8 rounded-2xl border border-amber-200/80 shadow-xs space-y-5">
-              <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
-                  <Target className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-slate-900 font-['Outfit']">
-                    {isMr ? 'आमचे ध्येय (Mission)' : 'Our Mission'}
-                  </h3>
-                  <p className="text-xs text-amber-800 font-medium">
-                    {isMr ? 'संकल्पनेपासून कार्यान्वित करण्यापर्यंत उत्कृष्टता' : 'Concept-to-Commissioning Commitments'}
-                  </p>
-                </div>
-              </div>
-
-              <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
-                {isMr
-                  ? EXPANDED_PURPOSE_VISION_MISSION.missionStatement.mr
-                  : EXPANDED_PURPOSE_VISION_MISSION.missionStatement.en}
-              </p>
-
-              <ul className="space-y-2.5 pt-2 border-t border-amber-100">
-                {EXPANDED_PURPOSE_VISION_MISSION.missionCommitments.map((item) => (
-                  <li key={item.en} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                    <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                    <span>{isMr ? item.mr : item.en}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </div>
 
         {/* ══════════════════════════════════════════════
-            4. CORE FOCUS, 9 ENGINEERING STRENGTHS & PEC POWER SYNERGY
+            4. 9 ENGINEERING STRENGTHS & PEC POWER SYNERGY
         ══════════════════════════════════════════════ */}
-        <div id="about-focus" className="scroll-mt-24 space-y-12">
-          {/* Core Focus 4-Card Row */}
-          <div className="space-y-6">
-            <div className="text-center max-w-2xl mx-auto">
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-['Outfit']">
-                {isMr ? 'आमचे प्रमुख कार्यक्षेत्र (Core Focus)' : 'Our Core Focus'}
-              </h2>
-              <p className="text-sm text-slate-600 mt-2">
-                {isMr
-                  ? 'औद्योगिक कारखाने, युटिलिटी सोलर पार्क, कृषी आणि निवासी क्षेत्रांसाठी एकात्मिक स्वच्छ ऊर्जा उपाय'
-                  : 'Turnkey engineering across utility scale, industrial manufacturing, agro-solar, and residential sectors'}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {about.coreFocus.map((focus, idx) => {
-                const icons = [Factory, Zap, SunMedium, Home];
-                const IconComp = icons[idx % icons.length];
-                return (
-                  <div
-                    key={idx}
-                    className="bg-white rounded-2xl p-6 border border-slate-200 hover:border-emerald-300 shadow-xs transition-colors group"
-                  >
-                    <div className="w-11 h-11 rounded-xl bg-slate-100 group-hover:bg-emerald-100 text-slate-700 group-hover:text-emerald-700 flex items-center justify-center mb-4 transition-colors">
-                      <IconComp className="w-5 h-5" />
-                    </div>
-                    <h3 className="font-bold text-slate-900 text-base mb-2 group-hover:text-emerald-800 transition-colors">
-                      {isMr ? focus.titleMr : focus.titleEn}
-                    </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">
-                      {isMr ? focus.descMr : focus.descEn}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+        <div className="space-y-12">
 
           {/* 9 Engineering Strengths & Emerging Technologies */}
           <div id="about-strengths" className="scroll-mt-24 space-y-6">
@@ -740,90 +750,7 @@ export const AboutUsSection: React.FC = () => {
         </div>
 
         {/* ══════════════════════════════════════════════
-            5. INTERACTIVE 4-TAB TRACK RECORD EXPLORER
-        ══════════════════════════════════════════════ */}
-        <div id="about-track-record" className="scroll-mt-24 space-y-6">
-          <div className="text-center max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-medium mb-3">
-              <Building2 className="w-3.5 h-3.5 text-emerald-600" />
-              <span>{isMr ? 'सिद्ध प्रकल्प अनुभव' : 'Verified Track Record Explorer'}</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-['Outfit']">
-              {isMr
-                ? 'ईपीसी, सल्लागार, ओ अँड एम आणि २,४००+ MW नेतृत्व वारसा'
-                : 'EPC, Advisory, O&M & 2,400+ MW Leadership Legacy'}
-            </h2>
-          </div>
-
-          {/* 4-Tab Bar */}
-          <div
-            role="tablist"
-            aria-label={isMr ? 'प्रकल्प अनुभव विभाग' : 'Track Record Categories'}
-            className="flex flex-wrap justify-center gap-2"
-          >
-            {TRACK_RECORD_TABS.map((tab) => {
-              const active = tab.id === trackTab;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setTrackTab(tab.id)}
-                  className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer border ${
-                    active
-                      ? 'bg-slate-900 text-white border-slate-900'
-                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-900'
-                  }`}
-                >
-                  {isMr ? tab.label.mr : tab.label.en}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Active Tab Panel */}
-          <div
-            role="tabpanel"
-            className="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 sm:p-8 space-y-6"
-          >
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 pb-4">
-              <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-['Outfit']">
-                {isMr ? activeTrackRecord.label.mr : activeTrackRecord.label.en}
-              </h3>
-              <p className="text-xs sm:text-sm font-medium text-emerald-800 tabular-nums">
-                {isMr ? activeTrackRecord.subtitle.mr : activeTrackRecord.subtitle.en}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {activeTrackRecord.groups.map((grp) => (
-                <div
-                  key={grp.heading.en}
-                  className="bg-white rounded-xl border border-slate-200/90 p-5 space-y-3"
-                >
-                  <h4 className="text-sm font-bold text-slate-900 font-['Outfit']">
-                    {isMr ? grp.heading.mr : grp.heading.en}
-                  </h4>
-                  <ul className="space-y-2">
-                    {grp.entries.map((entry) => (
-                      <li
-                        key={entry.en}
-                        className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 leading-relaxed"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>{isMr ? entry.mr : entry.en}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* ══════════════════════════════════════════════
-            6. CHRONOLOGICAL REWARDS & RECOGNITION (2021–2026)
+            5. CHRONOLOGICAL REWARDS & RECOGNITION (2021–2026)
         ══════════════════════════════════════════════ */}
         <div id="about-awards" className="scroll-mt-24 space-y-6">
           <div className="text-center max-w-3xl mx-auto">
@@ -879,41 +806,156 @@ export const AboutUsSection: React.FC = () => {
         </div>
 
         {/* ══════════════════════════════════════════════
-            7. OUR CORE VALUES: MITRA
+            6. OUR CORE VALUES: MITRA (CURVED ARC RIBBON SHOWCASE + MOTION)
         ══════════════════════════════════════════════ */}
-        <div id="about-values" className="scroll-mt-24 space-y-6">
-          <div className="text-center">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100/80 text-amber-900 text-xs font-bold mb-2">
-              <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
-              <span>{isMr ? 'मूळ तत्त्वज्ञान' : 'Foundational Philosophy'}</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-['Outfit']">
-              {isMr ? 'आमची मूळ मूल्ये : MITRA' : 'Our Core Values : MITRA'}
-            </h2>
-            <p className="text-sm text-slate-600 mt-2 max-w-xl mx-auto">
-              {isMr
-                ? 'प्रत्येक प्रकल्पाच्या रचनेत, उभारणीत आणि देखभालीत मार्गदर्शक ठरलेली ५ तत्त्वे'
-                : 'The 5 ethical and engineering pillars guiding every SwayamUrja relationship'}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {about.coreValues.map((val) => (
-              <div
-                key={val.letter}
-                className="bg-slate-50 rounded-2xl p-5 border border-slate-200/90 hover:bg-white hover:border-amber-400 transition-colors"
-              >
-                <div className="w-11 h-11 rounded-xl bg-amber-500 text-white font-bold text-xl flex items-center justify-center mb-3 font-['Outfit']">
-                  {val.letter}
-                </div>
-                <h3 className="font-bold text-slate-900 text-sm mb-1.5 font-['Outfit']">
-                  {isMr ? val.titleMr : val.titleEn}
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  {isMr ? val.descMr : val.descEn}
-                </p>
+        <div
+          id="about-values"
+          ref={mitraRef}
+          className="scroll-mt-24 rounded-3xl bg-gradient-to-br from-slate-50 via-white to-emerald-50/40 p-6 sm:p-10 lg:p-12 border border-slate-200/90 shadow-lg relative overflow-hidden"
+        >
+          <div className="relative z-10 space-y-10">
+            <div className="text-center max-w-2xl mx-auto space-y-2.5">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100/90 text-amber-900 border border-amber-200 text-xs font-bold">
+                <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
+                <span>{isMr ? 'मूळ तत्त्वज्ञान' : 'Foundational Philosophy'}</span>
               </div>
-            ))}
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 font-['Outfit'] tracking-tight">
+                {isMr ? (
+                  <>
+                    आमची मूळ मूल्ये : <span className="text-emerald-700">M · I · T · R · A</span>
+                  </>
+                ) : (
+                  <>
+                    Our Core Values : <span className="text-emerald-700">M · I · T · R · A</span>
+                  </>
+                )}
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {isMr
+                  ? 'प्रत्येक प्रकल्पाच्या रचनेत, उभारणीत आणि देखभालीत मार्गदर्शक ठरलेली ५ तत्त्वे'
+                  : 'The 5 ethical and engineering pillars guiding every SwayamUrja relationship'}
+              </p>
+            </div>
+
+            {/* Curved Arc + 5 Color-Coded Horizontal Ribbons */}
+            <div className="relative max-w-4xl mx-auto py-4">
+              {/* Desktop Curved Arc SVG Spine */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 140 520"
+                fill="none"
+                className="hidden md:block absolute left-0 top-0 h-full w-36 pointer-events-none"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M 28 8 Q 138 260 28 512"
+                  stroke="#3b6e9c"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  className={`transition-opacity duration-700 ${mitraVisible ? 'opacity-85' : 'opacity-0'}`}
+                />
+              </svg>
+
+              {/* Mobile Vertical Spine */}
+              <div
+                aria-hidden="true"
+                className="md:hidden absolute left-7 top-6 bottom-6 w-[3px] rounded-full bg-slate-300/80 pointer-events-none"
+              />
+
+              <div className="space-y-4 sm:space-y-5 relative z-10">
+                {about.coreValues.map((val, idx) => {
+                  const palette: Record<
+                    string,
+                    { bar: string; border: string; text: string; indent: string }
+                  > = {
+                    M: {
+                      bar: 'from-[#163867] to-[#1e4b87]',
+                      border: 'border-[#163867]',
+                      text: 'text-[#163867]',
+                      indent: 'md:ml-0',
+                    },
+                    I: {
+                      bar: 'from-[#6c923c] to-[#7da648]',
+                      border: 'border-[#6c923c]',
+                      text: 'text-[#6c923c]',
+                      indent: 'md:ml-10',
+                    },
+                    T: {
+                      bar: 'from-[#5e457e] to-[#725597]',
+                      border: 'border-[#5e457e]',
+                      text: 'text-[#5e457e]',
+                      indent: 'md:ml-16',
+                    },
+                    R: {
+                      bar: 'from-[#2c8297] to-[#3698b0]',
+                      border: 'border-[#2c8297]',
+                      text: 'text-[#2c8297]',
+                      indent: 'md:ml-10',
+                    },
+                    A: {
+                      bar: 'from-[#de6b0f] to-[#ef7d1f]',
+                      border: 'border-[#de6b0f]',
+                      text: 'text-[#de6b0f]',
+                      indent: 'md:ml-0',
+                    },
+                  };
+                  const style = palette[val.letter] || palette.M;
+                  const PillarIcon = MITRA_ICONS[val.letter] || ShieldCheck;
+                  const isActive = activeMitra === val.letter;
+
+                  return (
+                    <div
+                      key={val.letter}
+                      onMouseEnter={() => setActiveMitra(val.letter)}
+                      onMouseLeave={() => setActiveMitra(null)}
+                      onClick={() => setActiveMitra(isActive ? null : val.letter)}
+                      style={{
+                        transitionDelay: mitraVisible ? `${idx * 95}ms` : '0ms',
+                      }}
+                      className={`group relative flex items-center cursor-pointer transition-all duration-500 motion-reduce:transition-none ${style.indent} ${
+                        mitraVisible
+                          ? 'opacity-100 translate-x-0'
+                          : 'opacity-0 -translate-x-8 motion-reduce:opacity-100 motion-reduce:translate-x-0'
+                      }`}
+                    >
+                      {/* Circular Letter Badge Overlapping Ribbon Left Edge */}
+                      <div
+                        className={`relative z-20 w-14 h-14 sm:w-[72px] sm:h-[72px] rounded-full bg-white border-[3px] ${style.border} shadow-md flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                          isActive ? 'scale-110 shadow-lg' : 'group-hover:scale-110'
+                        }`}
+                      >
+                        <span className={`text-2xl sm:text-3xl font-extrabold font-['Outfit'] ${style.text}`}>
+                          {val.letter}
+                        </span>
+                      </div>
+
+                      {/* Horizontal Color-Coded Ribbon Bar */}
+                      <div
+                        className={`relative -ml-5 sm:-ml-6 flex-1 rounded-r-2xl bg-gradient-to-r ${style.bar} text-white pl-9 sm:pl-12 pr-5 sm:pr-7 py-3.5 sm:py-4 shadow-sm transition-all duration-300 ${
+                          isActive
+                            ? 'translate-x-2 shadow-xl brightness-105'
+                            : 'group-hover:translate-x-2 group-hover:shadow-xl group-hover:brightness-105'
+                        }`}
+                      >
+                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+                          <div className="space-y-0.5">
+                            <h3 className="text-lg sm:text-xl font-bold font-['Outfit'] tracking-wide leading-tight">
+                              {isMr ? val.titleMr : val.titleEn}
+                            </h3>
+                            <p className="text-xs sm:text-[13px] text-white/90 leading-relaxed max-w-2xl">
+                              {isMr ? val.descMr : val.descEn}
+                            </p>
+                          </div>
+                          <div className="hidden sm:flex w-9 h-9 rounded-xl bg-white/15 border border-white/20 items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110">
+                            <PillarIcon className="w-4 h-4 text-white" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
 

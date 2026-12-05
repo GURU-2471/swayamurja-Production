@@ -92,7 +92,7 @@ export default function AdminPage() {
   const [projectModalOpen, setProjectModalOpen] = useState(false);
   const [editingProjectId, setEditingProjectId] = useState<string | null>(null);
   const [projectForm, setProjectForm] = useState<Omit<CMSProject, 'id'>>({
-    category: 'utility',
+    category: 'completed',
     titleEn: '',
     titleMr: '',
     capacity: '',
@@ -439,7 +439,7 @@ export default function AdminPage() {
   const openNewProjectModal = () => {
     setEditingProjectId(null);
     setProjectForm({
-      category: 'utility',
+      category: 'completed',
       titleEn: '',
       titleMr: '',
       capacity: '',
@@ -1860,6 +1860,59 @@ export default function AdminPage() {
                       </div>
                     </div>
                   </div>
+
+                  {/* Vision, Mission & Core Focus Photograph (Admin & Super Admin Managed) */}
+                  <div className="pt-5 border-t border-slate-100 grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+                    <div className="space-y-2.5">
+                      <label className="block text-xs font-bold text-slate-700">
+                        Vision, Mission &amp; Core Focus Photo
+                      </label>
+                      <div className="w-full h-40 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
+                        <img
+                          src={aboutUsForm.coreSectionImage || '/uploads/about/vision-mission-core-focus.webp'}
+                          alt="Vision, Mission & Core Focus"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    </div>
+                    <div className="md:col-span-2 space-y-3">
+                      <p className="text-xs text-slate-500">
+                        Upload or set the photograph shown beside Vision, Mission &amp; Core Focus on the <code>/about-us</code> page, then click <strong>Save Changes</strong> above.
+                      </p>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <label className="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
+                          <Upload className="w-3.5 h-3.5" />
+                          <span>Upload New Photo</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={async (e) => {
+                              const file = e.target.files?.[0];
+                              if (!file) return;
+                              const fd = new FormData();
+                              fd.append('file', file);
+                              fd.append('folder', 'about');
+                              const res = await fetch('/api/upload', { method: 'POST', body: fd });
+                              const data = await res.json();
+                              if (data.success && data.url) {
+                                setAboutUsForm((prev: any) => ({ ...prev, coreSectionImage: data.url }));
+                              } else {
+                                alert(data.error || 'Upload failed');
+                              }
+                            }}
+                          />
+                        </label>
+                      </div>
+                      <input
+                        type="text"
+                        value={aboutUsForm.coreSectionImage || ''}
+                        onChange={(e) => setAboutUsForm({ ...aboutUsForm, coreSectionImage: e.target.value })}
+                        className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700"
+                        placeholder="/uploads/about/vision-mission-core-focus.webp"
+                      />
+                    </div>
+                  </div>
                 </form>
               )}
 
@@ -1939,6 +1992,56 @@ export default function AdminPage() {
                   <Plus className="w-4 h-4" />
                   <span>+ Add New Solar Project</span>
                 </button>
+              </div>
+
+              {/* Homepage Project Tabs Visibility Control (Completed always shown; Ongoing & Pipeline toggled here) */}
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wide">
+                    Homepage Project Tabs Visibility
+                  </h4>
+                  <p className="text-[11px] text-slate-500 mt-0.5">
+                    <strong>Projects Completed</strong> is always shown by default. Toggle when <strong>Projects Being Implemented</strong> or <strong>Projects in Pipeline</strong> appear on the homepage.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <button
+                    type="button"
+                    disabled={savingCms}
+                    onClick={() => {
+                      const vis = cmsContent.projectTabsVisibility || { showBeingImplemented: false, showPipeline: false };
+                      saveCmsChanges({
+                        ...cmsContent,
+                        projectTabsVisibility: { ...vis, showBeingImplemented: !vis.showBeingImplemented },
+                      });
+                    }}
+                    className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                      cmsContent.projectTabsVisibility?.showBeingImplemented
+                        ? 'bg-emerald-700 text-white border-emerald-700'
+                        : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'
+                    }`}
+                  >
+                    Being Implemented: {cmsContent.projectTabsVisibility?.showBeingImplemented ? 'LIVE' : 'HIDDEN'}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={savingCms}
+                    onClick={() => {
+                      const vis = cmsContent.projectTabsVisibility || { showBeingImplemented: false, showPipeline: false };
+                      saveCmsChanges({
+                        ...cmsContent,
+                        projectTabsVisibility: { ...vis, showPipeline: !vis.showPipeline },
+                      });
+                    }}
+                    className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                      cmsContent.projectTabsVisibility?.showPipeline
+                        ? 'bg-emerald-700 text-white border-emerald-700'
+                        : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'
+                    }`}
+                  >
+                    In Pipeline: {cmsContent.projectTabsVisibility?.showPipeline ? 'LIVE' : 'HIDDEN'}
+                  </button>
+                </div>
               </div>
 
               {/* Projects Grid with Edit / Delete actions */}
@@ -3337,10 +3440,9 @@ export default function AdminPage() {
                   onChange={(e) => setProjectForm({ ...projectForm, category: e.target.value as any })}
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold"
                 >
-                  <option value="utility">13 MW Utility Scale</option>
-                  <option value="commercial">Commercial & Industrial (C&I)</option>
-                  <option value="residential">Residential Rooftop</option>
-                  <option value="agri">Agri-Solar (PM-KUSUM)</option>
+                  <option value="completed">Projects Completed</option>
+                  <option value="being_implemented">Projects Being Implemented</option>
+                  <option value="pipeline">Projects in Pipeline</option>
                 </select>
               </div>
 

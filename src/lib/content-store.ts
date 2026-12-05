@@ -26,7 +26,7 @@ export {
 export const DEFAULT_PROJECTS: CMSProject[] = [
   {
     id: 'proj-krishna-vishwa',
-    category: 'commercial',
+    category: 'completed',
     titleEn: 'Krishna Vishwa Vidyapeeth (Deemed University) Solar Rooftop',
     titleMr: 'कृष्णा विश्व विद्यापीठ (अभिमत विद्यापीठ) रूफटॉप सोलर',
     capacity: '1,000 kWp (1.0 MW)',
@@ -38,7 +38,7 @@ export const DEFAULT_PROJECTS: CMSProject[] = [
   },
   {
     id: 'proj-prd-foods',
-    category: 'commercial',
+    category: 'completed',
     titleEn: 'PRD Foods (Manikchand Group) Industrial Solar Plant',
     titleMr: 'पीआरडी फूड्स (माणिकचंद ग्रुप) औद्योगिक सोलर प्रकल्प',
     capacity: '990 kWp',
@@ -50,7 +50,7 @@ export const DEFAULT_PROJECTS: CMSProject[] = [
   },
   {
     id: 'proj-fern-hotel',
-    category: 'commercial',
+    category: 'completed',
     titleEn: 'The Fern Residency Hotel Commercial Rooftop Solar',
     titleMr: 'द फर्न रेसिडेन्सी हॉटेल कमर्शियल रूफटॉप सोलर',
     capacity: '350 kWp',
@@ -62,7 +62,7 @@ export const DEFAULT_PROJECTS: CMSProject[] = [
   },
   {
     id: 'proj-elpro-school',
-    category: 'commercial',
+    category: 'completed',
     titleEn: 'Elpro International School Rooftop Solar',
     titleMr: 'एल्प्रो इंटरनॅशनल स्कूल रूफटॉप सोलर',
     capacity: 'Institutional Rooftop',
@@ -74,7 +74,7 @@ export const DEFAULT_PROJECTS: CMSProject[] = [
   },
   {
     id: 'proj-kolte-patil',
-    category: 'residential',
+    category: 'completed',
     titleEn: '24K Kolte Patil Society Rooftop Solar',
     titleMr: '२४के कोल्ते पाटील सोसायटी रूफटॉप सोलर',
     capacity: '60 kWp',
@@ -86,7 +86,7 @@ export const DEFAULT_PROJECTS: CMSProject[] = [
   },
   {
     id: 'proj-jhulelal-temple',
-    category: 'residential',
+    category: 'completed',
     titleEn: 'Jhulelal Temple Community Rooftop Solar',
     titleMr: 'झुलेलाल मंदिर ट्रस्ट रूफटॉप सोलर',
     capacity: '30 kWp',
@@ -98,7 +98,7 @@ export const DEFAULT_PROJECTS: CMSProject[] = [
   },
   {
     id: 'proj-13mw-utility',
-    category: 'utility',
+    category: 'completed',
     titleEn: '13 MW Utility-Scale Ground-Mounted Solar Park',
     titleMr: '१३ मेगावॅट भव्य युटिलिटी ग्राउंड-माउंटेड सोलर पार्क',
     capacity: '13 MW (13,000 kW)',
@@ -191,7 +191,7 @@ export const DEFAULT_ARTICLES: CMSArticle[] = [
     category: 'Technical Guide',
     readTime: '3 min read',
     publishDate: 'Nov 2026',
-    image: '/uploads/projects/the-fern-residency-karad-350kw.jpg',
+    image: '/uploads/solar-guide/msedcl-net-metering-process.webp',
     excerptEn: 'Understanding how surplus solar energy units generated during peak sunshine are credited against night consumption.',
     excerptMr: 'दुपारी निर्माण झालेली जास्तीची वीज महावितरण ग्रिडला पाठवून रात्री मोफत कशी वापरायची याची संपूर्ण माहिती.',
     contentEn: 'Net metering is a billing mechanism that credits solar energy system owners for the electricity they add to the grid. During daytime hours, your panels produce excess energy exported to MSEDCL. At night, you draw power back from the grid. At the end of the billing cycle, you only pay for the net units consumed.',
@@ -271,6 +271,10 @@ export const DEFAULT_CONTENT: SiteContent = {
     workingHours: 'Mon - Sat: 9:30 AM - 6:30 PM'
   },
   projects: DEFAULT_PROJECTS,
+  projectTabsVisibility: {
+    showBeingImplemented: false,
+    showPipeline: false,
+  },
   testimonials: DEFAULT_TESTIMONIALS,
   articles: DEFAULT_ARTICLES,
   openJobs: DEFAULT_JOBS
@@ -280,6 +284,7 @@ const CONTENT_FILE = path.join(process.cwd(), 'data', 'site-content.json');
 
 // In-Memory cache to prevent synchronous disk I/O bottlenecks under high traffic
 let cachedContent: SiteContent | null = null;
+let cachedMtimeMs = 0;
 
 function ensureDataDir() {
   const dir = path.join(process.cwd(), 'data');
@@ -289,9 +294,16 @@ function ensureDataDir() {
 }
 
 export function getSiteContent(): SiteContent {
-  // If memory cache exists, return immediately without touching the filesystem
-  if (cachedContent) {
-    return cachedContent;
+  // Return memory cache immediately if file hasn't changed on disk
+  try {
+    if (cachedContent && fs.existsSync(CONTENT_FILE)) {
+      const mtime = fs.statSync(CONTENT_FILE).mtimeMs;
+      if (mtime === cachedMtimeMs) {
+        return cachedContent;
+      }
+    }
+  } catch {
+    // fall through to reload
   }
 
   try {
@@ -299,15 +311,29 @@ export function getSiteContent(): SiteContent {
     if (!fs.existsSync(CONTENT_FILE)) {
       fs.writeFileSync(CONTENT_FILE, JSON.stringify(DEFAULT_CONTENT, null, 2), 'utf-8');
       cachedContent = DEFAULT_CONTENT;
+      cachedMtimeMs = fs.statSync(CONTENT_FILE).mtimeMs;
       return DEFAULT_CONTENT;
     }
+    const stat = fs.statSync(CONTENT_FILE);
     const data = fs.readFileSync(CONTENT_FILE, 'utf-8');
     const parsed = JSON.parse(data) as SiteContent;
+    cachedMtimeMs = stat.mtimeMs;
+    const normalizeCategory = (cat: string): CMSProject['category'] => {
+      if (cat === 'being_implemented' || cat === 'pipeline') return cat;
+      return 'completed';
+    };
+    const normalizedProjects = Array.isArray(parsed.projects)
+      ? parsed.projects.map((p) => ({ ...p, category: normalizeCategory(String(p.category || 'completed')) }))
+      : DEFAULT_PROJECTS;
     cachedContent = {
       ...DEFAULT_CONTENT,
       ...parsed,
       theme: parsed.theme || DEFAULT_THEME,
-      projects: Array.isArray(parsed.projects) ? parsed.projects : DEFAULT_PROJECTS,
+      projects: normalizedProjects,
+      projectTabsVisibility: parsed.projectTabsVisibility || {
+        showBeingImplemented: false,
+        showPipeline: false,
+      },
       testimonials: Array.isArray(parsed.testimonials) ? parsed.testimonials : DEFAULT_TESTIMONIALS,
       articles: Array.isArray(parsed.articles) ? parsed.articles : DEFAULT_ARTICLES,
       openJobs: Array.isArray(parsed.openJobs) ? parsed.openJobs : DEFAULT_JOBS,
@@ -336,6 +362,10 @@ export function updateSiteContent(updated: Partial<SiteContent>): SiteContent {
     companyContact: { ...current.companyContact, ...(updated.companyContact || {}) },
     theme: updated.theme !== undefined ? updated.theme : (current.theme || DEFAULT_THEME),
     projects: updated.projects !== undefined ? updated.projects : current.projects,
+    projectTabsVisibility:
+      updated.projectTabsVisibility !== undefined
+        ? updated.projectTabsVisibility
+        : (current.projectTabsVisibility || { showBeingImplemented: false, showPipeline: false }),
     testimonials: updated.testimonials !== undefined ? updated.testimonials : current.testimonials,
     articles: updated.articles !== undefined ? updated.articles : current.articles,
     openJobs: updated.openJobs !== undefined ? updated.openJobs : current.openJobs,
@@ -354,10 +384,16 @@ export function updateSiteContent(updated: Partial<SiteContent>): SiteContent {
     const tempFile = `${CONTENT_FILE}.tmp`;
     fs.writeFileSync(tempFile, JSON.stringify(merged, null, 2), 'utf-8');
     fs.renameSync(tempFile, CONTENT_FILE);
+    cachedMtimeMs = fs.statSync(CONTENT_FILE).mtimeMs;
   } catch (err) {
     console.error('Error persisting content to disk:', err);
     // Fallback direct write
     fs.writeFileSync(CONTENT_FILE, JSON.stringify(merged, null, 2), 'utf-8');
+    try {
+      cachedMtimeMs = fs.statSync(CONTENT_FILE).mtimeMs;
+    } catch {
+      cachedMtimeMs = 0;
+    }
   }
 
   return merged;

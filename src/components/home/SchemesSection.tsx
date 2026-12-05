@@ -3,7 +3,8 @@
 import React from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useContent } from '@/context/ContentContext';
-import { Award, CheckCircle, IndianRupee, ArrowRight, FileCheck, Layers } from 'lucide-react';
+import { Award, CheckCircle, ArrowRight, Layers } from 'lucide-react';
+import { ENGINEERING_STRENGTHS } from '@/lib/about-us-data';
 
 export const SchemesSection: React.FC = () => {
   const { t, language } = useLanguage();
@@ -64,9 +65,13 @@ export const SchemesSection: React.FC = () => {
                   <span className="text-sm font-semibold">{isMr ? '३ किलोवॅट किंवा अधिक' : '3 kW or higher'}</span>
                   <span className="text-base font-extrabold text-amber-300">₹ {sub3KwMax.toLocaleString('en-IN')} {isMr ? 'कमाल सबसिडी' : 'Max Subsidy'}</span>
                 </div>
-                <div className="flex items-center justify-between p-3.5 rounded-xl bg-emerald-800/60 border border-emerald-700/60">
-                  <span className="text-sm font-semibold">{isMr ? 'सोसायटी (Common Facilities)' : 'Housing Societies (GHS)'}</span>
-                  <span className="text-base font-extrabold text-amber-300">₹ 18,000 / kW {isMr ? '(कमाल ९ लाख)' : '(Max ₹9L)'}</span>
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 p-3.5 rounded-xl bg-emerald-800/60 border border-emerald-700/60">
+                  <span className="text-sm font-semibold">
+                    {isMr ? 'गृहनिर्माण संस्था (Housing Society): १ kW ते ५०० kW' : 'Housing Society: 1 kW to 500 kW'}
+                  </span>
+                  <span className="text-base font-extrabold text-amber-300 shrink-0">
+                    {isMr ? '₹१८,००० प्रति kW' : '₹18,000 per kW'}
+                  </span>
                 </div>
               </div>
             </div>
@@ -127,60 +132,42 @@ export const SchemesSection: React.FC = () => {
 
         </div>
 
-        {/* 4-Step Net-Metering Flow */}
-        <div className="bg-emerald-50/60 border border-emerald-200/80 rounded-3xl p-8 sm:p-12">
-          <h3 className="text-2xl font-bold text-slate-900 font-['Outfit'] mb-8 text-center">
-            {isMr ? 'महावितरण नेट-मीटरिंग व सबसिडी मिळण्याची ४-टप्पे सोपी प्रक्रिया' : 'Simple 4-Step MSEDCL Net-Metering & Subsidy Process'}
-          </h3>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white p-6 rounded-2xl border border-emerald-100 shadow-xs space-y-2">
-              <div className="w-8 h-8 rounded-full bg-emerald-800 text-white font-extrabold flex items-center justify-center text-sm">
-                1
-              </div>
-              <h4 className="font-bold text-slate-900 font-['Outfit']">
-                {isMr ? 'मोफत साइट सर्व्हे' : 'Site Feasibility'}
-              </h4>
-              <p className="text-slate-600 text-xs leading-relaxed">
-                {isMr ? 'इंजिनिअर छताची तपासणी व वीज मंजुरी भार तपासतात.' : 'Technical check of shadow area and sanctioned load.'}
-              </p>
+        {/* Company Strengths Section */}
+        <div id="company-strengths" className="bg-emerald-50/50 border border-emerald-200/80 rounded-3xl p-8 sm:p-12 scroll-mt-24">
+          <div className="text-center max-w-3xl mx-auto mb-10 space-y-2.5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-emerald-800 border border-emerald-200 text-xs font-bold">
+              <Layers className="w-3.5 h-3.5 text-emerald-600" />
+              <span>{isMr ? 'आमची अभियांत्रिकी सामर्थ्ये' : 'Company Strengths'}</span>
             </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-['Outfit']">
+              {isMr
+                ? 'ग्राहक स्वयम्ऊर्जाची निवड का करतात — प्रमुख सामर्थ्ये'
+                : 'Why Clients Choose SwayamUrja — Our Company Strengths'}
+            </h3>
+          </div>
 
-            <div className="bg-white p-6 rounded-2xl border border-emerald-100 shadow-xs space-y-2">
-              <div className="w-8 h-8 rounded-full bg-emerald-800 text-white font-extrabold flex items-center justify-center text-sm">
-                2
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {ENGINEERING_STRENGTHS.map((st, idx) => (
+              <div
+                key={st.title.en}
+                className="bg-white p-6 rounded-2xl border border-emerald-100 hover:border-emerald-300 shadow-xs hover:shadow-md transition-[box-shadow,border-color] duration-200 space-y-2.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-[11px] font-semibold">
+                    {isMr ? st.tag.mr : st.tag.en}
+                  </span>
+                  <span className="text-xs font-bold text-slate-400 tabular-nums">
+                    0{idx + 1}
+                  </span>
+                </div>
+                <h4 className="font-bold text-slate-900 font-['Outfit'] text-base">
+                  {isMr ? st.title.mr : st.title.en}
+                </h4>
+                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                  {isMr ? st.desc.mr : st.desc.en}
+                </p>
               </div>
-              <h4 className="font-bold text-slate-900 font-['Outfit']">
-                {isMr ? 'ऑनलाइन पोर्टल अर्ज' : 'Portal Registration'}
-              </h4>
-              <p className="text-slate-600 text-xs leading-relaxed">
-                {isMr ? 'पीएम सूर्य घर पोर्टलवर नोंदणी व महावितरण ना हरकत प्रमाणपत्र.' : 'Submission on national portal & MSEDCL sanction.'}
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl border border-emerald-100 shadow-xs space-y-2">
-              <div className="w-8 h-8 rounded-full bg-emerald-800 text-white font-extrabold flex items-center justify-center text-sm">
-                3
-              </div>
-              <h4 className="font-bold text-slate-900 font-['Outfit']">
-                {isMr ? 'टर्नकी इन्स्टॉलेशन' : 'EPC Installation'}
-              </h4>
-              <p className="text-slate-600 text-xs leading-relaxed">
-                {isMr ? 'दर्जेदार सोलर पॅनेल्स, इनव्हर्टर आणि संरचनेची उभारणी.' : 'DCR compliant panels, inverters & earthing setup.'}
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl border border-emerald-100 shadow-xs space-y-2">
-              <div className="w-8 h-8 rounded-full bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center text-sm">
-                4
-              </div>
-              <h4 className="font-bold text-slate-900 font-['Outfit']">
-                {isMr ? 'नेट-मीटर व सबसिडी' : 'Net-Meter & DBT'}
-              </h4>
-              <p className="text-slate-600 text-xs leading-relaxed">
-                {isMr ? 'बाय-डायरेक्शनल मीटर बसवला जातो व सबसिडी थेट बँकेत जमा.' : 'Bidirectional meter install and DBT release in 30 days.'}
-              </p>
-            </div>
+            ))}
           </div>
         </div>
 

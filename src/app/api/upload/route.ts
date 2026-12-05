@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { isAuthenticatedAdmin, isAuthenticatedSuperAdmin } from '@/lib/auth';
 
-const ALLOWED_FOLDERS = new Set(['clients', 'team', 'projects', 'video', 'downloads', 'general']);
+const ALLOWED_FOLDERS = new Set(['clients', 'team', 'projects', 'video', 'downloads', 'general', 'about', 'services']);
 
 const IMAGE_MIME_TO_EXT: Record<string, string[]> = {
   'image/jpeg': ['.jpg', '.jpeg'],

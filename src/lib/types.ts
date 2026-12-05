@@ -26,9 +26,16 @@ export interface MapProject {
   gridSubstation: string;
 }
 
+export type ProjectLifecycleCategory = 'completed' | 'being_implemented' | 'pipeline';
+
+export interface ProjectTabsVisibility {
+  showBeingImplemented: boolean;
+  showPipeline: boolean;
+}
+
 export interface CMSProject {
   id: string;
-  category: 'utility' | 'commercial' | 'residential' | 'agri';
+  category: ProjectLifecycleCategory;
   titleEn: string;
   titleMr: string;
   capacity: string;
@@ -158,6 +165,7 @@ export interface AboutUsContent {
   visionMr: string;
   missionEn: string;
   missionMr: string;
+  coreSectionImage?: string;
   coreFocus: {
     titleEn: string;
     titleMr: string;
@@ -214,6 +222,7 @@ export interface SiteContent {
     workingHours: string;
   };
   projects: CMSProject[];
+  projectTabsVisibility?: ProjectTabsVisibility;
   testimonials: CMSTestimonial[];
   articles: CMSArticle[];
   openJobs: CMSJob[];

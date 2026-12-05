@@ -2082,6 +2082,57 @@ export default function SuperAdminPage() {
                     </div>
                   </div>
                 </div>
+
+                {/* Vision, Mission & Core Focus Section Photograph */}
+                <div className="pt-5 border-t border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+                  <div className="space-y-2">
+                    <label className="block text-xs font-semibold text-slate-300">
+                      Vision, Mission &amp; Core Focus Photo
+                    </label>
+                    <div className="w-full h-36 rounded-xl overflow-hidden border border-slate-700 bg-slate-950">
+                      <img
+                        src={aboutUsForm.coreSectionImage || '/uploads/about/vision-mission-core-focus.webp'}
+                        alt="Vision, Mission & Core Focus"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  </div>
+                  <div className="md:col-span-2 space-y-3">
+                    <p className="text-xs text-slate-400">
+                      Upload or update the framed photograph displayed next to Vision, Mission &amp; Core Focus on <code>/about-us</code>, then click <strong>Save Leadership Message</strong> above.
+                    </p>
+                    <label className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5 border border-slate-700">
+                      <Upload className="w-3.5 h-3.5 text-cyan-400" />
+                      <span>Upload New Photo</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          if (!file) return;
+                          const fd = new FormData();
+                          fd.append('file', file);
+                          fd.append('folder', 'about');
+                          const res = await fetch('/api/upload', { method: 'POST', body: fd });
+                          const data = await res.json();
+                          if (data.success && data.url) {
+                            setAboutUsForm((prev: any) => ({ ...prev, coreSectionImage: data.url }));
+                          } else {
+                            alert(data.error || 'Upload failed');
+                          }
+                        }}
+                      />
+                    </label>
+                    <input
+                      type="text"
+                      value={aboutUsForm.coreSectionImage || ''}
+                      onChange={(e) => setAboutUsForm({ ...aboutUsForm, coreSectionImage: e.target.value })}
+                      className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono text-slate-300"
+                      placeholder="/uploads/about/vision-mission-core-focus.webp"
+                    />
+                  </div>
+                </div>
               </form>
             )}
 
@@ -2169,13 +2220,51 @@ export default function SuperAdminPage() {
             )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
-                <FolderGit2 className="w-6 h-6 text-emerald-400 mb-2" />
-                <h3 className="font-bold text-white text-sm">Projects CRUD</h3>
-                <p className="text-xs text-slate-400 mb-3">{cmsContent?.projects?.length || 6} Commissioned Plants</p>
+              <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                <FolderGit2 className="w-6 h-6 text-emerald-400" />
+                <div>
+                  <h3 className="font-bold text-white text-sm">Projects CRUD &amp; Tabs</h3>
+                  <p className="text-xs text-slate-400">{cmsContent?.projects?.length || 7} Portfolio Projects</p>
+                </div>
+                <div className="flex flex-col gap-1.5 pt-1">
+                  <button
+                    type="button"
+                    disabled={actionLoading}
+                    onClick={() => {
+                      const vis = cmsContent?.projectTabsVisibility || { showBeingImplemented: false, showPipeline: false };
+                      saveContentUpdate({
+                        projectTabsVisibility: { ...vis, showBeingImplemented: !vis.showBeingImplemented },
+                      });
+                    }}
+                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border text-left transition-colors cursor-pointer ${
+                      cmsContent?.projectTabsVisibility?.showBeingImplemented
+                        ? 'bg-emerald-600/20 text-emerald-300 border-emerald-500/40'
+                        : 'bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-700'
+                    }`}
+                  >
+                    Being Implemented Tab: {cmsContent?.projectTabsVisibility?.showBeingImplemented ? 'LIVE' : 'HIDDEN'}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={actionLoading}
+                    onClick={() => {
+                      const vis = cmsContent?.projectTabsVisibility || { showBeingImplemented: false, showPipeline: false };
+                      saveContentUpdate({
+                        projectTabsVisibility: { ...vis, showPipeline: !vis.showPipeline },
+                      });
+                    }}
+                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border text-left transition-colors cursor-pointer ${
+                      cmsContent?.projectTabsVisibility?.showPipeline
+                        ? 'bg-emerald-600/20 text-emerald-300 border-emerald-500/40'
+                        : 'bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-700'
+                    }`}
+                  >
+                    Pipeline Tab: {cmsContent?.projectTabsVisibility?.showPipeline ? 'LIVE' : 'HIDDEN'}
+                  </button>
+                </div>
                 <Link
                   href="/admin"
-                  className="text-xs text-cyan-400 hover:underline flex items-center gap-1 font-semibold"
+                  className="text-xs text-cyan-400 hover:underline flex items-center gap-1 font-semibold pt-1"
                 >
                   Manage in Admin Portal →
                 </Link>

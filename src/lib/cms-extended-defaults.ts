@@ -52,15 +52,15 @@ export const DEFAULT_SERVICES: CMSServiceItem[] = [
     id: 'hybrid',
     enabled: true,
     iconKey: 'Wind',
-    titleEn: 'Solar-Wind Hybrid & Advisory',
-    titleMr: 'सोलर-विंड हायब्रिड व सल्लागार',
+    titleEn: 'Wind & Advisory Services',
+    titleMr: 'पवन व सल्लागार सेवा',
     descEn:
       'Combined solar + wind hybrid systems, repowering, Green Open Access advisory, and bankable Detailed Project Reports (DPRs).',
     descMr:
       'सोलर + पवन हायब्रिड प्रकल्प, रिपॉवरिंग, ग्रीन ओपन अ‍ॅक्सेस सल्लागार आणि बँकेबल सविस्तर प्रकल्प अहवाल (DPR).',
     highlightEn: '1,750+ MW Advisory',
     highlightMr: '१,७५०+ MW सल्लागार',
-    bgImage: '/uploads/projects/krishna-vishwa-vidyapeeth-1000kw.jpg',
+    bgImage: '/uploads/services/wind-advisory.webp',
   },
   {
     id: 'bess',
@@ -74,7 +74,7 @@ export const DEFAULT_SERVICES: CMSServiceItem[] = [
       'पीक शेव्हिंग, ग्रीड स्थैर्य आणि अखंड बॅकअपसाठी लिथियम-आयन BESS प्रणाली — ६०+ MWh पूर्ण व ३०० MWh PMC अनुभव.',
     highlightEn: '60+ MWh Executed',
     highlightMr: '६०+ MWh कार्यान्वित',
-    bgImage: '/uploads/projects/elpro-school-hinjewadi.webp',
+    bgImage: '/uploads/services/bess.webp',
   },
   {
     id: 'om',
@@ -88,7 +88,7 @@ export const DEFAULT_SERVICES: CMSServiceItem[] = [
       'क्लाउड SCADA मॉनिटरिंग, नियमित देखभाल व स्वच्छता वेळापत्रक — ६५+ मेगावॅट सक्रिय O&M पोर्टफोलिओ.',
     highlightEn: '65+ MW Active O&M',
     highlightMr: '६५+ MW सक्रिय O&M',
-    bgImage: '/uploads/projects/the-fern-residency-karad-350kw.webp',
+    bgImage: '/uploads/services/om.webp',
   },
   {
     id: 'drone-gis',
@@ -102,7 +102,7 @@ export const DEFAULT_SERVICES: CMSServiceItem[] = [
       'पवन, सौर आणि कृषी प्रकल्पांसाठी अचूक हवाई सर्वेक्षण, थर्मल हॉटस्पॉट तपासणी, सावली विश्लेषण आणि GIS मॅपिंग.',
     highlightEn: 'Aerial & Thermal GIS',
     highlightMr: 'हवाई व थर्मल GIS',
-    bgImage: '/uploads/video/13mw-solar-plant-poster.webp',
+    bgImage: '/uploads/services/drone-gis.webp',
   },
   {
     id: 'energy-audits',
@@ -116,7 +116,7 @@ export const DEFAULT_SERVICES: CMSServiceItem[] = [
       'औद्योगिक एनर्जी ऑडिट, हार्मोनिक्स व पॉवर-फॅक्टर तपासणी, रूट कॉज अ‍ॅनालिसिस (RCA) आणि CAPA सुधारणा योजना.',
     highlightEn: 'RCA & CAPA Audits',
     highlightMr: 'RCA व CAPA ऑडिट',
-    bgImage: '/uploads/projects/prd-foods-manikchand-990kw.webp',
+    bgImage: '/uploads/services/energy-audits.webp',
   },
   {
     id: 'saur-gram',
@@ -130,7 +130,7 @@ export const DEFAULT_SERVICES: CMSServiceItem[] = [
       'पीएम सूर्य घर अंतर्गत मॉडेल सोलर व्हिलेज (सौर ग्राम) प्रकल्पांची संपूर्ण अंमलबजावणी — ग्रामपंचायतींना १००% सौर स्वयंपूर्णता.',
     highlightEn: 'Model Solar Village',
     highlightMr: 'मॉडेल सोलर व्हिलेज',
-    bgImage: '/uploads/projects/jhulelal-temple-pune-30kw.jpg',
+    bgImage: '/uploads/services/saur-gram.webp',
   },
   {
     id: 'ev-charging',

@@ -15,7 +15,7 @@ export async function syncContentToDatabase(content: SiteContent): Promise<void>
           await tx.project.create({
             data: {
               id: String(p.id).slice(0, 50),
-              category: String(p.category || 'commercial').slice(0, 50),
+              category: String(p.category || 'completed').slice(0, 50),
               titleEn: String(p.titleEn || '').slice(0, 255),
               titleMr: String(p.titleMr || p.titleEn || '').slice(0, 255),
               capacity: String(p.capacity || '').slice(0, 100),

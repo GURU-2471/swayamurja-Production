@@ -179,7 +179,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${outfit.variable} ${notoDevanagari.variable}`}>
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" className={`${inter.variable} ${outfit.variable} ${notoDevanagari.variable}`}>
       <head>
         {/* Schema.org Organization & LocalBusiness JSON-LD */}
         <script
@@ -187,7 +187,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }}
         />
       </head>
-      <body className="antialiased min-h-screen bg-[#f8faf9] text-[#0f172a]">
+      <body suppressHydrationWarning className="antialiased min-h-screen bg-[#f8faf9] text-[#0f172a]">
         <ContentProvider>
           <ThemeApplier />
           <LanguageProvider>{children}</LanguageProvider>
