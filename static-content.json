@@ -53,7 +53,7 @@
   "projects": [
     {
       "id": "proj-krishna-vishwa",
-      "category": "commercial",
+      "category": "completed",
       "titleEn": "Krishna Vishwa Vidyapeeth (Deemed University) Solar Rooftop",
       "titleMr": "कृष्णा विश्व विद्यापीठ (अभिमत विद्यापीठ) रूफटॉप सोलर",
       "capacity": "1,000 kWp (1.0 MW)",
@@ -65,7 +65,7 @@
     },
     {
       "id": "proj-prd-foods",
-      "category": "commercial",
+      "category": "completed",
       "titleEn": "PRD Foods (Manikchand Group) Industrial Solar Plant",
       "titleMr": "पीआरडी फूड्स (माणिकचंद ग्रुप) औद्योगिक सोलर प्रकल्प",
       "capacity": "990 kWp",
@@ -77,7 +77,7 @@
     },
     {
       "id": "proj-fern-hotel",
-      "category": "commercial",
+      "category": "completed",
       "titleEn": "The Fern Residency Hotel Commercial Rooftop Solar",
       "titleMr": "द फर्न रेसिडेन्सी हॉटेल कमर्शियल रूफटॉप सोलर",
       "capacity": "350 kWp",
@@ -89,7 +89,7 @@
     },
     {
       "id": "proj-elpro-school",
-      "category": "commercial",
+      "category": "completed",
       "titleEn": "Elpro International School Rooftop Solar",
       "titleMr": "एल्प्रो इंटरनॅशनल स्कूल रूफटॉप सोलर",
       "capacity": "Institutional Rooftop",
@@ -101,7 +101,7 @@
     },
     {
       "id": "proj-kolte-patil",
-      "category": "residential",
+      "category": "completed",
       "titleEn": "24K Kolte Patil Society Rooftop Solar",
       "titleMr": "२४के कोल्ते पाटील सोसायटी रूफटॉप सोलर",
       "capacity": "60 kWp",
@@ -113,7 +113,7 @@
     },
     {
       "id": "proj-jhulelal-temple",
-      "category": "residential",
+      "category": "completed",
       "titleEn": "Jhulelal Temple Community Rooftop Solar",
       "titleMr": "झुलेलाल मंदिर ट्रस्ट रूफटॉप सोलर",
       "capacity": "30 kWp",
@@ -125,7 +125,7 @@
     },
     {
       "id": "proj-13mw-utility",
-      "category": "utility",
+      "category": "completed",
       "titleEn": "13 MW Utility-Scale Ground-Mounted Solar Park",
       "titleMr": "१३ मेगावॅट भव्य युटिलिटी ग्राउंड-माउंटेड सोलर पार्क",
       "capacity": "13 MW (13,000 kW)",
@@ -136,6 +136,10 @@
       "highlightMr": "महावितरण ३३ केव्ही ग्रीडशी थेट जोडलेला १३ मेगावॅट क्षमतेचा भव्य युटिलिटी ग्राउंड-माउंटेड सोलर पार्क"
     }
   ],
+  "projectTabsVisibility": {
+    "showBeingImplemented": false,
+    "showPipeline": false
+  },
   "testimonials": [
     {
       "id": "test-1",
@@ -216,7 +220,7 @@
       "category": "Technical Guide",
       "readTime": "3 min read",
       "publishDate": "Nov 2026",
-      "image": "/Swayamurja-Production/uploads/projects/the-fern-residency-karad-350kw.jpg",
+      "image": "/Swayamurja-Production/uploads/solar-guide/msedcl-net-metering-process.webp",
       "excerptEn": "Understanding how surplus solar energy units generated during peak sunshine are credited against night consumption.",
       "excerptMr": "दुपारी निर्माण झालेली जास्तीची वीज महावितरण ग्रिडला पाठवून रात्री मोफत कशी वापरायची याची संपूर्ण माहिती.",
       "contentEn": "Net metering is a billing mechanism that credits solar energy system owners for the electricity they add to the grid. During daytime hours, your panels produce excess energy exported to MSEDCL. At night, you draw power back from the grid. At the end of the billing cycle, you only pay for the net units consumed.",
@@ -403,75 +407,82 @@
       "messageEn": "At SwayamUrja, we engineer reliable, high-yield solar power plants for Maharashtra's industrial units, commercial institutions, and farming communities.",
       "messageMr": "स्वयम्ऊर्जा मध्ये, आमचे उद्दिष्ट केवळ सोलर पॅनेल बसवणे एवढेच नाही; तर महाराष्ट्रातील औद्योगिक उद्योग, व्यावसायिक संस्था आणि प्रगतीशील शेतकरी यांच्यासाठी दीर्घकालीन ऊर्जा सुरक्षा निर्माण करणे हे आहे. ५०+ मेगावॅट कार्यान्वित क्षमतेसह, आमची उत्कृष्ट अभियांत्रिकी आणि विश्वासार्हतेने १२००+ ग्राहकांचा विश्वास संपादन केला आहे."
     },
-    "visionEn": "To lead Maharashtra's transition to 100% clean, decentralized solar power through engineering excellence and customer trust.",
-    "visionMr": "अभियांत्रिकी उत्कृष्टता आणि ग्राहकांच्या विश्वासाद्वारे महाराष्ट्राला १००% स्वच्छ, विकेंद्रित सौर ऊर्जेकडे नेणे.",
-    "missionEn": "Deliver robust, high-yield solar EPC solutions that maximize return on investment, eliminate power outages, and preserve our environment for future generations.",
-    "missionMr": "गुंतवणुकीवर जास्तीत जास्त परतावा देणारे, अखंड वीज पुरवणारे आणि पर्यावरणाचे रक्षण करणारे मजबूत, उच्च-कार्यक्षम सोलर प्रकल्प उभारणे.",
+    "visionEn": "To Add Value through the Green Energy Solutions towards a Sustainable Eco-system.",
+    "visionMr": "शाश्वत परिसंस्थेसाठी हरित ऊर्जा उपायांद्वारे मूल्यवर्धन करणे.",
+    "missionEn": "Provide the Best & Reliable Services towards Delightful Experience to the Clients & Stake-Holders.",
+    "missionMr": "ग्राहक आणि सर्व भागधारकांना आनंददायी अनुभव देण्यासाठी सर्वोत्तम व विश्वासार्ह सेवा प्रदान करणे.",
     "coreFocus": [
       {
-        "titleEn": "Industrial & Commercial Solar",
-        "titleMr": "औद्योगिक आणि व्यावसायिक सोलर",
-        "descEn": "Turnkey rooftop and ground-mount plants designed for high-consumption factories and commercial hubs.",
-        "descMr": "कारखाने आणि व्यावसायिक संकुलांसाठी उच्च-कार्यक्षम रूफटॉप व ग्राउंड-माउंट प्रकल्प.",
-        "icon": "Factory"
-      },
-      {
-        "titleEn": "Utility-Scale Solar Parks",
-        "titleMr": "युटिलिटी-स्केल सोलर पार्क",
-        "descEn": "Multi-megawatt grid-tied solar farms powering regional industrial grids and MSEDCL feed-ins.",
-        "descMr": "महावितरण ग्रीडला वीज पुरवणारे बहु-मेगावॅट क्षमतेचे मोठे सोलर पार्क.",
-        "icon": "Zap"
-      },
-      {
-        "titleEn": "Agricultural Solar (PM-KUSUM)",
-        "titleMr": "कृषी सोलर (पीएम-कुसुम)",
-        "descEn": "Daytime uninterrupted irrigation solar pumps empowering Maharashtra farmers.",
-        "descMr": "शेतकऱ्यांसाठी दिवसा अखंड वीज आणि सिंचन देणारे पीएम-कुसुम सोलर पंप.",
+        "titleEn": "Clean & Green Energy Solutions",
+        "titleMr": "स्वच्छ व हरित ऊर्जा उपाय",
+        "descEn": "",
+        "descMr": "",
         "icon": "SunMedium"
       },
       {
-        "titleEn": "Residential Rooftop Solar",
-        "titleMr": "निवासी रूफटॉप सोलर",
-        "descEn": "PM Surya Ghar subsidy-enabled smart rooftop systems cutting home bills to zero.",
-        "descMr": "घरगुती वीज बिल शून्य करणारी पीएम सूर्य घर अनुदानयुक्त रूफटॉप प्रणाली.",
-        "icon": "Home"
+        "titleEn": "Environment, Sustainability & Governance (ESG)",
+        "titleMr": "पर्यावरण, शाश्वतता व सुशासन (ESG)",
+        "descEn": "",
+        "descMr": "",
+        "icon": "ShieldCheck"
+      },
+      {
+        "titleEn": "Continual Improvement towards Excellence",
+        "titleMr": "उत्कृष्टतेकडे सातत्यपूर्ण सुधारणा",
+        "descEn": "",
+        "descMr": "",
+        "icon": "Zap"
+      },
+      {
+        "titleEn": "Win-win situation for all the Stake Holders",
+        "titleMr": "सर्व भागधारकांसाठी परस्पर लाभदायक (Win-Win) सहकार्य",
+        "descEn": "",
+        "descMr": "",
+        "icon": "Handshake"
+      },
+      {
+        "titleEn": "Legacy through the Social Contribution",
+        "titleMr": "सामाजिक योगदानातून चिरस्थायी वारसा",
+        "descEn": "",
+        "descMr": "",
+        "icon": "Award"
       }
     ],
     "coreValues": [
       {
         "letter": "M",
-        "titleEn": "Mastery in Engineering",
-        "titleMr": "अभियांत्रिकी प्रभुत्व",
-        "descEn": "Tier-1 component selection, rigorous structural calculations, and zero-defect installation standards.",
-        "descMr": "दर्जेदार उपकरणे, सुरक्षित रचना आणि अचूक कामाचे निकष."
+        "titleEn": "Morality",
+        "titleMr": "नीतिमत्ता",
+        "descEn": "Uncompromising ethical standards in all commercial dealings, regulatory compliances, and customer commitments.",
+        "descMr": "सर्व व्यावसायिक व्यवहार, शासकीय नियमांचे पालन आणि ग्राहकांशी दिलेल्या शब्दाला जागणारी उच्च नैतिक मूल्ये."
       },
       {
         "letter": "I",
-        "titleEn": "Integrity & Transparency",
-        "titleMr": "प्रामाणिकपणा आणि पारदर्शकता",
-        "descEn": "Honest yield forecasts, transparent billing, and reliable post-commissioning warranties.",
-        "descMr": "पारदर्शक व्यवहार, अचूक अंदाज आणि विश्वासार्ह सेवा."
+        "titleEn": "Integrity",
+        "titleMr": "प्रामाणिकपणा",
+        "descEn": "Honest generation yield forecasts, transparent billing, and reliable post-commissioning warranties.",
+        "descMr": "पारदर्शक व्यवहार, सौर निर्मितीचे अचूक अंदाज आणि प्रकल्प उभारणीनंतर विश्वासार्ह हमी."
       },
       {
         "letter": "T",
-        "titleEn": "Timely Execution",
-        "titleMr": "वेळेवर पूर्तता",
-        "descEn": "Strict milestone adherence from civil foundation to MSEDCL net-meter synchronisation.",
-        "descMr": "साइट सर्व्हेपासून ते महावितरण नेट-मीटरिंगपर्यंत सर्व कामे वेळेवर."
+        "titleEn": "Transparency",
+        "titleMr": "पारदर्शकता",
+        "descEn": "Clear, upfront technical communication from design, component selection, to MSEDCL grid sync.",
+        "descMr": "प्रकल्प आराखडा, उपकरणांची निवड ते महावितरण ग्रीड जोडणीपर्यंत प्रत्येक टप्प्यावर स्पष्ट व पारदर्शक संवाद."
       },
       {
         "letter": "R",
-        "titleEn": "Reliability & Uptime",
-        "titleMr": "विश्वासार्हता आणि सातत्य",
-        "descEn": "Proactive remote SCADA telemetry ensuring >99% plant availability across all weather conditions.",
-        "descMr": "अखंड कामगिरी आणि २४/७ रिमोट मॉनिटरिंग हमी."
+        "titleEn": "Reliability",
+        "titleMr": "विश्वासार्हता",
+        "descEn": "Proactive remote SCADA telemetry ensuring >99.4% plant availability across all weather conditions.",
+        "descMr": "सर्व ऋतूंमध्ये ९९.४% पेक्षा जास्त प्लांट अपटाइम देणारी २४/७ रिमोट स्कॅडा मॉनिटरिंग हमी."
       },
       {
         "letter": "A",
-        "titleEn": "Accountability to Customers",
-        "titleMr": "ग्राहकांशी बांधिलकी",
-        "descEn": "Lifelong operational stewardship and rapid on-ground response for peak kilowatt generation.",
-        "descMr": "प्रकल्प उभारणीनंतरही अखंड देखभाल आणि जलद सेवा सहाय्य."
+        "titleEn": "Authenticity",
+        "titleMr": "सत्यता आणि अस्सलता",
+        "descEn": "Genuine Tier-1 equipment, tested engineering practices, and authentic lifelong stewardship for every client.",
+        "descMr": "अस्सल टियर-१ प्रमाणित उपकरणे, दर्जेदार अभियांत्रिकी आणि ग्राहकांसाठी आजन्म सेवा सहाय्य."
       }
     ],
     "teamMembers": [
@@ -497,7 +508,8 @@
         "linkedin": "https://www.linkedin.com/company/swayamurja-renewable-energy-pvt-ltd/",
         "order": 2
       }
-    ]
+    ],
+    "coreSectionImage": "/Swayamurja-Production/uploads/about/vision-mission-core-focus.webp"
   },
   "videoSection": {
     "enabled": true,
