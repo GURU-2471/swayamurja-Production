@@ -355,7 +355,7 @@ export const MaharashtraMap: React.FC = () => {
                       key={st.id}
                       type="button"
                       onClick={() => setSelectedId(st.id)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer tabular-nums ${
+                      className={`min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border transition-colors cursor-pointer tabular-nums ${
                         isSelected
                           ? 'bg-emerald-700 text-white border-amber-400'
                           : 'bg-slate-900 text-slate-300 border-slate-700/80 hover:border-slate-500 hover:text-white'

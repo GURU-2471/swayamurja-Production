@@ -12,7 +12,7 @@ export const ClientsSlider: React.FC = () => {
   const { content } = useContent();
   const isMr = language === 'mr';
 
-  const clients: CMSClient[] = (content?.clients && content.clients.length > 0)
+  const rawClients: CMSClient[] = (content?.clients && content.clients.length > 0)
     ? content.clients
     : [
         { id: 'c-1', name: 'Ajanta Universal Fabrics Ltd', logo: '/uploads/clients/client-1.webp' },
@@ -23,6 +23,7 @@ export const ClientsSlider: React.FC = () => {
         { id: 'c-6', name: 'Spark Engineers', logo: '/uploads/clients/spark-engineers.webp' },
         { id: 'c-7', name: 'Unique Tools', logo: '/uploads/clients/unique-tools.webp' },
       ];
+  const clients = rawClients.filter((c) => Boolean(c && c.logo && c.logo.trim().length > 0));
 
   // Duplicate for seamless infinite marquee loop
   const marqueeList = [...clients, ...clients];

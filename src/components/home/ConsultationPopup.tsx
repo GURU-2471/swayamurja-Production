@@ -26,7 +26,7 @@ export const ConsultationPopup: React.FC = () => {
   const [pinCode, setPinCode] = useState('');
   const [phone, setPhone] = useState('');
   const [monthlyBill, setMonthlyBill] = useState('');
-  const [dpdpConsent, setDpdpConsent] = useState(true);
+  const [dpdpConsent, setDpdpConsent] = useState(false);
   const [websiteHp, setWebsiteHp] = useState(''); // anti-bot honeypot
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -132,17 +132,17 @@ export const ConsultationPopup: React.FC = () => {
       onClick={() => setOpen(false)}
     >
       <div
-        className="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 grid grid-cols-1 md:grid-cols-12"
+        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-slate-200 grid grid-cols-1 md:grid-cols-12"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close Button */}
+        {/* Close Button (>=44px tap target) */}
         <button
           type="button"
           onClick={() => setOpen(false)}
           aria-label={isMr ? 'बंद करा' : 'Close consultation popup'}
-          className="absolute top-3.5 right-3.5 z-20 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute top-3 right-3 z-20 w-11 h-11 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 flex items-center justify-center transition-colors cursor-pointer"
         >
-          <X className="w-4 h-4" />
+          <X className="w-5 h-5" />
         </button>
 
         {/* Left Visual Column */}

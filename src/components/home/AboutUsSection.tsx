@@ -358,7 +358,7 @@ export const AboutUsSection: React.FC = () => {
                     role="tab"
                     aria-selected={ceoTab === 'gratitude'}
                     onClick={() => setCeoTab('gratitude')}
-                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                       ceoTab === 'gratitude'
                         ? 'bg-emerald-600 text-white'
                         : 'bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white'
@@ -373,7 +373,7 @@ export const AboutUsSection: React.FC = () => {
                     role="tab"
                     aria-selected={ceoTab === 'career'}
                     onClick={() => setCeoTab('career')}
-                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                       ceoTab === 'career'
                         ? 'bg-emerald-600 text-white'
                         : 'bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white'
@@ -388,7 +388,7 @@ export const AboutUsSection: React.FC = () => {
                     role="tab"
                     aria-selected={ceoTab === 'academic'}
                     onClick={() => setCeoTab('academic')}
-                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                       ceoTab === 'academic'
                         ? 'bg-emerald-600 text-white'
                         : 'bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white'
@@ -822,11 +822,11 @@ export const AboutUsSection: React.FC = () => {
               <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 font-['Outfit'] tracking-tight">
                 {isMr ? (
                   <>
-                    आमची मूळ मूल्ये : <span className="text-emerald-700">M · I · T · R · A</span>
+                    आमची मूळ मूल्ये : <span className="text-emerald-700 whitespace-nowrap">M · I · T · R · A</span>
                   </>
                 ) : (
                   <>
-                    Our Core Values : <span className="text-emerald-700">M · I · T · R · A</span>
+                    Our Core Values : <span className="text-emerald-700 whitespace-nowrap">M · I · T · R · A</span>
                   </>
                 )}
               </h2>
@@ -994,14 +994,15 @@ export const AboutUsSection: React.FC = () => {
                 unoptimized
                 priority={slideIdx === 0}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent pointer-events-none" />
+              {/* Bottom gradient ONLY on md+ desktop where caption overlays the photo */}
+              <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent pointer-events-none" />
 
-              {/* Prev / Next Controls */}
+              {/* Prev / Next Controls (>=44px tap targets) */}
               <button
                 type="button"
                 onClick={prevSlide}
                 aria-label={isMr ? 'मागील टीम फोटो' : 'Previous team photo'}
-                className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-950/75 hover:bg-slate-900 border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-slate-950/75 hover:bg-slate-900 border border-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -1009,7 +1010,7 @@ export const AboutUsSection: React.FC = () => {
                 type="button"
                 onClick={nextSlide}
                 aria-label={isMr ? 'पुढील टीम फोटो' : 'Next team photo'}
-                className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-950/75 hover:bg-slate-900 border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-slate-950/75 hover:bg-slate-900 border border-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -1019,24 +1020,24 @@ export const AboutUsSection: React.FC = () => {
                 {slideIdx + 1} / {TEAM_PHOTO_SLIDES.length}
               </div>
 
-              {/* Bottom Caption & 65+ Badge */}
-              <div className="absolute bottom-0 inset-x-0 p-4 sm:p-6 md:p-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 z-10">
+              {/* Desktop (md+) Overlay Caption & 65+ Badge */}
+              <div className="hidden md:flex absolute bottom-0 inset-x-0 p-8 items-end justify-between gap-4 z-10">
                 <div className="space-y-1.5">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-800/90 text-emerald-300 border border-emerald-400/30 text-xs font-medium">
                     <Users className="w-3.5 h-3.5" />
                     {isMr ? 'आमचा सर्वात मोठा ठेवा (Our Asset)' : 'Our Asset – Our Driving Force'}
                   </span>
-                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white font-['Outfit']">
+                  <h3 className="text-2xl lg:text-3xl font-bold text-white font-['Outfit']">
                     {isMr
                       ? 'स्वयम्ऊर्जा-मित्र (SwayamUrja-MITRA) ६५+ तज्ज्ञांची समर्पित टीम'
                       : 'Team of 65+ SwayamUrja-MITRA Solar EPC Specialists'}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-200 max-w-2xl leading-relaxed">
+                  <p className="text-sm text-slate-200 max-w-2xl leading-relaxed">
                     {isMr ? activeSlide.captionMr : activeSlide.captionEn}
                   </p>
                 </div>
                 <div className="shrink-0 flex items-center gap-3 bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/20 tabular-nums">
-                  <div className="text-2xl sm:text-3xl font-bold text-amber-400 font-['Outfit']">65+</div>
+                  <div className="text-3xl font-bold text-amber-400 font-['Outfit']">65+</div>
                   <div className="text-xs text-slate-200 leading-tight">
                     {isMr ? (
                       <>
@@ -1054,6 +1055,30 @@ export const AboutUsSection: React.FC = () => {
                   </div>
                 </div>
               </div>
+            </div>
+
+            {/* Mobile (< md) Clean Caption Panel BELOW the photo (0% overlap, 100% visible team photo) */}
+            <div className="md:hidden bg-slate-900 p-5 border-t border-slate-800 space-y-3">
+              <div className="flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 text-emerald-300 border border-emerald-400/30 text-xs font-medium">
+                  <Users className="w-3.5 h-3.5 shrink-0" />
+                  {isMr ? 'आमचा सर्वात मोठा ठेवा' : 'Our Asset – Our Driving Force'}
+                </span>
+                <div className="shrink-0 flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-lg border border-white/15 tabular-nums">
+                  <span className="text-base font-bold text-amber-400 font-['Outfit']">65+</span>
+                  <span className="text-[11px] text-slate-200 font-medium">
+                    {isMr ? 'तज्ज्ञ' : 'Specialists'}
+                  </span>
+                </div>
+              </div>
+              <h3 className="text-lg font-bold text-white font-['Outfit'] leading-snug">
+                {isMr
+                  ? 'स्वयम्ऊर्जा-मित्र (SwayamUrja-MITRA) ६५+ तज्ज्ञांची समर्पित टीम'
+                  : 'Team of 65+ SwayamUrja-MITRA Solar EPC Specialists'}
+              </h3>
+              <p className="text-xs text-slate-300 leading-relaxed">
+                {isMr ? activeSlide.captionMr : activeSlide.captionEn}
+              </p>
             </div>
 
             {/* Slide Dot Indicators Strip */}
@@ -1168,7 +1193,7 @@ export const AboutUsSection: React.FC = () => {
                     href={doc.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-semibold transition-colors"
+                    className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-semibold transition-colors"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>{isMr ? 'पहा' : 'View'}</span>
@@ -1176,7 +1201,7 @@ export const AboutUsSection: React.FC = () => {
                   <a
                     href={doc.href}
                     download={doc.fileName}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold transition-colors"
+                    className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold transition-colors"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>{isMr ? 'डाउनलोड' : 'Download'}</span>

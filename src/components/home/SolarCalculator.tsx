@@ -61,7 +61,7 @@ export const SolarCalculator: React.FC = () => {
         <div className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950 rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-2xl border border-emerald-800">
           
           {/* Category Tabs */}
-          <div className="flex flex-wrap justify-center gap-3 mb-10">
+          <div className="grid grid-cols-1 sm:flex sm:flex-wrap sm:justify-center gap-3 mb-10">
             <button
               type="button"
               onClick={() => handleCategoryChange('residential')}
@@ -70,13 +70,13 @@ export const SolarCalculator: React.FC = () => {
                   ? { backgroundColor: theme.primaryColor || '#f59e0b', color: '#ffffff' }
                   : {}
               }
-              className={`flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-colors cursor-pointer ${
+              className={`w-full sm:w-auto min-h-[48px] flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-colors cursor-pointer ${
                 category === 'residential'
-                  ? 'shadow-lg scale-105'
+                  ? 'shadow-lg sm:scale-105'
                   : 'bg-emerald-800/60 text-emerald-200 hover:bg-emerald-800'
               }`}
             >
-              <Home className="w-4 h-4" />
+              <Home className="w-4 h-4 shrink-0" />
               <span>{t('calc_tab_res')}</span>
             </button>
 
@@ -88,13 +88,13 @@ export const SolarCalculator: React.FC = () => {
                   ? { backgroundColor: theme.primaryColor || '#f59e0b', color: '#ffffff' }
                   : {}
               }
-              className={`flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-colors cursor-pointer ${
+              className={`w-full sm:w-auto min-h-[48px] flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-colors cursor-pointer ${
                 category === 'commercial'
-                  ? 'shadow-lg scale-105'
+                  ? 'shadow-lg sm:scale-105'
                   : 'bg-emerald-800/60 text-emerald-200 hover:bg-emerald-800'
               }`}
             >
-              <Building className="w-4 h-4" />
+              <Building className="w-4 h-4 shrink-0" />
               <span>{t('calc_tab_com')}</span>
             </button>
 
@@ -106,13 +106,13 @@ export const SolarCalculator: React.FC = () => {
                   ? { backgroundColor: theme.primaryColor || '#f59e0b', color: '#ffffff' }
                   : {}
               }
-              className={`flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-colors cursor-pointer ${
+              className={`w-full sm:w-auto min-h-[48px] flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-colors cursor-pointer ${
                 category === 'housing'
-                  ? 'shadow-lg scale-105'
+                  ? 'shadow-lg sm:scale-105'
                   : 'bg-emerald-800/60 text-emerald-200 hover:bg-emerald-800'
               }`}
             >
-              <Users className="w-4 h-4" />
+              <Users className="w-4 h-4 shrink-0" />
               <span>{t('calc_tab_soc')}</span>
             </button>
           </div>
@@ -137,18 +137,20 @@ export const SolarCalculator: React.FC = () => {
                 </span>
               </div>
 
-              {/* Slider Input */}
-              <input
-                id="calcBillSlider"
-                name="calcMonthlyBill"
-                type="range"
-                min={min}
-                max={max}
-                step={step}
-                value={bill}
-                onChange={(e) => setBill(Number(e.target.value))}
-                className="w-full h-3 bg-emerald-800 rounded-lg appearance-none cursor-pointer accent-amber-400 focus:outline-hidden"
-              />
+              {/* Slider Input (padded touch zone for comfortable mobile dragging) */}
+              <div className="py-2">
+                <input
+                  id="calcBillSlider"
+                  name="calcMonthlyBill"
+                  type="range"
+                  min={min}
+                  max={max}
+                  step={step}
+                  value={bill}
+                  onChange={(e) => setBill(Number(e.target.value))}
+                  className="w-full h-3.5 bg-emerald-800 rounded-lg appearance-none cursor-pointer accent-amber-400 focus:outline-hidden"
+                />
+              </div>
 
               <div className="flex justify-between text-xs text-emerald-300 font-medium">
                 <span>₹ {min.toLocaleString('en-IN')}</span>

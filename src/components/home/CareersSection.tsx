@@ -124,7 +124,7 @@ export const CareersSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => applyViaWhatsApp(job.titleEn)}
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
+                  className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
                 >
                   <MessageSquare className="w-4 h-4 text-amber-300" />
                   <span>{isMr ? 'व्हॉट्सअ‍ॅपवर अर्ज करा' : 'Apply via WhatsApp'}</span>

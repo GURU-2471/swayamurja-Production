@@ -63,7 +63,7 @@ export const Navbar: React.FC = () => {
           <Link href="/" className="flex items-center gap-3 shrink-0">
             {!logoError ? (
               <div
-                className="relative w-[195px] h-[42px] sm:w-[240px] sm:h-[52px] overflow-hidden flex items-center"
+                className="relative w-[162px] h-[36px] min-[390px]:w-[185px] min-[390px]:h-[40px] sm:w-[240px] sm:h-[52px] overflow-hidden flex items-center shrink-0"
               >
                 <Image
                   src="/assets/logo.webp"
@@ -251,8 +251,8 @@ export const Navbar: React.FC = () => {
                   type="button"
                   onClick={() => setLanguage(lang)}
                   style={language === lang ? { backgroundColor: '#0f172a', color: '#ffffff' } : {}}
-                  className={`px-2.5 py-1 text-xs font-semibold rounded-full transition-colors ${
-                    language === lang ? 'shadow-xs' : 'text-slate-500'
+                  className={`min-h-[36px] min-w-[38px] px-3 py-1.5 text-xs font-semibold rounded-full transition-colors cursor-pointer ${
+                    language === lang ? 'shadow-xs' : 'text-slate-600'
                   }`}
                 >
                   {lang === 'en' ? 'EN' : 'मर'}
@@ -264,7 +264,7 @@ export const Navbar: React.FC = () => {
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
-              className="p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors"
+              className="w-11 h-11 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors flex items-center justify-center cursor-pointer"
               aria-label="Toggle menu"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -288,18 +288,18 @@ export const Navbar: React.FC = () => {
 
           {/* Mobile About Us Accordion */}
           <div>
-            <div className="flex items-center justify-between w-full py-3 text-[15px] font-semibold text-slate-700 border-b border-slate-50">
+            <div className="flex items-center justify-between w-full text-[15px] font-semibold text-slate-700 border-b border-slate-50">
               <Link
                 href="/about-us"
                 onClick={() => setMobileOpen(false)}
-                className="hover:text-emerald-700 flex-1"
+                className="flex items-center py-3 hover:text-emerald-700 flex-1"
               >
                 {isMr ? 'आमच्याबद्दल' : 'About Us'}
               </Link>
               <button
                 type="button"
                 onClick={() => setMobileAboutOpen(!mobileAboutOpen)}
-                className="p-1 text-slate-500 hover:text-emerald-600"
+                className="w-11 h-11 flex items-center justify-center text-slate-500 hover:text-emerald-600 cursor-pointer"
                 aria-label="Toggle About Us sublinks"
               >
                 <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileAboutOpen ? 'rotate-180' : ''}`} />

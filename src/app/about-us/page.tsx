@@ -126,53 +126,53 @@ export default function AboutUsPage() {
             ))}
           </div>
 
-          {/* In-page Jump Navigation Pills */}
+          {/* In-page Jump Navigation Pills (>=40px touch height) */}
           <div className="pt-6 flex flex-wrap gap-2 text-xs font-semibold">
             <a
               href="#about-ceo"
-              className="px-3.5 py-1.5 rounded-full bg-emerald-600/70 hover:bg-emerald-500 text-white transition-colors border border-emerald-400/40"
+              className="min-h-[40px] inline-flex items-center px-3.5 py-2 rounded-full bg-emerald-600/70 hover:bg-emerald-500 text-white transition-colors border border-emerald-400/40"
             >
               {isMr ? 'व्यवस्थापकीय संचालक परिचय ↓' : 'MD & CEO Dossier ↓'}
             </a>
             <a
               href="#about-credentials"
-              className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/20"
+              className="min-h-[40px] inline-flex items-center px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/20"
             >
               {isMr ? 'मान्यता व प्रमाणपत्रे ↓' : 'Empanelments ↓'}
             </a>
             <a
               href="#about-vision"
-              className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/20"
+              className="min-h-[40px] inline-flex items-center px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/20"
             >
               {isMr ? 'दृष्टिकोन, ध्येय व कार्यक्षेत्र ↓' : 'Vision, Mission & Core Focus ↓'}
             </a>
             <a
               href="#about-strengths"
-              className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/20"
+              className="min-h-[40px] inline-flex items-center px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/20"
             >
               {isMr ? 'अभियांत्रिकी सामर्थ्य ↓' : 'Strengths & Synergy ↓'}
             </a>
             <a
               href="#about-awards"
-              className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/20"
+              className="min-h-[40px] inline-flex items-center px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/20"
             >
               {isMr ? 'पुरस्कार व सन्मान ↓' : 'Awards (2021–2026) ↓'}
             </a>
             <a
               href="#about-values"
-              className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/20"
+              className="min-h-[40px] inline-flex items-center px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/20"
             >
               {isMr ? 'MITRA मूल्ये ↓' : 'MITRA Values ↓'}
             </a>
             <a
               href="#about-team"
-              className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/20"
+              className="min-h-[40px] inline-flex items-center px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/20"
             >
               {isMr ? '६५+ आमची टीम ↓' : '65+ Team ↓'}
             </a>
             <a
               href="#about-downloads"
-              className="px-3.5 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 transition-colors border border-amber-400/30"
+              className="min-h-[40px] inline-flex items-center px-3.5 py-2 rounded-full bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 transition-colors border border-amber-400/30"
             >
               {isMr ? 'प्रोफाइल व ब्रोशर (PDF) ↓' : 'Profile & Brochures ↓'}
             </a>
