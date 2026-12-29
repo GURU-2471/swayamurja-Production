@@ -3,8 +3,7 @@
 import React from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useContent } from '@/context/ContentContext';
-import { Award, CheckCircle, ArrowRight, Layers } from 'lucide-react';
-import { ENGINEERING_STRENGTHS } from '@/lib/about-us-data';
+import { Award, CheckCircle, ArrowRight } from 'lucide-react';
 
 export const SchemesSection: React.FC = () => {
   const { t, language } = useLanguage();
@@ -34,7 +33,7 @@ export const SchemesSection: React.FC = () => {
         </div>
 
         {/* Subsidy Cards Comparison */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           
           {/* PM Surya Ghar Card */}
           <div className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950 rounded-3xl p-8 sm:p-10 text-white shadow-xl border border-emerald-800 flex flex-col justify-between">
@@ -130,45 +129,6 @@ export const SchemesSection: React.FC = () => {
             </div>
           </div>
 
-        </div>
-
-        {/* Company Strengths Section */}
-        <div id="company-strengths" className="bg-emerald-50/50 border border-emerald-200/80 rounded-3xl p-8 sm:p-12 scroll-mt-24">
-          <div className="text-center max-w-3xl mx-auto mb-10 space-y-2.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-emerald-800 border border-emerald-200 text-xs font-bold">
-              <Layers className="w-3.5 h-3.5 text-emerald-600" />
-              <span>{isMr ? 'आमची अभियांत्रिकी सामर्थ्ये' : 'Company Strengths'}</span>
-            </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-['Outfit']">
-              {isMr
-                ? 'ग्राहक स्वयम्ऊर्जाची निवड का करतात — प्रमुख सामर्थ्ये'
-                : 'Why Clients Choose SwayamUrja — Our Company Strengths'}
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {ENGINEERING_STRENGTHS.map((st, idx) => (
-              <div
-                key={st.title.en}
-                className="bg-white p-6 rounded-2xl border border-emerald-100 hover:border-emerald-300 shadow-xs hover:shadow-md transition-[box-shadow,border-color] duration-200 space-y-2.5"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-[11px] font-semibold">
-                    {isMr ? st.tag.mr : st.tag.en}
-                  </span>
-                  <span className="text-xs font-bold text-slate-400 tabular-nums">
-                    0{idx + 1}
-                  </span>
-                </div>
-                <h4 className="font-bold text-slate-900 font-['Outfit'] text-base">
-                  {isMr ? st.title.mr : st.title.en}
-                </h4>
-                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                  {isMr ? st.desc.mr : st.desc.en}
-                </p>
-              </div>
-            ))}
-          </div>
         </div>
 
       </div>

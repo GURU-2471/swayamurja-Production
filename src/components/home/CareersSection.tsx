@@ -81,7 +81,7 @@ export const CareersSection: React.FC = () => {
           <p className="text-slate-600 text-sm sm:text-base">
             {isMr
               ? 'सोलर क्षेत्रातील अनुभवी अभियंते व प्रोफेशनल्ससाठी संधी. १-क्लिकमध्ये थेट व्हॉट्सअ‍ॅपवर अर्ज करा.'
-              : 'Join our 65+ SwayamUrja-MITRA team powering homes and factories. Apply directly via WhatsApp.'}
+              : 'Join our 70+ SwayamUrja-MITRA team powering homes and factories. Apply directly via WhatsApp.'}
           </p>
         </div>
 

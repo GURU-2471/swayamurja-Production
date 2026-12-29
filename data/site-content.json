@@ -9,10 +9,10 @@
     "tagline": "Deep corporate midnight sapphire with radiant solar amber highlights. Clean & enterprise-grade."
   },
   "stats": {
-    "totalMw": "1,600+ MW",
+    "totalMw": "1,750+ MW",
     "totalMwLabel": {
-      "en": "Wind & Solar Developed",
-      "mr": "विकसित पवन व सौर प्रकल्प"
+      "en": "Wind & Solar Advisory",
+      "mr": "पवन व सौर सल्लागार"
     },
     "clients": "610+",
     "clientsLabel": {
@@ -401,7 +401,7 @@
       "name": "Rahul Nalawade",
       "designationEn": "Founder, Managing Director & CEO",
       "designationMr": "संस्थापक, व्यवस्थापकीय संचालक आणि मुख्य कार्यकारी अधिकारी",
-      "photo": "/uploads/team/rahul-nalawade.jpg",
+      "photo": "/uploads/team/rahul-nalawade.webp",
       "quoteEn": "True energy independence begins when every enterprise and household produces their own clean, renewable power.",
       "quoteMr": "प्रत्येक व्यवसाय आणि कुटुंब स्वतःची स्वच्छ, नवीकरणीय ऊर्जा निर्माण करेल तेव्हाच खरी ऊर्जा स्वावलंबता सुरू होईल.",
       "messageEn": "At SwayamUrja, we engineer reliable, high-yield solar power plants for Maharashtra's industrial units, commercial institutions, and farming communities.",
@@ -493,13 +493,13 @@
         "designationMr": "संस्थापक, व्यवस्थापकीय संचालक आणि मुख्य कार्यकारी अधिकारी",
         "bioEn": "Pioneering Maharashtra's renewable energy landscape with 15+ years of strategic EPC execution and 50+ MW delivered across C&I and Utility scale.",
         "bioMr": "१५+ वर्षांचा अनुभव आणि ५०+ मेगावॅट सोलर प्रकल्पांची यशस्वी उभारणी.",
-        "photo": "/uploads/team/rahul-nalawade.jpg",
-        "linkedin": "https://www.linkedin.com/company/swayamurja-renewable-energy-pvt-ltd/",
+        "photo": "/uploads/team/rahul-nalawade.webp",
+        "linkedin": "https://www.linkedin.com/in/rahul-nalawade/",
         "order": 1
       },
       {
         "id": "tm-2",
-        "name": "SwayamUrja-MITRA Team (60+ Specialists)",
+        "name": "SwayamUrja-MITRA Team (70+ Specialists)",
         "designationEn": "Solar Engineering, Design, Liaison & 24/7 O&M",
         "designationMr": "सौर अभियांत्रिकी, डिझाईन, समन्वय आणि २४/७ ओ अँड एम",
         "bioEn": "A dedicated powerhouse of 65+ certified solar engineers, PVsyst designers, electrical technicians, and MSEDCL net-metering specialists.",

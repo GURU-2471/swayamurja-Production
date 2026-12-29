@@ -133,7 +133,7 @@ export const SOLAR_GUIDES: SolarGuideArticle[] = [
     readTimeMr: '४ मिनिटे वाचन',
     updatedEn: 'Updated 2026',
     updatedMr: 'अद्ययावत २०२६',
-    coverImage: '/uploads/projects/elpro-school-hinjewadi.webp',
+    coverImage: '/uploads/solar-guide/solar-net-metering-home-flow.webp',
     titleEn: 'MSEDCL (Mahavitaran) Net Metering in Maharashtra: How Your Bill Drops to Zero',
     titleMr: 'महावितरण (MSEDCL) नेट मीटरिंग: तुमचे मासिक वीज बिल शून्यावर कसे येते?',
     summaryEn:
@@ -180,7 +180,7 @@ export const SOLAR_GUIDES: SolarGuideArticle[] = [
     readTimeMr: '५ मिनिटे वाचन',
     updatedEn: 'Updated 2026',
     updatedMr: 'अद्ययावत २०२६',
-    coverImage: '/uploads/projects/jhulelal-temple-pune-30kw.jpg',
+    coverImage: '/uploads/solar-guide/pune-rooftop-pricing-roi.webp',
     titleEn: 'Pune & Maharashtra Rooftop Solar Pricing & 25-Year ROI Comparison (2 kW to 10 kW)',
     titleMr: 'पुणे व महाराष्ट्रातील रूफटॉप सोलर किंमत आणि २५ वर्षांचा परतावा तक्ता (२ kW ते १० kW)',
     summaryEn:
@@ -270,7 +270,7 @@ export const SOLAR_GUIDES: SolarGuideArticle[] = [
     readTimeMr: '४ मिनिटे वाचन',
     updatedEn: 'Updated 2026',
     updatedMr: 'अद्ययावत २०२६',
-    coverImage: '/uploads/projects/13mw-utility-solar.jpg',
+    coverImage: '/uploads/solar-guide/bess-solar-wind-hybrid.webp',
     titleEn: 'Battery Energy Storage Systems (BESS) & Solar-Wind Hybrid: The Future of 24/7 Clean Power',
     titleMr: 'बॅटरी एनर्जी स्टोरेज (BESS) व सोलर-विंड हायब्रिड: २४/७ स्वच्छ ऊर्जेचे भविष्य',
     summaryEn:

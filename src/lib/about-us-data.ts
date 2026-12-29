@@ -40,7 +40,8 @@ export const CEO_DOSSIER = {
     en: 'Founder, Managing Director & CEO',
     mr: 'संस्थापक, व्यवस्थापकीय संचालक व मुख्य कार्यकारी अधिकारी',
   },
-  photo: '/uploads/team/rahul-nalawade.jpg',
+  photo: '/uploads/team/rahul-nalawade.webp',
+  ceoLinkedIn: 'https://www.linkedin.com/in/rahul-nalawade/',
   companyLinkedIn: 'https://www.linkedin.com/company/swayamurja-renewable-energy-pvt-ltd/',
   gratitudeQuote: {
     en: "Guided by our organizational purpose of contributing to the Nation's growth through sustainable and affordable clean energy solutions, every initiative undertaken by us is focused towards building a greener, brighter, and energy-secure future for generations to come.",
@@ -48,12 +49,12 @@ export const CEO_DOSSIER = {
   },
   gratitudeParagraphs: [
     {
-      en: 'SwayamUrja Renewable Energy Pvt. Ltd. is a next-generation Renewable Energy company delivering comprehensive End-to-End Solutions across Solar Energy, Wind Energy, Battery Energy Storage Systems (BESS), Green Hydrogen, Pumped Hydro, and emerging Green Technologies. Backed by 25+ years of sector leadership, we have completed 610+ projects, delivered 1,750+ MW of Wind & Solar Advisory, 35+ MW of Solar EPC & I&C, 65+ MW of Solar O&M, and 60+ MWh of executed BESS alongside 300 MWh of BESS PMC.',
-      mr: 'स्वयम्ऊर्जा रिन्यूएबल एनर्जी प्रा. लि. ही सौर ऊर्जा, पवन ऊर्जा, बॅटरी एनर्जी स्टोरेज सिस्टम्स (BESS), ग्रीन हायड्रोजन, पम्प्ड हायड्रो आणि आधुनिक हरित तंत्रज्ञानामध्ये संकल्पनेपासून कार्यान्वित करण्यापर्यंत सर्वसमावेशक सेवा देणारी कंपनी आहे. २५+ वर्षांच्या अनुभवाच्या बळावर आम्ही ६१०+ प्रकल्प पूर्ण केले असून, १,७५०+ मेगावॅट पवन व सौर सल्लागार सेवा, ३५+ मेगावॅट सोलर ईपीसी, ६५+ मेगावॅट ओ अँड एम आणि ६०+ MWh कार्यान्वित BESS सह ३०० MWh BESS PMC सेवा दिल्या आहेत.',
+      en: 'SwayamUrja Renewable Energy Pvt. Ltd. is a next-generation Renewable Energy company delivering comprehensive End-to-End Solutions across Solar Energy, Wind Energy, Battery Energy Storage Systems (BESS), Green Hydrogen, Drone & GIS Services, Pumped Hydro, and emerging Green Technologies. Backed by 25+ years of sector leadership, we have completed 610+ projects, delivered 1,750+ MW of Wind & Solar Advisory, 40+ MW of Solar EPC & I&C, 70+ MW of Solar O&M, and 60+ MWh of BESS - EPC alongside 335+ MWh of BESS - PMC.',
+      mr: 'स्वयम्ऊर्जा रिन्यूएबल एनर्जी प्रा. लि. ही सौर ऊर्जा, पवन ऊर्जा, बॅटरी एनर्जी स्टोरेज सिस्टम्स (BESS), ग्रीन हायड्रोजन, ड्रोन व GIS सेवा, पम्प्ड हायड्रो आणि आधुनिक हरित तंत्रज्ञानामध्ये संकल्पनेपासून कार्यान्वित करण्यापर्यंत सर्वसमावेशक सेवा देणारी कंपनी आहे. २५+ वर्षांच्या अनुभवाच्या बळावर आम्ही ६१०+ प्रकल्प पूर्ण केले असून, १,७५०+ मेगावॅट पवन व सौर सल्लागार सेवा, ४०+ मेगावॅट सोलर ईपीसी, ७०+ मेगावॅट ओ अँड एम आणि ६०+ MWh BESS - EPC सह ३३५+ MWh BESS - PMC सेवा दिल्या आहेत.',
     },
     {
-      en: 'We express our sincere gratitude to all our esteemed Clients and Stakeholders — including Manikchand Group, Elpro Group, Lohia Jain Group, Krishna Vishwa Vidyapeeth, Ravindra Energy Ltd, The Fern Hotels, CleanMax, and Bajaj Finserv — for their continued trust across EPC, Advisory, AMC, O&M, and RE Infrastructure Services. We also extend our heartfelt appreciation to our dedicated team of 65+ SwayamUrja-MITRA professionals working relentlessly toward sustainability, innovation, and service excellence.',
-      mr: 'माणिकचंद ग्रुप, एल्प्रो ग्रुप, लोहिया जैन ग्रुप, कृष्णा विश्व विद्यापीठ, रवींद्र एनर्जी लि., द फर्न हॉटेल्स, क्लीनमॅक्स आणि बजाज फिनसर्व्ह यांसारख्या आमच्या सर्व आदरणीय ग्राहकांनी ईपीसी, सल्लागार, एएमसी आणि ओ अँड एम सेवांवर दाखवलेल्या विश्वासाबद्दल आम्ही मनःपूर्वक कृतज्ञता व्यक्त करतो. तसेच शाश्वतता, नवकल्पना आणि उत्कृष्ट सेवेसाठी अहोरात्र कार्यरत असलेल्या ६५+ स्वयम्ऊर्जा-मित्र परिवाराचेही आम्ही मनापासून आभार मानतो.',
+      en: 'We express our sincere gratitude to all our esteemed Clients and Stakeholders — including Manikchand Group, Elpro Group, Lohia Jain Group, Krishna Vishwa Vidyapeeth, Ravindra Energy Ltd, The Fern Hotels, CleanMax, and Bajaj Finserv — for their continued trust across EPC, Advisory, AMC, O&M, and RE Infrastructure Services. We also extend our heartfelt appreciation to our dedicated professionals working relentlessly toward sustainability, innovation, and service excellence.',
+      mr: 'माणिकचंद ग्रुप, एल्प्रो ग्रुप, लोहिया जैन ग्रुप, कृष्णा विश्व विद्यापीठ, रवींद्र एनर्जी लि., द फर्न हॉटेल्स, क्लीनमॅक्स आणि बजाज फिनसर्व्ह यांसारख्या आमच्या सर्व आदरणीय ग्राहकांनी ईपीसी, सल्लागार, एएमसी आणि ओ अँड एम सेवांवर दाखवलेल्या विश्वासाबद्दल आम्ही मनःपूर्वक कृतज्ञता व्यक्त करतो. तसेच शाश्वतता, नवकल्पना आणि उत्कृष्ट सेवेसाठी अहोरात्र कार्यरत असलेल्या आमच्या समर्पित परिवाराचेही आम्ही मनापासून आभार मानतो.',
     },
   ],
   qualifications: [

@@ -18,32 +18,18 @@ interface RealSolarShowcaseProps {
 const RealSolarEngineeringShowcase: React.FC<RealSolarShowcaseProps> = ({
   themeType = 'midnight-slate',
   primaryColor = '#f59e0b',
-  secondaryColor = '#0284c7',
   isMr = false,
 }) => {
   const isLight = themeType === 'clean-light';
-  const [activeTab, setActiveTab] = React.useState<'industrial' | 'rooftop'>('industrial');
 
-  const projects = {
-    industrial: {
-      title: isMr ? '१३ MW युटिलिटी व MIDC औद्योगिक प्रकल्प' : '13 MW Utility & MIDC Industrial EPC',
-      location: isMr ? 'महाराष्ट्र व ७ भारतीय राज्ये' : 'Maharashtra & 7 Indian States',
-      image: '/uploads/projects/prd-foods-industrial-sunset.webp',
-      badge: isMr ? '५०+ एकर प्रत्यक्ष प्रकल्प' : 'Flagship 50+ Acres EPC',
-      spec: isMr ? '३३ kV समर्पित सबस्टेशन जोडणी' : '33 kV Dedicated Substation Integration',
-      efficiency: '22.8% Bifacial TOPCon',
-    },
-    rooftop: {
-      title: isMr ? 'व्यावसायिक व निवासी रूफटॉप सोलर' : 'Commercial & Turnkey Rooftop Solar',
-      location: isMr ? 'पुणे, कराड व पश्चिम महाराष्ट्र' : 'Pune, Karad & Western Maharashtra',
-      image: '/uploads/projects/the-fern-residency-karad-350kw.webp',
-      badge: isMr ? '१००% नेट-मीटरिंग हमी' : '100% Net-Metering Approved',
-      spec: isMr ? 'शून्य वीजबिल + ४०% प्राप्तिकर घसारा' : 'Zero Electricity Bill + 40% Tax Write-off',
-      efficiency: 'Tier-1 Mono PERC High-Yield',
-    },
+  const current = {
+    title: isMr ? 'व्यावसायिक व निवासी रूफटॉप सोलर' : 'Commercial & Turnkey Rooftop Solar',
+    location: isMr ? 'पुणे, कराड व पश्चिम महाराष्ट्र' : 'Pune, Karad & Western Maharashtra',
+    image: '/uploads/projects/the-fern-residency-karad-350kw.webp',
+    badge: isMr ? '१००% नेट-मीटरिंग हमी' : '100% Net-Metering Approved',
+    spec: isMr ? 'शून्य वीजबिल + ४०% प्राप्तिकर घसारा' : 'Zero Electricity Bill + 40% Tax Write-off',
+    efficiency: 'Tier-1 Mono PERC High-Yield',
   };
-
-  const current = projects[activeTab];
 
   return (
     <div className="relative w-full max-w-[560px] mx-auto select-none">
@@ -53,35 +39,16 @@ const RealSolarEngineeringShowcase: React.FC<RealSolarShowcaseProps> = ({
           isLight ? 'border-slate-200/90 bg-white shadow-slate-300/50' : 'border-slate-800 bg-slate-950/90 shadow-black/70'
         }`}
       >
-        {/* Top Control Bar: Real Project Selector */}
+        {/* Top Control Bar: Rooftop Solar Only */}
         <div className="p-3 sm:p-3.5 flex items-center justify-between border-b border-white/10 bg-slate-900/80">
           <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-950/90 border border-slate-800">
-            <button
-              type="button"
-              onClick={() => setActiveTab('industrial')}
-              style={activeTab === 'industrial' ? { backgroundColor: primaryColor, color: '#ffffff' } : {}}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-colors duration-200 cursor-pointer ${
-                activeTab === 'industrial'
-                  ? 'shadow-xs font-bold'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              <Factory className="w-3.5 h-3.5 shrink-0" />
-              <span>{isMr ? '१३ MW युटिलिटी' : '13 MW Utility Scale'}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('rooftop')}
-              style={activeTab === 'rooftop' ? { backgroundColor: primaryColor, color: '#ffffff' } : {}}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-colors duration-200 cursor-pointer ${
-                activeTab === 'rooftop'
-                  ? 'shadow-xs font-bold'
-                  : 'text-slate-400 hover:text-white'
-              }`}
+            <span
+              style={{ backgroundColor: primaryColor, color: '#ffffff' }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold shadow-xs"
             >
               <Building2 className="w-3.5 h-3.5 shrink-0" />
               <span>{isMr ? 'रूफटॉप सोलर' : 'Rooftop Solar'}</span>
-            </button>
+            </span>
           </div>
 
           {/* Official Verification Badge */}
@@ -116,7 +83,7 @@ const RealSolarEngineeringShowcase: React.FC<RealSolarShowcaseProps> = ({
                 {isMr ? 'गुणवत्ता प्रमाणित EPC' : 'ISO 9001:2015 Certified'}
               </span>
               <span className="text-xs font-extrabold font-['Outfit']" style={{ color: primaryColor }}>
-                TÜV SÜD · 1,600+ MW
+                TÜV SÜD · 1,750+ MW
               </span>
             </div>
           </div>
@@ -268,43 +235,22 @@ export const Hero: React.FC = () => {
               <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight font-['Outfit'] leading-[1.12]">
                 {isMr ? (
                   <>
-                    सौरऊर्जेने <span style={{ color: theme.primaryColor }}>भविष्य</span> घडवा
+                    स्वच्छ ऊर्जेने <span style={{ color: theme.primaryColor }}>भविष्य</span> घडवा
                   </>
                 ) : (
                   <>
                     Power Your Future
                     <br />
-                    with <span style={{ color: theme.primaryColor }}>Clean Solar</span>
+                    with <span style={{ color: theme.primaryColor }}>Clean Energy</span>
                   </>
                 )}
               </h2>
               <p className={`text-base sm:text-lg leading-relaxed max-w-lg ${isLight ? 'text-slate-600' : 'text-slate-300'}`}>
                 {isMr
-                  ? 'स्वयम्ऊर्जा — महाराष्ट्रातील अग्रगण्य सोलर EPC कंपनी. घर, कारखाना किंवा शेती — संपूर्ण सोलर उपाय.'
-                  : "SwayamUrja — Maharashtra's leading Solar EPC enterprise. Concept-to-commissioning solutions for homes, industries & farms."}
+                  ? 'स्वयम्ऊर्जा – एक अग्रगण्य एकात्मिक ऊर्जा सेवा कंपनी'
+                  : 'SwayamUrja – A Leading Integrated Energy Services Company'}
               </p>
             </div>
-
-            {/* Trust points */}
-            <ul className="space-y-2">
-              {(isMr
-                ? [
-                    '₹७८,०००+ PM सूर्य घर थेट सबसिडी',
-                    'MSEDCL नेट-मीटरिंग व ग्रीड अप्रूव्हल १००%',
-                    'टियर-१ Bifacial TOPCon उच्च-कार्यक्षम मॉड्युल्स',
-                  ]
-                : [
-                    'Up to ₹78,000 PM Surya Ghar direct bank subsidy',
-                    '100% turnkey MSEDCL net-metering approvals',
-                    'Tier-1 Bifacial TOPCon high-yield modules',
-                  ]
-              ).map((point, i) => (
-                <li key={i} className={`flex items-center gap-2.5 text-sm ${isLight ? 'text-slate-700' : 'text-slate-200'}`}>
-                  <CheckCircle className="w-4 h-4 shrink-0" style={{ color: theme.primaryColor || '#f59e0b' }} />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap gap-3 pt-1">
@@ -348,10 +294,10 @@ export const Hero: React.FC = () => {
             >
               {[
                 {
-                  val: content?.stats?.totalMw || '1,600+ MW',
+                  val: content?.stats?.totalMw || '1,750+ MW',
                   l: isMr
-                    ? content?.stats?.totalMwLabel?.mr || 'विकसित पवन व सौर'
-                    : content?.stats?.totalMwLabel?.en || 'Developed India',
+                    ? content?.stats?.totalMwLabel?.mr || 'पवन व सौर सल्लागार'
+                    : content?.stats?.totalMwLabel?.en || 'Wind & Solar Advisory',
                 },
                 {
                   val: content?.stats?.clients || '610+',

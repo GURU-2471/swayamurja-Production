@@ -118,6 +118,59 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
             </ul>
+
+            {/* Company Social Media Links */}
+            <div className="pt-4 border-t border-slate-800 space-y-2.5">
+              <h4 className="text-white font-bold text-sm tracking-normal font-['Outfit']">
+                {isMr ? 'सोशल मीडिया' : 'Follow SwayamUrja'}
+              </h4>
+              <ul className="space-y-2 text-sm text-slate-400">
+                <li>
+                  <a
+                    href={blogUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-amber-400 flex items-center gap-1.5 transition-colors"
+                  >
+                    <span>LinkedIn</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.youtube.com/@SwayamUrja"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-amber-400 flex items-center gap-1.5 transition-colors"
+                  >
+                    <span>YouTube</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.facebook.com/swayamurja"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-amber-400 flex items-center gap-1.5 transition-colors"
+                  >
+                    <span>Facebook</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.instagram.com/swayamurja"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-amber-400 flex items-center gap-1.5 transition-colors"
+                  >
+                    <span>Instagram</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
 
           {/* Contact Details */}
@@ -160,7 +213,9 @@ export const Footer: React.FC = () => {
                   {isMr ? 'सातारा / कराड विभागीय कार्यालय:' : 'Satara / Karad Branch:'}
                 </span>
                 <span className="text-slate-400 block leading-tight">
-                  {isMr ? 'कार्यालय क्र. २, वरदराज मंगल कार्यालय, उंब्रज, कराड, सातारा' : 'Office No. 2, Varadraj Mangal Karyalay, Umbraj, Karad, Satara'}
+                  {isMr
+                    ? 'ऑफिस क्र. ६, जीएसजे क्रिस्टल बिल्डिंग, पाटण रोड - ४१५१०९, ता. कराड, जि. सातारा'
+                    : 'Office No. 6, GSJ Chrystal Building, Patan Road - 415109, Tal Karad, District Satara'}
                 </span>
                 <span className="text-slate-400 flex items-center gap-1.5 mt-1 tabular-nums">
                   <Phone className="w-3.5 h-3.5 text-emerald-500 shrink-0" />

@@ -68,8 +68,8 @@ const PRESENCE_STATES: StatePresence[] = [
     role: { en: 'Industrial C&I, Open-Access & Commercial EPC', mr: 'औद्योगिक C&I, ओपन-अ‍ॅक्सेस आणि व्यावसायिक EPC' },
     hubs: { en: 'Belagavi, Hubballi-Dharwad, Bengaluru Region', mr: 'बेळगाव, हुबळी-धारवाड, बेंगळुरू विभाग' },
     segments: {
-      en: ['C&I Manufacturing Rooftop Plants', 'Ground-Mounted Open Access Solar', 'SCADA & Preventive O&M'],
-      mr: ['औद्योगिक कारखाना रूफटॉप प्लांट्स', 'ग्राउंड-माउंटेड ओपन अ‍ॅक्सेस सोलर', 'SCADA व प्रतिबंधात्मक O&M सेवा'],
+      en: ['Ground-Mounted Open Access Solar', 'SCADA & Preventive O&M'],
+      mr: ['ग्राउंड-माउंटेड ओपन अ‍ॅक्सेस सोलर', 'SCADA व प्रतिबंधात्मक O&M सेवा'],
     },
     summary: {
       en: 'Serving industrial manufacturing clusters and commercial campuses across northern and central Karnataka with turnkey engineering, statutory approvals, and long-term O&M.',
@@ -221,12 +221,12 @@ export const MaharashtraMap: React.FC = () => {
             <span>{isMr ? 'भारतातील ७ राज्यांमध्ये उपस्थिती' : 'Pan-India Presence Across 7 States'}</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-bold text-white font-['Outfit'] tracking-tight">
-            {isMr ? 'आमची भारतभरातील सौर ऊर्जा उपस्थिती' : 'States Where We Have a Presence'}
+            {isMr ? 'आमची उपस्थिती' : 'Our Presence Across'}
           </h2>
           <p className="text-slate-400 text-base sm:text-lg">
             {isMr
-              ? 'महाराष्ट्र, गोवा, कर्नाटक, तेलंगणा, आंध्र प्रदेश, गुजरात आणि राजस्थान — ६१०+ पूर्ण प्रकल्प आणि १,६००+ MW अनुभव.'
-              : 'Delivering turnkey Solar EPC, C&I rooftops, and utility-scale renewable plants across 7 Indian states — 610+ projects completed.'}
+              ? 'महाराष्ट्र, गोवा, कर्नाटक, तेलंगणा, आंध्र प्रदेश, गुजरात आणि राजस्थान.'
+              : 'Delivering turnkey Solar EPC, C&I rooftops, and utility-scale renewable plants across 7 Indian states.'}
           </p>
         </div>
 

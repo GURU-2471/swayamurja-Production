@@ -324,7 +324,7 @@ export const AboutUsSection: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Official Company Channels Only (NO personal phone/email/social) */}
+                {/* Official & CEO LinkedIn Channels */}
                 <div className="mt-5 w-full flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
                   <Link
                     href="#contact"
@@ -333,6 +333,15 @@ export const AboutUsSection: React.FC = () => {
                     <span>{isMr ? 'कंपनीशी संपर्क साधा' : 'Connect via SwayamUrja'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
+                  <a
+                    href={CEO_DOSSIER.ceoLinkedIn}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium transition-colors"
+                  >
+                    <LinkedInIcon className="w-3.5 h-3.5 text-sky-400" />
+                    <span>{isMr ? 'राहुल नलावडे लिंक्डइन' : 'Rahul Nalawade LinkedIn'}</span>
+                  </a>
                   <a
                     href={CEO_DOSSIER.companyLinkedIn}
                     target="_blank"
@@ -380,7 +389,7 @@ export const AboutUsSection: React.FC = () => {
                     }`}
                   >
                     <Briefcase className="w-4 h-4 shrink-0" />
-                    <span>{isMr ? 'पात्रता व २,४००+ MW कारकीर्द' : 'Qualifications & 2,400+ MW Career'}</span>
+                    <span>{isMr ? '२,४००+ MW कारकीर्द व नेतृत्व' : '2,400+ MW Career & Leadership'}</span>
                   </button>
 
                   <button
@@ -427,26 +436,9 @@ export const AboutUsSection: React.FC = () => {
                   </div>
                 )}
 
-                {/* Tab 2: Qualifications & 2,400+ MW Career */}
+                {/* Tab 2: 2,400+ MW Career & Leadership */}
                 {ceoTab === 'career' && (
                   <div role="tabpanel" className="space-y-6">
-                    <div>
-                      <h3 className="text-xs font-semibold text-amber-400 mb-3">
-                        {isMr ? 'शैक्षणिक व व्यावसायिक पात्रता' : 'Academic & Executive Qualifications'}
-                      </h3>
-                      <div className="flex flex-wrap gap-2">
-                        {CEO_DOSSIER.qualifications.map((q) => (
-                          <span
-                            key={q.en}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200"
-                          >
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                            <span>{isMr ? q.mr : q.en}</span>
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
                     <div>
                       <h3 className="text-xs font-semibold text-amber-400 mb-3">
                         {isMr ? 'नेतृत्व व सल्लागार पदे' : 'Leadership & Advisory Milestones'}
@@ -666,42 +658,26 @@ export const AboutUsSection: React.FC = () => {
         ══════════════════════════════════════════════ */}
         <div className="space-y-12">
 
-          {/* 9 Engineering Strengths & Emerging Technologies */}
+          {/* Customer First Philosophy & Company Strengths */}
           <div id="about-strengths" className="scroll-mt-24 space-y-6">
             <div className="text-center max-w-3xl mx-auto">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-100 text-slate-800 border border-slate-200 text-xs font-medium mb-3">
                 <Layers className="w-3.5 h-3.5 text-emerald-600" />
-                <span>{isMr ? 'अभियांत्रिकी सामर्थ्य व आधुनिक तंत्रज्ञान' : 'Engineering Strengths & Emerging Tech'}</span>
+                <span>{isMr ? 'ग्राहक-प्रथम तत्त्वज्ञान व सामर्थ्य' : 'Customer First Philosophy & Strengths'}</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-['Outfit']">
                 {isMr
-                  ? 'ग्राहक स्वयम्ऊर्जाची निवड का करतात — ९ प्रमुख सामर्थ्ये'
-                  : 'Why Clients Choose SwayamUrja — 9 Core Strengths'}
+                  ? 'स्वयम्ऊर्जा: "ग्राहक प्रथम" तत्त्वज्ञान'
+                  : 'SwayamUrja: "Customer First Philosophy"'}
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {ENGINEERING_STRENGTHS.map((st, idx) => (
-                <div
-                  key={st.title.en}
-                  className="rounded-xl border border-slate-200 bg-white hover:border-emerald-300 p-5 transition-colors space-y-2.5"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-[11px] font-semibold">
-                      {isMr ? st.tag.mr : st.tag.en}
-                    </span>
-                    <span className="text-xs font-bold text-slate-400 tabular-nums">
-                      0{idx + 1}
-                    </span>
-                  </div>
-                  <h3 className="text-sm sm:text-base font-bold text-slate-900 font-['Outfit']">
-                    {isMr ? st.title.mr : st.title.en}
-                  </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    {isMr ? st.desc.mr : st.desc.en}
-                  </p>
-                </div>
-              ))}
+            <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm p-3 sm:p-6">
+              <img
+                src="/uploads/about/customer-first-philosophy.webp"
+                alt={isMr ? 'स्वयम्ऊर्जा ग्राहक प्रथम तत्त्वज्ञान' : 'SwayamUrja Customer First Philosophy'}
+                className="w-full h-auto block rounded-xl"
+              />
             </div>
 
             {/* SwayamUrja × PEC Power Strategic Synergy Banner */}
@@ -763,6 +739,15 @@ export const AboutUsSection: React.FC = () => {
                 ? 'उत्कृष्टतेची सलग ६ वर्षे (२०२१ – २०२६)'
                 : 'Six Consecutive Years of Industry Recognition (2021 – 2026)'}
             </h2>
+          </div>
+
+          {/* Real Award Trophies & Certificates Showcase Strip */}
+          <div className="rounded-2xl border border-amber-200/80 bg-white p-3 sm:p-5 shadow-xs overflow-hidden">
+            <img
+              src="/uploads/about/awards-trophy-strip.webp"
+              alt={isMr ? 'स्वयम्ऊर्जा पुरस्कार आणि सन्मानचिन्हे' : 'SwayamUrja Renewable Energy Awards & Recognitions'}
+              className="w-full h-auto block rounded-xl"
+            />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 tabular-nums">
@@ -960,25 +945,16 @@ export const AboutUsSection: React.FC = () => {
         </div>
 
         {/* ══════════════════════════════════════════════
-            8. 65+ SWAYAMURJA-MITRA TEAM CAROUSEL & LEADERSHIP
+            8. 70+ SWAYAMURJA-MITRA TEAM CAROUSEL & LEADERSHIP
         ══════════════════════════════════════════════ */}
         <div id="about-team" className="scroll-mt-32 space-y-6">
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100/80 text-emerald-800 text-xs font-bold mb-2">
-              <Users className="w-3.5 h-3.5 text-emerald-600" />
-              <span>{isMr ? 'नेतृत्व व टीम' : 'Leadership & Expertise'}</span>
-            </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-['Outfit']">
-              {isMr ? 'आमची टीम आणि नेतृत्व' : 'Our Leadership & EPC Team'}
+              {isMr ? 'आमची स्वयम्ऊर्जा - मित्र टीम' : 'Our Team of SwayamUrja - MITRA'}
             </h2>
-            <p className="text-sm text-slate-600 mt-2 max-w-xl mx-auto">
-              {isMr
-                ? 'सौर अभियांत्रिकी, स्ट्रक्चरल डिझाइन, BESS आणि महावितरण ग्रिड जोडणीतील ६५+ तज्ज्ञ'
-                : '65+ certified solar photovoltaic designers, electrical engineers, and regulatory specialists'}
-            </p>
           </div>
 
-          {/* ── Genuine SwayamUrja-MITRA 65+ Team Photo Carousel (4 Real Slides) ── */}
+          {/* ── Genuine SwayamUrja-MITRA 70+ Team Photo Carousel (4 Real Slides) ── */}
           <div
             className="relative rounded-2xl overflow-hidden border border-slate-200/90 shadow-xl bg-slate-900 text-white max-w-5xl mx-auto"
             onMouseEnter={() => setPaused(true)}
@@ -995,7 +971,7 @@ export const AboutUsSection: React.FC = () => {
                 priority={slideIdx === 0}
               />
               {/* Bottom gradient ONLY on md+ desktop where caption overlays the photo */}
-              <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent pointer-events-none" />
+              <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent pointer-events-none" />
 
               {/* Prev / Next Controls (>=44px tap targets) */}
               <button
@@ -1020,65 +996,31 @@ export const AboutUsSection: React.FC = () => {
                 {slideIdx + 1} / {TEAM_PHOTO_SLIDES.length}
               </div>
 
-              {/* Desktop (md+) Overlay Caption & 65+ Badge */}
+              {/* Desktop (md+) Minimal Overlay: ONLY "SwayamUrja - MITRA" + "70+ Team" */}
               <div className="hidden md:flex absolute bottom-0 inset-x-0 p-8 items-end justify-between gap-4 z-10">
-                <div className="space-y-1.5">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-800/90 text-emerald-300 border border-emerald-400/30 text-xs font-medium">
-                    <Users className="w-3.5 h-3.5" />
-                    {isMr ? 'आमचा सर्वात मोठा ठेवा (Our Asset)' : 'Our Asset – Our Driving Force'}
-                  </span>
-                  <h3 className="text-2xl lg:text-3xl font-bold text-white font-['Outfit']">
-                    {isMr
-                      ? 'स्वयम्ऊर्जा-मित्र (SwayamUrja-MITRA) ६५+ तज्ज्ञांची समर्पित टीम'
-                      : 'Team of 65+ SwayamUrja-MITRA Solar EPC Specialists'}
-                  </h3>
-                  <p className="text-sm text-slate-200 max-w-2xl leading-relaxed">
-                    {isMr ? activeSlide.captionMr : activeSlide.captionEn}
-                  </p>
-                </div>
-                <div className="shrink-0 flex items-center gap-3 bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/20 tabular-nums">
-                  <div className="text-3xl font-bold text-amber-400 font-['Outfit']">65+</div>
-                  <div className="text-xs text-slate-200 leading-tight">
-                    {isMr ? (
-                      <>
-                        सौर ऊर्जा
-                        <br />
-                        अभियंते व मित्र
-                      </>
-                    ) : (
-                      <>
-                        Solar EPC
-                        <br />
-                        Specialists
-                      </>
-                    )}
+                <h3 className="text-2xl lg:text-3xl font-bold text-white font-['Outfit'] drop-shadow-md">
+                  {isMr ? 'स्वयम्ऊर्जा - मित्र' : 'SwayamUrja - MITRA'}
+                </h3>
+                <div className="shrink-0 flex items-center gap-2.5 bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/20 tabular-nums">
+                  <div className="text-2xl font-bold text-amber-400 font-['Outfit']">70+</div>
+                  <div className="text-sm font-semibold text-white">
+                    {isMr ? 'टीम' : 'Team'}
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Mobile (< md) Clean Caption Panel BELOW the photo (0% overlap, 100% visible team photo) */}
-            <div className="md:hidden bg-slate-900 p-5 border-t border-slate-800 space-y-3">
-              <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 text-emerald-300 border border-emerald-400/30 text-xs font-medium">
-                  <Users className="w-3.5 h-3.5 shrink-0" />
-                  {isMr ? 'आमचा सर्वात मोठा ठेवा' : 'Our Asset – Our Driving Force'}
-                </span>
-                <div className="shrink-0 flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-lg border border-white/15 tabular-nums">
-                  <span className="text-base font-bold text-amber-400 font-['Outfit']">65+</span>
-                  <span className="text-[11px] text-slate-200 font-medium">
-                    {isMr ? 'तज्ज्ञ' : 'Specialists'}
-                  </span>
-                </div>
-              </div>
-              <h3 className="text-lg font-bold text-white font-['Outfit'] leading-snug">
-                {isMr
-                  ? 'स्वयम्ऊर्जा-मित्र (SwayamUrja-MITRA) ६५+ तज्ज्ञांची समर्पित टीम'
-                  : 'Team of 65+ SwayamUrja-MITRA Solar EPC Specialists'}
+            {/* Mobile (< md) Clean Caption Panel BELOW the photo */}
+            <div className="md:hidden bg-slate-900 px-5 py-4 border-t border-slate-800 flex items-center justify-between gap-3">
+              <h3 className="text-lg font-bold text-white font-['Outfit']">
+                {isMr ? 'स्वयम्ऊर्जा - मित्र' : 'SwayamUrja - MITRA'}
               </h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                {isMr ? activeSlide.captionMr : activeSlide.captionEn}
-              </p>
+              <div className="shrink-0 flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg border border-white/15 tabular-nums">
+                <span className="text-base font-bold text-amber-400 font-['Outfit']">70+</span>
+                <span className="text-xs text-slate-200 font-semibold">
+                  {isMr ? 'टीम' : 'Team'}
+                </span>
+              </div>
             </div>
 
             {/* Slide Dot Indicators Strip */}
@@ -1100,44 +1042,55 @@ export const AboutUsSection: React.FC = () => {
 
           {/* Leadership Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {team.map((member) => (
-              <div
-                key={member.id}
-                className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs hover:border-emerald-300 transition-colors flex flex-col sm:flex-row gap-5 items-center sm:items-start"
-              >
-                <div className="relative w-28 h-28 rounded-2xl overflow-hidden shrink-0 border border-slate-200">
-                  <Image
-                    src={member.photo || '/uploads/team/rahul-nalawade.jpg'}
-                    alt={member.name}
-                    fill
-                    className="object-cover object-top"
-                    unoptimized
-                  />
-                </div>
-                <div className="space-y-2 text-center sm:text-left flex-1">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                    <h3 className="font-bold text-slate-900 text-lg font-['Outfit']">
-                      {member.name}
-                    </h3>
-                    <a
-                      href={CEO_DOSSIER.companyLinkedIn}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-slate-400 hover:text-blue-600 transition-colors inline-flex justify-center"
-                      title={isMr ? 'स्वयम्ऊर्जा लिंक्डइन' : 'SwayamUrja LinkedIn'}
-                    >
-                      <LinkedInIcon className="w-4 h-4" />
-                    </a>
+            {team.map((member) => {
+              const isCeoCard = member.name.toLowerCase().includes('rahul');
+              const cardLinkedIn = isCeoCard
+                ? CEO_DOSSIER.ceoLinkedIn
+                : (member.linkedin || CEO_DOSSIER.companyLinkedIn);
+              const displayName = member.name.replace(/60\+|65\+/g, '70+');
+              const displayDesigEn = (member.designationEn || '').replace(/60\+|65\+/g, '70+');
+              const displayDesigMr = (member.designationMr || '').replace(/६०\+|६५\+/g, '७०+');
+
+              return (
+                <div
+                  key={member.id}
+                  className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs hover:border-emerald-300 transition-colors flex flex-col sm:flex-row gap-5 items-center"
+                >
+                  <div className="relative w-24 h-24 rounded-2xl overflow-hidden shrink-0 border border-slate-200">
+                    <Image
+                      src={isCeoCard ? '/uploads/team/rahul-nalawade.webp' : (member.photo || '/uploads/team/swayamurja-mitra-team.jpg')}
+                      alt={displayName}
+                      fill
+                      className="object-cover object-top"
+                      unoptimized
+                    />
                   </div>
-                  <div className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-semibold border border-emerald-200/60">
-                    {isMr ? member.designationMr : member.designationEn}
+                  <div className="space-y-2 text-center sm:text-left flex-1">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                      <h3 className="font-bold text-slate-900 text-lg font-['Outfit']">
+                        {displayName}
+                      </h3>
+                      <a
+                        href={cardLinkedIn}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-9 h-9 rounded-lg bg-slate-100 hover:bg-sky-50 text-slate-600 hover:text-blue-600 transition-colors inline-flex items-center justify-center shrink-0 mx-auto sm:mx-0"
+                        title={
+                          isCeoCard
+                            ? (isMr ? 'राहुल नलावडे लिंक्डइन' : 'Rahul Nalawade LinkedIn')
+                            : (isMr ? 'स्वयम्ऊर्जा कंपनी लिंक्डइन' : 'SwayamUrja Company LinkedIn')
+                        }
+                      >
+                        <LinkedInIcon className="w-4 h-4" />
+                      </a>
+                    </div>
+                    <div className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-semibold border border-emerald-200/60">
+                      {isMr ? displayDesigMr : displayDesigEn}
+                    </div>
                   </div>
-                  <p className="text-xs text-slate-600 leading-relaxed pt-1">
-                    {isMr ? member.bioMr : member.bioEn}
-                  </p>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 

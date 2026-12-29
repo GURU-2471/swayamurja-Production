@@ -25,7 +25,7 @@ export const AboutTeaser: React.FC = () => {
       name: "Rahul Nalawade",
       designationEn: "Founder, Managing Director & CEO",
       designationMr: "संस्थापक, व्यवस्थापकीय संचालक आणि मुख्य कार्यकारी अधिकारी",
-      photo: "/uploads/team/rahul-nalawade.jpg",
+      photo: "/uploads/team/rahul-nalawade.webp",
       quoteEn: "True energy independence begins when every enterprise and household produces their own clean, renewable power.",
       quoteMr: "प्रत्येक व्यवसाय आणि कुटुंब स्वतःची स्वच्छ, नवीकरणीय ऊर्जा निर्माण करेल तेव्हाच खरी ऊर्जा स्वावलंबता सुरू होईल.",
       messageEn: "At SwayamUrja, we engineer reliable, high-yield solar power plants for Maharashtra's industrial units, commercial institutions, and farming communities.",
@@ -52,7 +52,7 @@ export const AboutTeaser: React.FC = () => {
             <div className="lg:col-span-5 flex flex-col items-center text-center">
               <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden border-2 border-emerald-500/40 shadow-lg">
                 <Image
-                  src={about.mdCeoMessage?.photo || '/uploads/team/rahul-nalawade.jpg'}
+                  src={about.mdCeoMessage?.photo || '/uploads/team/rahul-nalawade.webp'}
                   alt={about.mdCeoMessage?.name || 'Rahul Nalawade'}
                   fill
                   className="object-cover object-top"
@@ -82,7 +82,7 @@ export const AboutTeaser: React.FC = () => {
               </div>
 
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-tight font-['Outfit']">
-                {isMr ? 'स्वच्छ ऊर्जा क्रांतीचे अग्रदूत' : 'Pioneers of Maharashtra\'s Solar Energy Revolution'}
+                {isMr ? 'शाश्वततेचा विश्वासार्ह भागीदार' : 'Reliable Partner for the Sustainability'}
               </h2>
 
               {/* MD Quote Box */}
@@ -94,18 +94,25 @@ export const AboutTeaser: React.FC = () => {
               </div>
 
               {/* Key Highlights Metrics */}
-              <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-3 border-t border-slate-800 tabular-nums">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-slate-800 tabular-nums">
                 <div className="text-center sm:text-left">
-                  <div className="text-xl sm:text-2xl font-bold text-amber-400 font-['Outfit']">1,600+ MW</div>
-                  <div className="text-xs text-slate-300 font-medium">{isMr ? 'विकसित पवन व सौर' : 'Developed India'}</div>
+                  <div className="text-xl sm:text-2xl font-bold text-amber-400 font-['Outfit']">1,750+ MW</div>
+                  <div className="text-xs text-slate-300 font-medium">{isMr ? 'सल्लागार सेवा' : 'Advisory Services'}</div>
+                </div>
+                <div className="text-center sm:text-left space-y-1">
+                  <div className="text-xs font-bold text-emerald-400">
+                    {isMr ? '६१० - पूर्ण प्रकल्प' : '610 - Completed Projects'}
+                  </div>
+                  <div className="text-xs font-semibold text-amber-300">
+                    {isMr ? '२० - सुरू असलेले प्रकल्प' : '20 - Projects Being Implemented'}
+                  </div>
+                  <div className="text-xs font-semibold text-slate-200">
+                    {isMr ? '४० - नियोजित प्रकल्प' : '40 - Projects in Pipeline'}
+                  </div>
                 </div>
                 <div className="text-center sm:text-left">
-                  <div className="text-xl sm:text-2xl font-bold text-emerald-400 font-['Outfit']">610+</div>
-                  <div className="text-xs text-slate-300 font-medium">{isMr ? 'पूर्ण झालेले प्रकल्प' : 'Completed Projects'}</div>
-                </div>
-                <div className="text-center sm:text-left">
-                  <div className="text-xl sm:text-2xl font-bold text-white font-['Outfit']">65+</div>
-                  <div className="text-xs text-slate-300 font-medium">{isMr ? 'स्वयम्ऊर्जा-मित्र टीम' : 'MITRA Experts'}</div>
+                  <div className="text-xl sm:text-2xl font-bold text-white font-['Outfit']">70+</div>
+                  <div className="text-xs text-slate-300 font-medium">{isMr ? 'टीम' : 'Team'}</div>
                 </div>
               </div>
 

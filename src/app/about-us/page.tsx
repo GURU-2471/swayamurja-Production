@@ -30,22 +30,28 @@ const HERO_METRICS = [
     accent: 'text-amber-400',
   },
   {
-    value: '35+ MW',
+    value: '40+ MW',
     labelEn: 'Solar EPC & I&C',
     labelMr: 'सोलर ईपीसी उभारणी',
     accent: 'text-white',
   },
   {
-    value: '65+ MW',
+    value: '70+ MW',
     labelEn: 'Solar O&M Portfolio',
     labelMr: 'सोलर देखभाल (O&M)',
     accent: 'text-cyan-300',
   },
   {
     value: '60+ MWh',
-    labelEn: 'BESS · 300 MWh PMC',
-    labelMr: 'BESS · ३०० MWh PMC',
+    labelEn: 'BESS - EPC',
+    labelMr: 'BESS - EPC',
     accent: 'text-amber-300',
+  },
+  {
+    value: '335+ MWh',
+    labelEn: 'BESS - PMC',
+    labelMr: 'BESS - PMC',
+    accent: 'text-emerald-300',
   },
 ];
 
@@ -93,24 +99,24 @@ export default function AboutUsPage() {
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-tight font-['Outfit']">
               {isMr ? (
                 <>
-                  एकाच छताखाली <span className="text-emerald-400">संपूर्ण नवीकरणीय ऊर्जा</span> सेवा
+                  एकाच छताखाली <span className="text-emerald-400">संपूर्ण एकात्मिक ऊर्जा</span> सेवा
                 </>
               ) : (
                 <>
-                  All Renewable Energy <span className="text-emerald-400">Under One Roof</span>
+                  All Integrated Energy Services <span className="text-emerald-400">Under One Roof</span>
                 </>
               )}
             </h1>
 
             <p className="text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed max-w-3xl">
               {isMr
-                ? 'स्वयम्ऊर्जा रिन्यूएबल एनर्जी प्रा. लि. ही सौर ऊर्जा, पवन ऊर्जा, बॅटरी एनर्जी स्टोरेज (BESS), ग्रीन हायड्रोजन आणि नियामक सल्लागार क्षेत्रातील संकल्पनेपासून कार्यान्वित होईपर्यंत सेवा देणारी कंपनी आहे — ६५+ स्वयम्ऊर्जा-मित्र अभियंत्यांच्या समर्पित टीमसह.'
-                : 'SwayamUrja Renewable Energy Pvt. Ltd. delivers concept-to-commissioning solutions across Solar, Wind, Battery Energy Storage (BESS), Green Hydrogen, and Regulatory Advisory — powered by 65+ SwayamUrja-MITRA specialists.'}
+                ? 'स्वयम्ऊर्जा रिन्यूएबल एनर्जी प्रा. लि. ही सौर ऊर्जा, पवन ऊर्जा, बॅटरी एनर्जी स्टोरेज (BESS), ग्रीन हायड्रोजन, ड्रोन व GIS सेवा आणि नियामक सल्लागार क्षेत्रातील संकल्पनेपासून कार्यान्वित होईपर्यंत सेवा देणारी कंपनी आहे.'
+                : 'SwayamUrja Renewable Energy Pvt. Ltd. delivers concept-to-commissioning solutions across Solar, Wind, Battery Energy Storage (BESS), Green Hydrogen, Drone & GIS Services, and Regulatory Advisory.'}
             </p>
           </div>
 
-          {/* 6-Metric "All RE Under One Roof" Proof Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-8 tabular-nums">
+          {/* 7-Metric "All Integrated Energy Services Under One Roof" Proof Strip */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 pt-8 tabular-nums">
             {HERO_METRICS.map((m) => (
               <div
                 key={m.labelEn}
@@ -168,7 +174,7 @@ export default function AboutUsPage() {
               href="#about-team"
               className="min-h-[40px] inline-flex items-center px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/20"
             >
-              {isMr ? '६५+ आमची टीम ↓' : '65+ Team ↓'}
+              {isMr ? '७०+ आमची टीम ↓' : '70+ Team ↓'}
             </a>
             <a
               href="#about-downloads"
