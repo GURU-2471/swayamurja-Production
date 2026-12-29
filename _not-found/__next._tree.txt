@@ -1,5 +1,5 @@
-:HL["/Swayamurja-Production/_next/static/chunks/09-cobe6f2cre.css","style"]
-:HL["/Swayamurja-Production/_next/static/chunks/2cxbtvuwgnve4.css","style"]
+:HL["/Swayamurja-Production/_next/static/chunks/43-er7imqxpkb.css","style"]
+:HL["/Swayamurja-Production/_next/static/chunks/2ibtxtgs18c6b.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"DTME7dRVqilsZw20pG-FG","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"aoCRPDXV68DhstcC-f4OX","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
