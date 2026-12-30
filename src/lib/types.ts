@@ -232,6 +232,24 @@ export interface SiteContent {
   consultationPopup?: ConsultationPopupSettings;
   videoSection?: VideoSectionContent;
   layoutSections?: HomepageSection[];
+  gallery?: CMSGalleryItem[];
+}
+
+export type CMSGalleryCategory = 'projects' | 'epc' | 'awards' | 'team';
+
+export interface CMSGalleryItem {
+  id: string;
+  category: CMSGalleryCategory;
+  titleEn: string;
+  titleMr: string;
+  captionEn?: string;
+  captionMr?: string;
+  locationEn?: string;
+  locationMr?: string;
+  dateLabel?: string;
+  image: string;
+  fitMode?: 'cover' | 'contain';
+  visible?: boolean;
 }
 
 export interface VideoSectionContent {

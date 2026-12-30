@@ -270,3 +270,72 @@ export function getAuthenticatedActor(req: NextRequest): { role: 'admin' | 'supe
   }
   return null;
 }
+
+/**
+ * One-way SHA-256 hash for single-use password reset tokens stored in PostgreSQL.
+ */
+export function hashResetToken(rawToken: string): string {
+  return crypto.createHash('sha256').update(rawToken).digest('hex');
+}
+
+/**
+ * Enforces OWASP-aligned strong password policy for Admin & Super Admin accounts.
+ */
+export function validateStrongPassword(password: string): { valid: boolean; error?: string } {
+  if (!password || typeof password !== 'string') {
+    return { valid: false, error: 'Password is required.' };
+  }
+  if (password.length < 10) {
+    return { valid: false, error: 'Password must be at least 10 characters long.' };
+  }
+  if (password.length > 128) {
+    return { valid: false, error: 'Password must be at most 128 characters long.' };
+  }
+  if (!/[A-Z]/.test(password)) {
+    return { valid: false, error: 'Password must include at least one uppercase letter (A-Z).' };
+  }
+  if (!/[a-z]/.test(password)) {
+    return { valid: false, error: 'Password must include at least one lowercase letter (a-z).' };
+  }
+  if (!/[0-9]/.test(password)) {
+    return { valid: false, error: 'Password must include at least one number (0-9).' };
+  }
+  if (!/[^A-Za-z0-9]/.test(password)) {
+    return { valid: false, error: 'Password must include at least one special character (e.g. @, #, $, !).' };
+  }
+  return { valid: true };
+}
+
+// Per-IP & per-email rate limiter for password reset requests (3 attempts per 15 min)
+const RESET_WINDOW_MS = 15 * 60 * 1000;
+const MAX_RESET_REQUESTS = 3;
+const resetRequestMap = new Map<string, number[]>();
+
+export function checkResetRateLimit(key: string): { limited: boolean; retryAfterSec: number } {
+  const now = Date.now();
+  const timestamps = (resetRequestMap.get(key) || []).filter((ts) => now - ts < RESET_WINDOW_MS);
+  if (timestamps.length === 0) {
+    resetRequestMap.delete(key);
+    return { limited: false, retryAfterSec: 0 };
+  }
+  resetRequestMap.set(key, timestamps);
+  if (timestamps.length >= MAX_RESET_REQUESTS) {
+    const oldest = timestamps[0];
+    return {
+      limited: true,
+      retryAfterSec: Math.max(1, Math.ceil((RESET_WINDOW_MS - (now - oldest)) / 1000)),
+    };
+  }
+  return { limited: false, retryAfterSec: 0 };
+}
+
+export function recordResetAttempt(key: string): void {
+  const now = Date.now();
+  if (resetRequestMap.size >= MAX_RATE_LIMIT_KEYS && !resetRequestMap.has(key)) {
+    const oldestKey = resetRequestMap.keys().next().value;
+    if (oldestKey) resetRequestMap.delete(oldestKey);
+  }
+  const timestamps = (resetRequestMap.get(key) || []).filter((ts) => now - ts < RESET_WINDOW_MS);
+  timestamps.push(now);
+  resetRequestMap.set(key, timestamps);
+}

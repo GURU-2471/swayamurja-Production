@@ -44,6 +44,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     },
     {
+      url: `${baseUrl}/gallery`,
+      lastModified: currentDate,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+      alternates: {
+        languages: {
+          'en-IN': `${baseUrl}/gallery?lang=en`,
+          'mr-IN': `${baseUrl}/gallery?lang=mr`,
+        },
+      },
+    },
+    {
       url: `${baseUrl}/privacy-policy`,
       lastModified: currentDate,
       changeFrequency: 'yearly',

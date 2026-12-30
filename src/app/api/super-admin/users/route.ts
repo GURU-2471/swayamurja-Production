@@ -2,10 +2,12 @@ import { NextRequest, NextResponse } from 'next/server';
 import {
   isAuthenticatedSuperAdmin,
   hashPassword,
+  validateStrongPassword,
   getClientIp,
   getAuthenticatedActor,
   revokeUserSessions,
 } from '@/lib/auth';
+import { sendPasswordChangedAlertEmail } from '@/lib/mailer';
 import { prisma } from '@/lib/db';
 
 const SAFE_USER_SELECT = {
@@ -165,7 +167,7 @@ export async function POST(req: NextRequest) {
 }
 
 /**
- * PATCH /api/super-admin/users - Toggle active status or freeze staff account (never leaks passwordHash)
+ * PATCH /api/super-admin/users - Toggle active status (freeze/unfreeze) OR reset a Staff Admin's password
  */
 export async function PATCH(req: NextRequest) {
   if (!isAuthenticatedSuperAdmin(req)) {
@@ -174,37 +176,74 @@ export async function PATCH(req: NextRequest) {
 
   try {
     const body = await req.json();
-    const { id, isActive } = body;
+    const { id, isActive, newPassword } = body;
 
-    if (!id || typeof id !== 'string' || typeof isActive !== 'boolean') {
-      return NextResponse.json({ success: false, error: 'User ID and isActive boolean are required.' }, { status: 400 });
+    if (!id || typeof id !== 'string') {
+      return NextResponse.json({ success: false, error: 'User ID is required.' }, { status: 400 });
+    }
+
+    const hasStatusUpdate = typeof isActive === 'boolean';
+    const hasPasswordReset = typeof newPassword === 'string' && newPassword.length > 0;
+
+    if (!hasStatusUpdate && !hasPasswordReset) {
+      return NextResponse.json(
+        { success: false, error: 'Either isActive boolean or newPassword string is required.' },
+        { status: 400 }
+      );
     }
 
     const target = await prisma.user.findUnique({
       where: { id },
-      select: { id: true, username: true, role: { select: { roleCode: true } } },
+      select: {
+        id: true,
+        username: true,
+        email: true,
+        fullName: true,
+        role: { select: { roleCode: true, roleName: true } },
+      },
     });
 
     if (!target) {
       return NextResponse.json({ success: false, error: 'User not found.' }, { status: 404 });
     }
 
-    if (target.role.roleCode === 'SUPER_ADMIN' && !isActive) {
+    if (hasStatusUpdate && target.role.roleCode === 'SUPER_ADMIN' && !isActive) {
       return NextResponse.json(
         { success: false, error: 'Cannot freeze a Super Admin root account.' },
         { status: 403 }
       );
     }
 
+    if (hasPasswordReset) {
+      const strength = validateStrongPassword(newPassword);
+      if (!strength.valid) {
+        return NextResponse.json({ success: false, error: strength.error }, { status: 400 });
+      }
+    }
+
+    const updateData: { isActive?: boolean; passwordHash?: string } = {};
+    if (hasStatusUpdate) updateData.isActive = isActive;
+    if (hasPasswordReset) updateData.passwordHash = hashPassword(newPassword);
+
     const updated = await prisma.user.update({
       where: { id },
-      data: { isActive },
+      data: updateData,
       select: SAFE_USER_SELECT,
     });
 
-    // Immediately revoke active cookies if the account was frozen
-    if (!isActive) {
+    // Immediately revoke active cookies if the account was frozen or its password was reset
+    if ((hasStatusUpdate && !isActive) || hasPasswordReset) {
       revokeUserSessions(target.username);
+    }
+
+    if (hasPasswordReset) {
+      await sendPasswordChangedAlertEmail({
+        to: target.email,
+        fullName: target.fullName,
+        roleName: target.role.roleName,
+        ipAddress: getClientIp(req),
+        reason: 'Your password was reset by the SwayamUrja Super Admin.',
+      });
     }
 
     try {
@@ -212,10 +251,16 @@ export async function PATCH(req: NextRequest) {
       await prisma.auditLog.create({
         data: {
           username: actor?.username || 'sksoftech_master',
-          action: isActive ? 'UNFREEZE_USER' : 'FREEZE_USER',
+          action: hasPasswordReset
+            ? 'SUPER_ADMIN_RESET_PASSWORD'
+            : isActive
+            ? 'UNFREEZE_USER'
+            : 'FREEZE_USER',
           targetTable: 'users',
           targetId: id,
-          newValues: { username: updated.username, isActive },
+          newValues: hasPasswordReset
+            ? { username: updated.username, passwordReset: true }
+            : { username: updated.username, isActive },
           ipAddress: getClientIp(req),
         },
       });

@@ -3,6 +3,9 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { CmsExtendedManager } from '@/components/admin/CmsExtendedManager';
+import { GalleryManager } from '@/components/admin/GalleryManager';
+import { ProfileSecurityPanel } from '@/components/admin/ProfileSecurityPanel';
+import { ForgotPasswordModal } from '@/components/admin/ForgotPasswordModal';
 import {
   ShieldAlert,
   Users,
@@ -115,7 +118,8 @@ export default function SuperAdminPage() {
   const [authError, setAuthError] = useState('');
 
   // Active Tab
-  const [activeTab, setActiveTab] = useState<'users' | 'leads' | 'layout' | 'clients' | 'about' | 'content' | 'tariffs' | 'theme' | 'audit' | 'database'>('users');
+  const [activeTab, setActiveTab] = useState<'users' | 'leads' | 'layout' | 'clients' | 'about' | 'content' | 'gallery' | 'tariffs' | 'theme' | 'audit' | 'database' | 'profile'>('users');
+  const [forgotModalOpen, setForgotModalOpen] = useState(false);
 
   // Data states
   const [users, setUsers] = useState<UserRecord[]>([]);
@@ -358,6 +362,30 @@ export default function SuperAdminPage() {
       fetchUsers();
       fetchAuditLogs();
     } catch (e) {
+      alert('Action failed.');
+    }
+  };
+
+  const handleResetUserPassword = async (user: UserRecord) => {
+    const newPassword = prompt(
+      `Enter a new strong password for ${user.username} (${user.email}):\n(Min 10 chars with Uppercase, Lowercase, Number & Symbol)`
+    );
+    if (!newPassword) return;
+    try {
+      const res = await fetch('/api/super-admin/users', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: user.id, newPassword }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        alert(`Password reset for ${user.username}! All previous sessions have been signed out.`);
+        fetchUsers();
+        fetchAuditLogs();
+      } else {
+        alert(data.error || 'Failed to reset password.');
+      }
+    } catch {
       alert('Action failed.');
     }
   };
@@ -825,9 +853,18 @@ export default function SuperAdminPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5 font-mono">
-                Master Security Password
-              </label>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="block text-xs font-semibold text-slate-300 font-mono">
+                  Master Security Password
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setForgotModalOpen(true)}
+                  className="text-xs font-semibold text-cyan-400 hover:text-cyan-300 cursor-pointer"
+                >
+                  Forgot Password?
+                </button>
+              </div>
               <input
                 type="password"
                 required
@@ -859,6 +896,13 @@ export default function SuperAdminPage() {
             </Link>
           </div>
         </div>
+
+        <ForgotPasswordModal
+          open={forgotModalOpen}
+          onClose={() => setForgotModalOpen(false)}
+          portal="super_admin"
+          variant="dark"
+        />
       </div>
     );
   }
@@ -1101,6 +1145,36 @@ export default function SuperAdminPage() {
 
               <button
                 type="button"
+                onClick={() => setActiveTab('gallery')}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold font-mono transition-colors cursor-pointer ${
+                  activeTab === 'gallery'
+                    ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 shadow-sm'
+                    : 'bg-slate-950/60 text-slate-400 hover:text-white hover:bg-slate-800/60 border border-slate-800/60'
+                }`}
+              >
+                <div className="flex items-center gap-2.5">
+                  <ImageIcon className="w-4 h-4 text-emerald-400" />
+                  <span>PHOTO GALLERY CRUD</span>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab('profile')}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold font-mono transition-colors cursor-pointer ${
+                  activeTab === 'profile'
+                    ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 shadow-sm'
+                    : 'bg-slate-950/60 text-slate-400 hover:text-white hover:bg-slate-800/60 border border-slate-800/60'
+                }`}
+              >
+                <div className="flex items-center gap-2.5">
+                  <KeyRound className="w-4 h-4 text-cyan-400" />
+                  <span>MY PROFILE &amp; SECURITY</span>
+                </div>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setActiveTab('tariffs')}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold font-mono transition-colors cursor-pointer ${
                   activeTab === 'tariffs'
@@ -1247,6 +1321,14 @@ export default function SuperAdminPage() {
                         <td className="px-4 py-3.5 text-right">
                           {u.role !== 'SUPER_ADMIN' ? (
                             <div className="flex items-center justify-end gap-2">
+                              <button
+                                onClick={() => handleResetUserPassword(u)}
+                                className="p-1.5 rounded-lg bg-cyan-950/40 border border-cyan-800 text-cyan-400 hover:bg-cyan-900 transition-colors cursor-pointer"
+                                title="Reset Staff Password"
+                              >
+                                <KeyRound className="w-3.5 h-3.5" />
+                              </button>
+
                               <button
                                 onClick={() => handleToggleFreeze(u)}
                                 className={`p-1.5 rounded-lg border text-xs transition-colors cursor-pointer ${
@@ -2188,6 +2270,32 @@ export default function SuperAdminPage() {
           </div>
         )}
 
+
+        {/* TAB: MY PROFILE & ACCOUNT SECURITY */}
+        {activeTab === 'profile' && (
+          <ProfileSecurityPanel variant="dark" />
+        )}
+
+        {/* TAB 5B: PHOTO GALLERY CRUD */}
+        {activeTab === 'gallery' && cmsContent && (
+          <GalleryManager
+            cmsContent={cmsContent}
+            variant="dark"
+            saveCmsChanges={async (updated) => {
+              const res = await fetch('/api/content', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(updated),
+              });
+              const d = await res.json();
+              if (d.success) {
+                setCmsContent(d.content || d.data || updated);
+              } else {
+                alert(d.error || 'Failed to save changes.');
+              }
+            }}
+          />
+        )}
 
         {/* TAB 5: VISITOR CONTENT OVERVIEW */}
         {activeTab === 'content' && (

@@ -82,6 +82,7 @@ export const Footer: React.FC = () => {
               <li><Link href="/#calculator" className="hover:text-amber-400 transition-colors">{t('nav_calc')}</Link></li>
               <li><Link href="/#services" className="hover:text-amber-400 transition-colors">{t('nav_services')}</Link></li>
               <li><Link href="/#projects" className="hover:text-amber-400 transition-colors">{t('nav_projects')}</Link></li>
+              <li><Link href="/gallery" className="hover:text-amber-400 transition-colors">{isMr ? 'फोटो गॅलरी (Gallery)' : 'Photo Gallery'}</Link></li>
               <li><Link href="/solar-guide" className="hover:text-amber-400 transition-colors">{isMr ? 'सोलर मार्गदर्शक (Solar Guide)' : 'Solar Guide & Articles'}</Link></li>
               <li>
                 <a href={blogUrl} target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors inline-flex items-center gap-1">

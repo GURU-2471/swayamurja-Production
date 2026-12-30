@@ -17,6 +17,9 @@ import {
   AboutUsContent 
 } from '@/lib/types';
 import { CmsExtendedManager } from '@/components/admin/CmsExtendedManager';
+import { GalleryManager } from '@/components/admin/GalleryManager';
+import { ProfileSecurityPanel } from '@/components/admin/ProfileSecurityPanel';
+import { ForgotPasswordModal } from '@/components/admin/ForgotPasswordModal';
 import { 
   ShieldCheck, 
   Search, 
@@ -68,9 +71,10 @@ export default function AdminPage() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState('');
+  const [forgotModalOpen, setForgotModalOpen] = useState(false);
 
   // Active Navigation Tab
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'leads' | 'clients' | 'about' | 'projects' | 'articles' | 'testimonials' | 'jobs' | 'extended' | 'stats' | 'tariffs' | 'contact' | 'theme'>('dashboard');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'leads' | 'clients' | 'about' | 'projects' | 'gallery' | 'articles' | 'testimonials' | 'jobs' | 'extended' | 'stats' | 'tariffs' | 'contact' | 'theme' | 'profile'>('dashboard');
 
   // Theme Studio State
   const [themeForm, setThemeForm] = useState<SiteTheme>(DEFAULT_THEME);
@@ -890,9 +894,18 @@ export default function AdminPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                Staff Password
-              </label>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="block text-xs font-semibold text-slate-300">
+                  Staff Password
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setForgotModalOpen(true)}
+                  className="text-xs font-semibold text-amber-400 hover:text-amber-300 cursor-pointer"
+                >
+                  Forgot Password?
+                </button>
+              </div>
               <input
                 type="password"
                 required
@@ -919,6 +932,13 @@ export default function AdminPage() {
             </Link>
           </div>
         </div>
+
+        <ForgotPasswordModal
+          open={forgotModalOpen}
+          onClose={() => setForgotModalOpen(false)}
+          portal="admin"
+          variant="dark"
+        />
       </div>
     );
   }
@@ -1111,6 +1131,39 @@ export default function AdminPage() {
             <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">
               NEW
             </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('gallery')}
+            className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl font-bold text-sm transition-colors cursor-pointer ${
+              activeTab === 'gallery'
+                ? 'bg-emerald-800 text-white shadow-md'
+                : 'bg-white text-slate-700 hover:bg-slate-50 border border-slate-200'
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <Sparkles className="w-4 h-4" />
+              <span>Photo Gallery CRUD</span>
+            </div>
+            <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-bold">
+              {cmsContent?.gallery?.length || 13}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('profile')}
+            className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl font-bold text-sm transition-colors cursor-pointer ${
+              activeTab === 'profile'
+                ? 'bg-emerald-800 text-white shadow-md'
+                : 'bg-white text-slate-700 hover:bg-slate-50 border border-slate-200'
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <ShieldCheck className="w-4 h-4" />
+              <span>My Profile &amp; Security</span>
+            </div>
           </button>
 
           <button
@@ -2305,6 +2358,24 @@ export default function AdminPage() {
                 variant="light"
               />
             </div>
+          )}
+
+          {/* ============================================================== */}
+          {/* TAB: PHOTO GALLERY CRUD                                        */}
+          {/* ============================================================== */}
+          {activeTab === 'gallery' && cmsContent && (
+            <GalleryManager
+              cmsContent={cmsContent}
+              saveCmsChanges={saveCmsChanges}
+              variant="light"
+            />
+          )}
+
+          {/* ============================================================== */}
+          {/* TAB: MY PROFILE & ACCOUNT SECURITY                             */}
+          {/* ============================================================== */}
+          {activeTab === 'profile' && (
+            <ProfileSecurityPanel variant="light" />
           )}
 
           {/* ============================================================== */}

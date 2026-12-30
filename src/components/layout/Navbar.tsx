@@ -63,7 +63,7 @@ export const Navbar: React.FC = () => {
           <Link href="/" className="flex items-center gap-3 shrink-0">
             {!logoError ? (
               <div
-                className="relative w-[162px] h-[36px] min-[390px]:w-[185px] min-[390px]:h-[40px] sm:w-[240px] sm:h-[52px] overflow-hidden flex items-center shrink-0"
+                className="relative w-[162px] h-[36px] min-[390px]:w-[185px] min-[390px]:h-[40px] sm:w-[210px] sm:h-[46px] lg:w-[172px] lg:h-[38px] xl:w-[215px] xl:h-[46px] overflow-hidden flex items-center shrink-0"
               >
                 <Image
                   src="/assets/logo.webp"
@@ -88,8 +88,8 @@ export const Navbar: React.FC = () => {
             )}
           </Link>
 
-          {/* ── Desktop Nav: Home -> About Us -> Services -> Projects -> Blogs -> Careers ── */}
-          <nav aria-label="Primary" className="hidden lg:flex items-center gap-6 text-[14px] font-medium text-slate-700">
+          {/* ── Desktop Nav: Home -> About Us -> Services -> Projects -> Gallery -> Solar Guide -> Blogs -> Careers -> Contact ── */}
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-2.5 xl:gap-4 2xl:gap-5 text-[12.5px] xl:text-[13.5px] font-medium text-slate-700 whitespace-nowrap">
             
             {/* 0. Home */}
             <Link
@@ -165,6 +165,17 @@ export const Navbar: React.FC = () => {
               {isMr ? 'प्रकल्प' : 'Projects'}
             </Link>
 
+            {/* 3b. Gallery (Dedicated Photo Gallery Page) */}
+            <Link
+              href="/gallery"
+              aria-current={pathname === '/gallery' ? 'page' : undefined}
+              className={`py-1 hover:text-emerald-700 transition-colors duration-200 ${
+                pathname === '/gallery' ? 'text-emerald-700 font-bold' : ''
+              }`}
+            >
+              {isMr ? 'गॅलरी' : 'Gallery'}
+            </Link>
+
             {/* 4. Solar Guide (Dedicated Knowledge Hub) */}
             <Link
               href="/solar-guide"
@@ -206,16 +217,16 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* ── Action strip ── */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-2 xl:gap-3 shrink-0">
             {/* Language Toggle */}
-            <div className="inline-flex bg-slate-100 p-[3px] rounded-full border border-slate-200/80">
+            <div className="inline-flex bg-slate-100 p-[3px] rounded-full border border-slate-200/80 shrink-0">
               {(['en', 'mr'] as const).map((lang) => (
                 <button
                   key={lang}
                   type="button"
                   onClick={() => setLanguage(lang)}
                   style={language === lang ? { backgroundColor: '#0f172a', color: '#ffffff' } : {}}
-                  className={`px-3 py-1 text-xs font-bold rounded-full transition-all duration-200 cursor-pointer ${
+                  className={`px-2.5 xl:px-3 py-1 text-[11px] xl:text-xs font-bold rounded-full transition-all duration-200 cursor-pointer whitespace-nowrap ${
                     language === lang
                       ? 'shadow-xs'
                       : 'text-slate-500 hover:text-slate-900'
@@ -233,11 +244,11 @@ export const Navbar: React.FC = () => {
                 backgroundColor: theme.primaryColor || '#f59e0b',
                 color: '#ffffff',
               }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold
+              className="inline-flex items-center gap-1.5 px-3 xl:px-4 py-2 xl:py-2.5 text-xs xl:text-sm font-semibold whitespace-nowrap shrink-0
                          rounded-xl shadow-xs hover:opacity-90
                          transition-[opacity,transform] duration-150 active:scale-[0.98] cursor-pointer"
             >
-              <PhoneCall className="w-3.5 h-3.5 text-white" />
+              <PhoneCall className="w-3.5 h-3.5 text-white shrink-0" />
               <span>{isMr ? 'मोफत सल्ला' : 'Request a Quote'}</span>
             </Link>
           </div>
@@ -342,6 +353,16 @@ export const Navbar: React.FC = () => {
             className="flex items-center py-3 text-[15px] font-semibold text-slate-700 hover:text-amber-600 border-b border-slate-50"
           >
             {isMr ? 'प्रकल्प' : 'Projects'}
+          </Link>
+
+          <Link
+            href="/gallery"
+            onClick={() => setMobileOpen(false)}
+            className={`flex items-center py-3 text-[15px] font-semibold border-b border-slate-50 ${
+              pathname === '/gallery' ? 'text-emerald-700' : 'text-slate-700 hover:text-amber-600'
+            }`}
+          >
+            {isMr ? 'फोटो गॅलरी (Gallery)' : 'Gallery'}
           </Link>
 
           <Link
