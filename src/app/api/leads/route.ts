@@ -42,12 +42,33 @@ function sanitizeString(str: unknown, maxLen = 500): string {
   return str.slice(0, maxLen).replace(/[<>]/g, '').trim();
 }
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function normalizeIndianPhone(raw: unknown): string {
+  const digits = (typeof raw === 'string' ? raw : '').replace(/[^0-9]/g, '');
+  if (digits.length === 12 && digits.startsWith('91')) {
+    return digits.slice(2);
+  }
+  if (digits.length === 11 && digits.startsWith('0')) {
+    return digits.slice(1);
+  }
+  return digits;
+}
+
 function parseMonthlyBill(raw: unknown): number {
-  if (typeof raw === 'number' && Number.isFinite(raw) && raw >= 0) return raw;
+  if (typeof raw === 'number' && Number.isFinite(raw) && raw >= 0) {
+    return Math.min(raw, 999999999);
+  }
   if (typeof raw === 'string') {
-    const cleaned = raw.replace(/[^0-9.]/g, '');
-    const parsed = parseFloat(cleaned);
-    if (Number.isFinite(parsed) && parsed >= 0) return Math.min(parsed, 999999999);
+    // Extract individual numbers so ranges like "₹1,500 – ₹3,000" never concatenate into 15003000
+    const matches = raw.match(/\d[\d,]*(?:\.\d+)?/g);
+    if (!matches || matches.length === 0) return 0;
+    const nums = matches
+      .map((m) => parseFloat(m.replace(/,/g, '')))
+      .filter((n) => Number.isFinite(n) && n >= 0);
+    if (nums.length === 0) return 0;
+    const chosen = nums.length >= 2 ? Math.max(...nums) : nums[0];
+    return Math.min(chosen, 999999999);
   }
   return 0;
 }
@@ -164,6 +185,7 @@ export async function POST(req: NextRequest) {
       subsidyAmount,
       city,
       notes,
+      message,
       dpdpConsent,
       privacyPolicyVersion,
     } = body;
@@ -188,8 +210,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 2. Validate & sanitize Indian Mobile Number
-    const cleanedPhone = (typeof phone === 'string' ? phone : '').replace(/[^0-9]/g, '');
+    // 2. Validate & sanitize Indian Mobile Number (supports optional +91 / 91 / 0 prefix)
+    const cleanedPhone = normalizeIndianPhone(phone);
     if (!/^[6-9]\d{9}$/.test(cleanedPhone)) {
       return NextResponse.json(
         { success: false, error: 'Valid 10-digit Indian mobile number is required' },
@@ -214,7 +236,8 @@ export async function POST(req: NextRequest) {
     const noteParts: string[] = [];
     if (recommendedKw) noteParts.push(`Recommended: ${sanitizeString(recommendedKw, 50)}`);
     if (subsidyAmount) noteParts.push(`Subsidy: ${sanitizeString(subsidyAmount, 50)}`);
-    if (notes) noteParts.push(sanitizeString(notes, 1000));
+    const effectiveNotes = notes || message;
+    if (effectiveNotes) noteParts.push(sanitizeString(effectiveNotes, 1000));
     noteParts.push(`[DPDP Consent: ${policyVer} @ ${consentTimestamp}]`);
     const combinedNotes = noteParts.join(' | ');
 
@@ -280,6 +303,10 @@ export async function PATCH(req: NextRequest) {
 
     if (!id || typeof id !== 'string' || !status || typeof status !== 'string') {
       return NextResponse.json({ success: false, error: 'ID and Status are required.' }, { status: 400 });
+    }
+
+    if (!UUID_RE.test(id)) {
+      return NextResponse.json({ success: false, error: 'Invalid lead ID format.' }, { status: 400 });
     }
 
     const mappedStatus = UI_TO_DB_STATUS[status as Lead['status']];
@@ -358,6 +385,10 @@ export async function DELETE(req: NextRequest) {
 
     if (!id) {
       return NextResponse.json({ success: false, error: 'Lead ID is required.' }, { status: 400 });
+    }
+
+    if (!UUID_RE.test(id)) {
+      return NextResponse.json({ success: false, error: 'Invalid lead ID format.' }, { status: 400 });
     }
 
     const existing = await prisma.lead.findUnique({

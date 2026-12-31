@@ -29,10 +29,12 @@ interface ProfileData {
 
 interface ProfileSecurityPanelProps {
   variant?: 'light' | 'dark';
+  portal?: 'admin' | 'super_admin';
 }
 
 export const ProfileSecurityPanel: React.FC<ProfileSecurityPanelProps> = ({
   variant = 'light',
+  portal = 'admin',
 }) => {
   const isDark = variant === 'dark';
 
@@ -64,7 +66,7 @@ export const ProfileSecurityPanel: React.FC<ProfileSecurityPanelProps> = ({
     let active = true;
     (async () => {
       try {
-        const res = await fetch('/api/account/profile');
+        const res = await fetch(`/api/account/profile?portal=${portal}`);
         const data = await res.json();
         if (active && res.ok && data.success && data.profile) {
           setProfile(data.profile);
@@ -120,7 +122,7 @@ export const ProfileSecurityPanel: React.FC<ProfileSecurityPanelProps> = ({
 
     setSaving(true);
     try {
-      const res = await fetch('/api/account/profile', {
+      const res = await fetch(`/api/account/profile?portal=${portal}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -9,9 +9,10 @@ import { getAuthenticatedSessionDetails } from '@/lib/auth';
  */
 export async function verifyActiveSession(
   req: NextRequest,
-  requiredRole: 'admin' | 'super_admin' = 'admin'
+  requiredRole: 'admin' | 'super_admin' = 'admin',
+  preferredPortal?: 'admin' | 'super_admin'
 ): Promise<{ valid: boolean; role: 'admin' | 'super_admin' | null; username: string | null }> {
-  const details = getAuthenticatedSessionDetails(req);
+  const details = getAuthenticatedSessionDetails(req, preferredPortal);
   if (!details) {
     return { valid: false, role: null, username: null };
   }

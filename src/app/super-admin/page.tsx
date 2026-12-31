@@ -2273,7 +2273,7 @@ export default function SuperAdminPage() {
 
         {/* TAB: MY PROFILE & ACCOUNT SECURITY */}
         {activeTab === 'profile' && (
-          <ProfileSecurityPanel variant="dark" />
+          <ProfileSecurityPanel variant="dark" portal="super_admin" />
         )}
 
         {/* TAB 5B: PHOTO GALLERY CRUD */}

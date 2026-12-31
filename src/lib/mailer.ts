@@ -16,6 +16,15 @@ interface SecurityAlertParams {
   reason: string;
 }
 
+function escapeHtml(str: string): string {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function getTransporter() {
   const host = (process.env.SMTP_HOST || '').trim();
   const user = (process.env.SMTP_USER || '').trim();
@@ -73,6 +82,11 @@ export async function sendPasswordResetEmail(params: ResetEmailParams): Promise<
     '— SwayamUrja Renewable Energy Pvt. Ltd. Security',
   ].join('\n');
 
+  const safeFullName = escapeHtml(fullName);
+  const safeRoleName = escapeHtml(roleName);
+  const safeTo = escapeHtml(to);
+  const safeResetUrl = escapeHtml(resetUrl);
+
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 560px; margin: 0 auto; padding: 24px; background: #f8faf9; color: #0f172a;">
       <div style="background: #064e3b; color: #ffffff; padding: 20px 24px; border-radius: 14px 14px 0 0;">
@@ -80,19 +94,19 @@ export async function sendPasswordResetEmail(params: ResetEmailParams): Promise<
         <p style="margin: 4px 0 0; font-size: 12px; color: #a7f3d0;">Password Reset Verification</p>
       </div>
       <div style="background: #ffffff; padding: 24px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 14px 14px;">
-        <p style="margin: 0 0 12px; font-size: 14px;">Hello <strong>${fullName}</strong>,</p>
+        <p style="margin: 0 0 12px; font-size: 14px;">Hello <strong>${safeFullName}</strong>,</p>
         <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: #334155;">
-          We received a request to reset the password for your SwayamUrja <strong>${roleName}</strong> account (<code>${to}</code>).
+          We received a request to reset the password for your SwayamUrja <strong>${safeRoleName}</strong> account (<code>${safeTo}</code>).
         </p>
         <div style="margin: 24px 0; text-align: center;">
-          <a href="${resetUrl}" style="display: inline-block; background: #047857; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 12px 24px; border-radius: 10px;">
+          <a href="${safeResetUrl}" style="display: inline-block; background: #047857; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 12px 24px; border-radius: 10px;">
             Verify &amp; Reset Password
           </a>
         </div>
         <p style="margin: 0 0 12px; font-size: 12px; color: #64748b; line-height: 1.5;">
           This link is <strong>single-use</strong> and expires in <strong>${expiresMinutes} minutes</strong>.
           If the button doesn&apos;t work, copy and paste this URL into your browser:<br />
-          <a href="${resetUrl}" style="color: #047857; word-break: break-all;">${resetUrl}</a>
+          <a href="${safeResetUrl}" style="color: #047857; word-break: break-all;">${safeResetUrl}</a>
         </p>
         <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 18px 0;" />
         <p style="margin: 0; font-size: 12px; color: #94a3b8;">

@@ -30,8 +30,7 @@ export default function GalleryPage() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const allItems: CMSGalleryItem[] = useMemo(() => {
-    const source =
-      content?.gallery && content.gallery.length > 0 ? content.gallery : DEFAULT_GALLERY_ITEMS;
+    const source = Array.isArray(content?.gallery) ? content.gallery : DEFAULT_GALLERY_ITEMS;
     return source.filter((item) => item.visible !== false);
   }, [content?.gallery]);
 

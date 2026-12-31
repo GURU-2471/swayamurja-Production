@@ -2375,7 +2375,7 @@ export default function AdminPage() {
           {/* TAB: MY PROFILE & ACCOUNT SECURITY                             */}
           {/* ============================================================== */}
           {activeTab === 'profile' && (
-            <ProfileSecurityPanel variant="light" />
+            <ProfileSecurityPanel variant="light" portal="admin" />
           )}
 
           {/* ============================================================== */}

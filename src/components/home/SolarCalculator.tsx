@@ -252,20 +252,25 @@ export const SolarCalculator: React.FC = () => {
 
   const handleClaimSurvey = () => {
     const mappedService =
-      category === 'commercial' ? 'Commercial & Industrial (C&I)' : 'Residential Rooftop Solar';
+      category === 'commercial'
+        ? 'Commercial & Industrial (C&I)'
+        : category === 'society'
+        ? 'Housing Society Solar'
+        : 'Residential Rooftop Solar';
     const subsidyLabel =
       category === 'individual'
         ? fmtINR(metrics.indSub)
         : category === 'society'
         ? fmtINR(metrics.socSub)
         : '40% Accelerated Tax Depreciation';
+    const billToPrefill = inputMode === 'bill' && monthlyBill > 0 ? monthlyBill : metrics.estBill;
 
     window.dispatchEvent(
       new CustomEvent('swayamurja:prefill-contact', {
         detail: {
-          monthlyBill: `₹ ${metrics.estBill.toLocaleString('en-IN')}`,
+          monthlyBill: `₹ ${Math.round(billToPrefill).toLocaleString('en-IN')}`,
           service: mappedService,
-          notes: `Calculated Estimate: ${metrics.displayKw.toFixed(2)} kWp solar system for ${Math.round(metrics.units).toLocaleString('en-IN')} kWh/mo (~₹${metrics.estBill.toLocaleString('en-IN')}/mo). Roof area: ${metrics.areaSqFt.toLocaleString('en-IN')} sq.ft. Benefit: ${subsidyLabel}.`,
+          notes: `Calculated Estimate: ${metrics.displayKw.toFixed(2)} kWp solar system for ${Math.round(metrics.units).toLocaleString('en-IN')} kWh/mo (~₹${Math.round(billToPrefill).toLocaleString('en-IN')}/mo). Roof area: ${metrics.areaSqFt.toLocaleString('en-IN')} sq.ft. Benefit: ${subsidyLabel}.`,
         },
       })
     );
@@ -293,6 +298,8 @@ export const SolarCalculator: React.FC = () => {
                 alt="SwayamUrja Renewable Energy Logo"
                 width={52}
                 height={52}
+                priority
+                loading="eager"
                 className="w-full h-full object-contain"
                 unoptimized
               />
@@ -321,7 +328,7 @@ export const SolarCalculator: React.FC = () => {
             {/* 1. Consumer Segment */}
             <div className="space-y-2">
               <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">
-                {isMr ? '१. ग्राहक प्रकार (Segment)' : '1. Consumer Segment'}
+                {isMr ? '१. ग्राहक प्रकार' : '1. Consumer Segment'}
               </div>
               <div
                 className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 bg-emerald-50/80 p-1.5 rounded-xl border border-emerald-200/70"
@@ -503,7 +510,7 @@ export const SolarCalculator: React.FC = () => {
               <div className="space-y-1">
                 <label htmlFor="factorInput" className="flex items-center justify-between text-xs font-bold text-slate-800">
                   <span>{isMr ? '५. सायझिंग / ओव्हरसायझिंग गुणांक' : '5. Sizing / Oversizing Factor'}</span>
-                  <span className="text-[11px] font-medium text-slate-500">Default: 1.20</span>
+                  <span className="text-[11px] font-medium text-slate-500">{isMr ? 'मूळ: 1.20' : 'Default: 1.20'}</span>
                 </label>
                 <input
                   id="factorInput"
@@ -706,7 +713,13 @@ export const SolarCalculator: React.FC = () => {
                   </p>
                 </div>
                 <div className="text-2xl sm:text-3xl font-extrabold font-['Outfit'] shrink-0 tabular-nums">
-                  {isInd ? fmtINR(metrics.indSub) : isSoc ? fmtINR(metrics.socSub) : '40% Tax Depreciation'}
+                  {isInd
+                    ? fmtINR(metrics.indSub)
+                    : isSoc
+                    ? fmtINR(metrics.socSub)
+                    : isMr
+                    ? '४०% कर घसारा लाभ'
+                    : '40% Tax Depreciation'}
                 </div>
               </div>
 
@@ -790,7 +803,7 @@ export const SolarCalculator: React.FC = () => {
                     )}
                   </div>
                   <div className="text-xl font-extrabold text-amber-700 font-['Outfit'] mb-1.5">
-                    40% Tax Depreciation
+                    {isMr ? '४०% कर घसारा लाभ' : '40% Tax Depreciation'}
                   </div>
                   <p className="text-[11px] text-slate-600 leading-relaxed">
                     {isMr ? (

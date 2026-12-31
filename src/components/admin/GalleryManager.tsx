@@ -47,10 +47,9 @@ export const GalleryManager: React.FC<GalleryManagerProps> = ({
 }) => {
   const isDark = variant === 'dark';
 
-  const items: CMSGalleryItem[] =
-    cmsContent.gallery && cmsContent.gallery.length > 0
-      ? cmsContent.gallery
-      : DEFAULT_GALLERY_ITEMS;
+  const items: CMSGalleryItem[] = Array.isArray(cmsContent.gallery)
+    ? cmsContent.gallery
+    : DEFAULT_GALLERY_ITEMS;
 
   const [filterCat, setFilterCat] = useState<'all' | CMSGalleryCategory>('all');
   const [editingId, setEditingId] = useState<string | null>(null);

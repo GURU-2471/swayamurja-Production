@@ -64,7 +64,13 @@ export const ConsultationPopup: React.FC = () => {
     e.preventDefault();
     setErrorMsg('');
 
-    const cleanPhone = phone.replace(/[^0-9]/g, '');
+    const rawDigits = phone.replace(/[^0-9]/g, '');
+    const cleanPhone =
+      rawDigits.length === 12 && rawDigits.startsWith('91')
+        ? rawDigits.slice(2)
+        : rawDigits.length === 11 && rawDigits.startsWith('0')
+        ? rawDigits.slice(1)
+        : rawDigits;
     if (name.trim().length < 2) {
       setErrorMsg(isMr ? 'कृपया पूर्ण नाव प्रविष्ट करा.' : 'Please enter your full name.');
       return;
@@ -73,8 +79,8 @@ export const ConsultationPopup: React.FC = () => {
       setErrorMsg(isMr ? 'कृपया वैध ६-अंकी पिन कोड प्रविष्ट करा.' : 'Please enter a valid 6-digit PIN code.');
       return;
     }
-    if (cleanPhone.length < 10) {
-      setErrorMsg(isMr ? 'कृपया वैध १०-अंकी व्हॉट्सअ‍ॅप नंबर प्रविष्ट करा.' : 'Please enter a valid 10-digit WhatsApp number.');
+    if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
+      setErrorMsg(isMr ? 'कृपया वैध १०-अंकी भारतीय व्हॉट्सअ‍ॅप नंबर प्रविष्ट करा.' : 'Please enter a valid 10-digit Indian WhatsApp number.');
       return;
     }
     if (!monthlyBill) {
@@ -98,7 +104,8 @@ export const ConsultationPopup: React.FC = () => {
           service: 'Free Solar Consultation (Homepage Popup)',
           monthlyBill,
           dpdpConsent: true,
-          message: `30s Consultation Popup Lead | PIN: ${pinCode.trim()} | Monthly Bill: ${monthlyBill}`,
+          privacyPolicyVersion: 'DPDP-2023-v1.0',
+          notes: `30s Consultation Popup Lead | PIN: ${pinCode.trim()} | Monthly Bill: ${monthlyBill}`,
           website: websiteHp,
         }),
       });
@@ -173,8 +180,12 @@ export const ConsultationPopup: React.FC = () => {
                 : 'Free Site Survey & Custom Savings Plan for Homes, Societies & Businesses'}
             </p>
             <div className="flex flex-wrap gap-2 pt-1 text-[11px] text-slate-200 tabular-nums">
-              <span className="px-2 py-0.5 rounded bg-white/10 border border-white/15">600+ Happy Customers</span>
-              <span className="px-2 py-0.5 rounded bg-white/10 border border-white/15">25+ Yrs Leadership</span>
+              <span className="px-2 py-0.5 rounded bg-white/10 border border-white/15">
+                {isMr ? '६१०+ समाधानी ग्राहक' : '610+ Happy Customers'}
+              </span>
+              <span className="px-2 py-0.5 rounded bg-white/10 border border-white/15">
+                {isMr ? '२५+ वर्षे अनुभव' : '25+ Yrs Leadership'}
+              </span>
             </div>
           </div>
         </div>
@@ -204,7 +215,7 @@ export const ConsultationPopup: React.FC = () => {
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="pr-6 space-y-1">
+              <div className="pr-12 space-y-1">
                 <h2
                   id="consultation-popup-title"
                   className="text-xl sm:text-2xl font-bold text-slate-900 font-['Outfit'] leading-tight"

@@ -200,7 +200,7 @@ export const Hero: React.FC = () => {
         >
           <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-center gap-3 text-xs sm:text-sm font-medium">
             <Zap className="w-4 h-4 shrink-0 text-white" />
-            <span>{isMr ? announcement.textMr : announcement.textEn}</span>
+            <span>{(isMr ? announcement.textMr : announcement.textEn).replace(/^⚡\s*/, '')}</span>
             <a href="#contact" className="underline underline-offset-2 hover:no-underline font-semibold text-white">
               {isMr ? 'आता संपर्क करा →' : 'Contact Now →'}
             </a>

@@ -37,7 +37,10 @@ const SAFE_PROFILE_SELECT = {
  * Returns the currently signed-in Admin or Super Admin's profile (never exposes passwordHash).
  */
 export async function GET(req: NextRequest) {
-  const session = await verifyActiveSession(req, 'admin');
+  const portalParam = req.nextUrl.searchParams.get('portal');
+  const preferredPortal =
+    portalParam === 'admin' || portalParam === 'super_admin' ? portalParam : undefined;
+  const session = await verifyActiveSession(req, 'admin', preferredPortal);
   if (!session.valid || !session.username) {
     return NextResponse.json({ success: false, error: 'Unauthorized: Please sign in first.' }, { status: 401 });
   }
@@ -86,7 +89,10 @@ export async function PATCH(req: NextRequest) {
     return NextResponse.json({ success: false, error: 'Forbidden: Cross-origin request blocked.' }, { status: 403 });
   }
 
-  const session = await verifyActiveSession(req, 'admin');
+  const portalParam = req.nextUrl.searchParams.get('portal');
+  const preferredPortal =
+    portalParam === 'admin' || portalParam === 'super_admin' ? portalParam : undefined;
+  const session = await verifyActiveSession(req, 'admin', preferredPortal);
   if (!session.valid || !session.username) {
     return NextResponse.json({ success: false, error: 'Unauthorized: Please sign in first.' }, { status: 401 });
   }

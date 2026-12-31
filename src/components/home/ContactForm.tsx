@@ -67,8 +67,14 @@ export const ContactForm: React.FC = () => {
       return;
     }
 
-    // Phone validation
-    const cleanPhone = formData.phone.replace(/[^0-9]/g, '');
+    // Phone validation (supports optional +91 / 91 / 0 prefix)
+    const rawDigits = formData.phone.replace(/[^0-9]/g, '');
+    const cleanPhone =
+      rawDigits.length === 12 && rawDigits.startsWith('91')
+        ? rawDigits.slice(2)
+        : rawDigits.length === 11 && rawDigits.startsWith('0')
+        ? rawDigits.slice(1)
+        : rawDigits;
     if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
       setErrorMsg(
         isMr
@@ -300,7 +306,7 @@ export const ContactForm: React.FC = () => {
                         type="tel"
                         autoComplete="tel"
                         required
-                        maxLength={10}
+                        maxLength={14}
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder={isMr ? 'उदा. ९८२२०१२३४५' : 'e.g. 9822012345'}
@@ -341,6 +347,9 @@ export const ContactForm: React.FC = () => {
                       >
                         <option value="Residential Rooftop Solar">
                           {isMr ? 'घरगुती रूफटॉप सोलर (पीएम सूर्य घर)' : 'Residential Rooftop (PM Surya Ghar)'}
+                        </option>
+                        <option value="Housing Society Solar">
+                          {isMr ? 'गृहनिर्माण संस्था सोलर (₹१८,०००/kW अनुदान)' : 'Housing Society Rooftop Solar'}
                         </option>
                         <option value="Commercial & Industrial (C&I)">
                           {isMr ? 'व्यावसायिक आणि औद्योगिक (C&I)' : 'Commercial & Industrial (C&I)'}

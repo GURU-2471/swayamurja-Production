@@ -257,13 +257,29 @@ export function isAuthenticatedAdmin(req: NextRequest): boolean {
   return verifySessionToken(cookie.value);
 }
 
-export function getAuthenticatedActor(req: NextRequest): { role: 'admin' | 'super_admin'; username: string } | null {
+export function getAuthenticatedActor(
+  req: NextRequest,
+  preferredPortal?: 'admin' | 'super_admin'
+): { role: 'admin' | 'super_admin'; username: string } | null {
   const superCookie = req.cookies.get(SUPER_ADMIN_COOKIE_NAME);
+  const adminCookie = req.cookies.get(SESSION_COOKIE_NAME);
+
+  if (preferredPortal === 'admin') {
+    if (adminCookie?.value) {
+      const parsedAdmin = parseAndVerifyToken(adminCookie.value);
+      if (parsedAdmin) return parsedAdmin;
+    }
+    if (superCookie?.value) {
+      const parsedSuper = parseAndVerifyToken(superCookie.value);
+      if (parsedSuper?.role === 'super_admin') return parsedSuper;
+    }
+    return null;
+  }
+
   if (superCookie?.value) {
     const parsedSuper = parseAndVerifyToken(superCookie.value);
     if (parsedSuper?.role === 'super_admin') return parsedSuper;
   }
-  const adminCookie = req.cookies.get(SESSION_COOKIE_NAME);
   if (adminCookie?.value) {
     const parsedAdmin = parseAndVerifyToken(adminCookie.value);
     if (parsedAdmin) return parsedAdmin;
@@ -274,7 +290,10 @@ export function getAuthenticatedActor(req: NextRequest): { role: 'admin' | 'supe
 /**
  * Extracts signed session timestamp (ms) alongside actor for persistent DB revocation checks.
  */
-export function getAuthenticatedSessionDetails(req: NextRequest): {
+export function getAuthenticatedSessionDetails(
+  req: NextRequest,
+  preferredPortal?: 'admin' | 'super_admin'
+): {
   role: 'admin' | 'super_admin';
   username: string;
   issuedAtMs: number;
@@ -291,23 +310,34 @@ export function getAuthenticatedSessionDetails(req: NextRequest): {
     return Number.isFinite(ts) ? ts : null;
   };
 
-  const superCookie = req.cookies.get(SUPER_ADMIN_COOKIE_NAME);
-  if (superCookie?.value) {
-    const parsedSuper = parseAndVerifyToken(superCookie.value);
-    const issuedAtMs = extractTimestamp(superCookie.value);
-    if (parsedSuper?.role === 'super_admin' && issuedAtMs !== null) {
-      return { ...parsedSuper, issuedAtMs };
+  const trySuper = () => {
+    const superCookie = req.cookies.get(SUPER_ADMIN_COOKIE_NAME);
+    if (superCookie?.value) {
+      const parsedSuper = parseAndVerifyToken(superCookie.value);
+      const issuedAtMs = extractTimestamp(superCookie.value);
+      if (parsedSuper?.role === 'super_admin' && issuedAtMs !== null) {
+        return { ...parsedSuper, issuedAtMs };
+      }
     }
-  }
-  const adminCookie = req.cookies.get(SESSION_COOKIE_NAME);
-  if (adminCookie?.value) {
-    const parsedAdmin = parseAndVerifyToken(adminCookie.value);
-    const issuedAtMs = extractTimestamp(adminCookie.value);
-    if (parsedAdmin && issuedAtMs !== null) {
-      return { ...parsedAdmin, issuedAtMs };
+    return null;
+  };
+
+  const tryAdmin = () => {
+    const adminCookie = req.cookies.get(SESSION_COOKIE_NAME);
+    if (adminCookie?.value) {
+      const parsedAdmin = parseAndVerifyToken(adminCookie.value);
+      const issuedAtMs = extractTimestamp(adminCookie.value);
+      if (parsedAdmin && issuedAtMs !== null) {
+        return { ...parsedAdmin, issuedAtMs };
+      }
     }
+    return null;
+  };
+
+  if (preferredPortal === 'admin') {
+    return tryAdmin() || trySuper();
   }
-  return null;
+  return trySuper() || tryAdmin();
 }
 
 /**

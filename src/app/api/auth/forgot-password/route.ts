@@ -92,13 +92,18 @@ export async function POST(req: NextRequest) {
       const baseUrl = getAppBaseUrl(req.nextUrl.origin);
       const resetUrl = `${baseUrl}/reset-password?token=${encodeURIComponent(rawToken)}&portal=${portal}`;
 
-      await sendPasswordResetEmail({
-        to: user.email,
-        fullName: user.fullName,
-        roleName: user.role.roleName,
-        resetUrl,
-        expiresMinutes: TOKEN_TTL_MINUTES,
-      });
+      try {
+        await sendPasswordResetEmail({
+          to: user.email,
+          fullName: user.fullName,
+          roleName: user.role.roleName,
+          resetUrl,
+          expiresMinutes: TOKEN_TTL_MINUTES,
+        });
+      } catch (mailErr) {
+        // Log delivery failure server-side without returning 500 to prevent account enumeration
+        console.error('[SECURITY MAILER] Failed to deliver password reset email:', mailErr);
+      }
 
       try {
         await prisma.auditLog.create({
@@ -114,6 +119,9 @@ export async function POST(req: NextRequest) {
           },
         });
       } catch (_) {}
+    } else {
+      // Constant-time-like padding to reduce timing side-channel between existing vs non-existent emails
+      await new Promise((r) => setTimeout(r, 120 + crypto.randomInt(80)));
     }
 
     // Always return identical success message to prevent email enumeration

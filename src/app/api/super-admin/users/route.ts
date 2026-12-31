@@ -11,6 +11,8 @@ import {
 import { sendPasswordChangedAlertEmail } from '@/lib/mailer';
 import { prisma } from '@/lib/db';
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 const SAFE_USER_SELECT = {
   id: true,
   username: true,
@@ -190,6 +192,10 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'User ID is required.' }, { status: 400 });
     }
 
+    if (!UUID_RE.test(id)) {
+      return NextResponse.json({ success: false, error: 'Invalid User ID format.' }, { status: 400 });
+    }
+
     const hasStatusUpdate = typeof isActive === 'boolean';
     const hasPasswordReset = typeof newPassword === 'string' && newPassword.length > 0;
 
@@ -316,6 +322,10 @@ export async function DELETE(req: NextRequest) {
 
     if (!id) {
       return NextResponse.json({ success: false, error: 'User ID is required.' }, { status: 400 });
+    }
+
+    if (!UUID_RE.test(id)) {
+      return NextResponse.json({ success: false, error: 'Invalid User ID format.' }, { status: 400 });
     }
 
     const targetUser = await prisma.user.findUnique({

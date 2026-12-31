@@ -74,16 +74,44 @@ export async function POST(req: NextRequest) {
 
     const newHash = hashPassword(newPassword);
 
-    await prisma.$transaction([
-      prisma.user.update({
+    // Atomically claim the single-use token inside a transaction to prevent TOCTOU replay races
+    const claimed = await prisma.$transaction(async (tx) => {
+      const claimResult = await tx.passwordResetToken.updateMany({
+        where: {
+          id: tokenRecord.id,
+          usedAt: null,
+          expiresAt: { gt: now },
+        },
+        data: { usedAt: now },
+      });
+
+      if (claimResult.count !== 1) {
+        return false;
+      }
+
+      await tx.user.update({
         where: { id: tokenRecord.userId },
         data: { passwordHash: newHash, tokenValidAfter: now },
-      }),
-      prisma.passwordResetToken.updateMany({
+      });
+
+      await tx.passwordResetToken.updateMany({
         where: { userId: tokenRecord.userId, usedAt: null },
         data: { usedAt: now },
-      }),
-    ]);
+      });
+
+      return true;
+    });
+
+    if (!claimed) {
+      recordFailedLogin('admin', ip);
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'This reset link is invalid, expired, or has already been used. Please request a new one.',
+        },
+        { status: 400 }
+      );
+    }
 
     // Immediately invalidate all existing sessions & reset brute-force counters
     revokeUserSessions(tokenRecord.user.username);
