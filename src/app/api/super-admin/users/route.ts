@@ -3,6 +3,7 @@ import {
   isAuthenticatedSuperAdmin,
   hashPassword,
   validateStrongPassword,
+  isSameOriginRequest,
   getClientIp,
   getAuthenticatedActor,
   revokeUserSessions,
@@ -65,6 +66,9 @@ export async function GET(req: NextRequest) {
  * POST /api/super-admin/users - Create new Admin account with scrypt password hashing
  */
 export async function POST(req: NextRequest) {
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json({ success: false, error: 'Forbidden: Cross-origin request blocked.' }, { status: 403 });
+  }
   if (!isAuthenticatedSuperAdmin(req)) {
     return NextResponse.json({ success: false, error: 'Unauthorized: Super Admin access required.' }, { status: 401 });
   }
@@ -96,9 +100,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'Valid email address is required.' }, { status: 400 });
     }
 
-    if (password.length < 8) {
+    const strength = validateStrongPassword(password);
+    if (!strength.valid) {
       return NextResponse.json(
-        { success: false, error: 'Password must be at least 8 characters long.' },
+        { success: false, error: strength.error },
         { status: 400 }
       );
     }
@@ -170,6 +175,9 @@ export async function POST(req: NextRequest) {
  * PATCH /api/super-admin/users - Toggle active status (freeze/unfreeze) OR reset a Staff Admin's password
  */
 export async function PATCH(req: NextRequest) {
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json({ success: false, error: 'Forbidden: Cross-origin request blocked.' }, { status: 403 });
+  }
   if (!isAuthenticatedSuperAdmin(req)) {
     return NextResponse.json({ success: false, error: 'Unauthorized: Super Admin access required.' }, { status: 401 });
   }
@@ -221,9 +229,15 @@ export async function PATCH(req: NextRequest) {
       }
     }
 
-    const updateData: { isActive?: boolean; passwordHash?: string } = {};
-    if (hasStatusUpdate) updateData.isActive = isActive;
-    if (hasPasswordReset) updateData.passwordHash = hashPassword(newPassword);
+    const updateData: { isActive?: boolean; passwordHash?: string; tokenValidAfter?: Date } = {};
+    if (hasStatusUpdate) {
+      updateData.isActive = isActive;
+      if (!isActive) updateData.tokenValidAfter = new Date();
+    }
+    if (hasPasswordReset) {
+      updateData.passwordHash = hashPassword(newPassword);
+      updateData.tokenValidAfter = new Date();
+    }
 
     const updated = await prisma.user.update({
       where: { id },
@@ -289,6 +303,9 @@ export async function PATCH(req: NextRequest) {
  * DELETE /api/super-admin/users - Permanently delete a staff account (protects SUPER_ADMIN)
  */
 export async function DELETE(req: NextRequest) {
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json({ success: false, error: 'Forbidden: Cross-origin request blocked.' }, { status: 403 });
+  }
   if (!isAuthenticatedSuperAdmin(req)) {
     return NextResponse.json({ success: false, error: 'Unauthorized: Super Admin access required.' }, { status: 401 });
   }

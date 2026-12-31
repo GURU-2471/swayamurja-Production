@@ -4,6 +4,7 @@ import { prisma } from '@/lib/db';
 import { Lead } from '@/lib/types';
 import {
   isAuthenticatedAdmin,
+  isSameOriginRequest,
   getAuthenticatedActor,
   getClientIp,
 } from '@/lib/auth';
@@ -263,6 +264,9 @@ export async function POST(req: NextRequest) {
  * PATCH /api/leads - Protected endpoint to update lead status in PostgreSQL with strict enum validation
  */
 export async function PATCH(req: NextRequest) {
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json({ success: false, error: 'Forbidden: Cross-origin request blocked.' }, { status: 403 });
+  }
   if (!isAuthenticatedAdmin(req)) {
     return NextResponse.json(
       { success: false, error: 'Unauthorized: Admin authentication required.' },
@@ -338,6 +342,9 @@ export async function PATCH(req: NextRequest) {
  * DELETE /api/leads?id=... - Protected endpoint to erase a customer lead (CRM cleanup & DPDP Right to Erasure)
  */
 export async function DELETE(req: NextRequest) {
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json({ success: false, error: 'Forbidden: Cross-origin request blocked.' }, { status: 403 });
+  }
   if (!isAuthenticatedAdmin(req)) {
     return NextResponse.json(
       { success: false, error: 'Unauthorized: Admin authentication required.' },

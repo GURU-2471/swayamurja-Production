@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import {
-  getAuthenticatedActor,
   getClientIp,
   verifyPassword,
   hashPassword,
@@ -9,9 +8,11 @@ import {
   revokeUserSessions,
   generateSessionToken,
   generateSuperAdminSessionToken,
+  isSameOriginRequest,
   SESSION_COOKIE_NAME,
   SUPER_ADMIN_COOKIE_NAME,
 } from '@/lib/auth';
+import { verifyActiveSession } from '@/lib/session-guard';
 import { sendPasswordChangedAlertEmail } from '@/lib/mailer';
 
 const SAFE_PROFILE_SELECT = {
@@ -36,14 +37,14 @@ const SAFE_PROFILE_SELECT = {
  * Returns the currently signed-in Admin or Super Admin's profile (never exposes passwordHash).
  */
 export async function GET(req: NextRequest) {
-  const actor = getAuthenticatedActor(req);
-  if (!actor) {
+  const session = await verifyActiveSession(req, 'admin');
+  if (!session.valid || !session.username) {
     return NextResponse.json({ success: false, error: 'Unauthorized: Please sign in first.' }, { status: 401 });
   }
 
   try {
     const user = await prisma.user.findUnique({
-      where: { username: actor.username },
+      where: { username: session.username },
       select: SAFE_PROFILE_SELECT,
     });
 
@@ -81,10 +82,15 @@ export async function GET(req: NextRequest) {
  * - Sends security alert email and writes AuditLog.
  */
 export async function PATCH(req: NextRequest) {
-  const actor = getAuthenticatedActor(req);
-  if (!actor) {
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json({ success: false, error: 'Forbidden: Cross-origin request blocked.' }, { status: 403 });
+  }
+
+  const session = await verifyActiveSession(req, 'admin');
+  if (!session.valid || !session.username) {
     return NextResponse.json({ success: false, error: 'Unauthorized: Please sign in first.' }, { status: 401 });
   }
+  const actor = { role: session.role || 'admin', username: session.username };
 
   const ip = getClientIp(req);
 
@@ -166,12 +172,16 @@ export async function PATCH(req: NextRequest) {
       phone?: string | null;
       email?: string;
       passwordHash?: string;
+      tokenValidAfter?: Date;
     } = {};
 
     if (fullName !== undefined) updateData.fullName = fullName;
     if (phone !== undefined) updateData.phone = phone || null;
     if (isChangingEmail && email) updateData.email = email;
-    if (isChangingPassword) updateData.passwordHash = hashPassword(newPassword);
+    if (isChangingPassword) {
+      updateData.passwordHash = hashPassword(newPassword);
+      updateData.tokenValidAfter = new Date();
+    }
 
     const updated = await prisma.user.update({
       where: { id: user.id },

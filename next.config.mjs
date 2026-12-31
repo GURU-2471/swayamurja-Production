@@ -4,6 +4,7 @@ const basePath = isStaticExport ? (process.env.NEXT_PUBLIC_BASE_PATH || '/Swayam
 
 const nextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
   devIndicators: false,
   ...(isStaticExport
     ? {

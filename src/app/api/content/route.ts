@@ -4,6 +4,7 @@ import { syncContentToDatabase } from '@/lib/content-db-sync';
 import {
   isAuthenticatedAdmin,
   isAuthenticatedSuperAdmin,
+  isSameOriginRequest,
   getAuthenticatedActor,
   getClientIp,
 } from '@/lib/auth';
@@ -34,6 +35,9 @@ export async function GET() {
 }
 
 export async function PUT(req: NextRequest) {
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json({ success: false, error: 'Forbidden: Cross-origin request blocked.' }, { status: 403 });
+  }
   // 1. Reject unauthenticated visitors
   if (!isAuthenticatedAdmin(req)) {
     return NextResponse.json(

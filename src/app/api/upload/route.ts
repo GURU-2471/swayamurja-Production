@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
-import { isAuthenticatedAdmin, isAuthenticatedSuperAdmin } from '@/lib/auth';
+import { isAuthenticatedAdmin, isAuthenticatedSuperAdmin, isSameOriginRequest } from '@/lib/auth';
 
 const ALLOWED_FOLDERS = new Set(['clients', 'team', 'projects', 'video', 'downloads', 'general', 'about', 'services', 'gallery']);
 
@@ -62,6 +62,9 @@ function hasValidMagicBytes(buf: Buffer, mimeType: string): boolean {
 }
 
 export async function POST(req: NextRequest) {
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json({ success: false, error: 'Forbidden: Cross-origin request blocked.' }, { status: 403 });
+  }
   // 1. Strict authentication check
   if (!isAuthenticatedAdmin(req)) {
     return NextResponse.json(

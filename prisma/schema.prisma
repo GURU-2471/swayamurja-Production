@@ -57,8 +57,9 @@ model User {
   passwordHash String     @map("password_hash") @db.VarChar(255)
   fullName     String     @map("full_name") @db.VarChar(150)
   phone        String?    @db.VarChar(20)
-  isActive     Boolean    @default(true) @map("is_active")
-  lastLoginAt  DateTime?  @map("last_login_at") @db.Timestamptz
+  isActive        Boolean    @default(true) @map("is_active")
+  tokenValidAfter DateTime?  @map("token_valid_after") @db.Timestamptz
+  lastLoginAt     DateTime?  @map("last_login_at") @db.Timestamptz
   lastLoginIp  String?    @map("last_login_ip") @db.VarChar(45)
   createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz
   updatedAt    DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz

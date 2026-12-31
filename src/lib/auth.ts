@@ -272,6 +272,62 @@ export function getAuthenticatedActor(req: NextRequest): { role: 'admin' | 'supe
 }
 
 /**
+ * Extracts signed session timestamp (ms) alongside actor for persistent DB revocation checks.
+ */
+export function getAuthenticatedSessionDetails(req: NextRequest): {
+  role: 'admin' | 'super_admin';
+  username: string;
+  issuedAtMs: number;
+} | null {
+  const extractTimestamp = (token: string | undefined): number | null => {
+    if (!token) return null;
+    const dotIdx = token.lastIndexOf('.');
+    if (dotIdx <= 0) return null;
+    const payload = token.slice(0, dotIdx);
+    const segments = payload.split(':');
+    const tsStr = segments.length === 3 ? segments[2] : segments.length === 2 ? segments[1] : null;
+    if (!tsStr) return null;
+    const ts = parseInt(tsStr, 10);
+    return Number.isFinite(ts) ? ts : null;
+  };
+
+  const superCookie = req.cookies.get(SUPER_ADMIN_COOKIE_NAME);
+  if (superCookie?.value) {
+    const parsedSuper = parseAndVerifyToken(superCookie.value);
+    const issuedAtMs = extractTimestamp(superCookie.value);
+    if (parsedSuper?.role === 'super_admin' && issuedAtMs !== null) {
+      return { ...parsedSuper, issuedAtMs };
+    }
+  }
+  const adminCookie = req.cookies.get(SESSION_COOKIE_NAME);
+  if (adminCookie?.value) {
+    const parsedAdmin = parseAndVerifyToken(adminCookie.value);
+    const issuedAtMs = extractTimestamp(adminCookie.value);
+    if (parsedAdmin && issuedAtMs !== null) {
+      return { ...parsedAdmin, issuedAtMs };
+    }
+  }
+  return null;
+}
+
+/**
+ * CSRF defense-in-depth: verifies that mutating browser requests originate from the same host.
+ * Allows requests with no Origin header (non-browser/same-origin navigation) while blocking cross-origin posts.
+ */
+export function isSameOriginRequest(req: NextRequest): boolean {
+  const origin = req.headers.get('origin');
+  if (!origin) return true;
+  const host = (req.headers.get('x-forwarded-host') || req.headers.get('host') || '').trim().toLowerCase();
+  if (!host) return false;
+  try {
+    const originUrl = new URL(origin);
+    return originUrl.host.toLowerCase() === host;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * One-way SHA-256 hash for single-use password reset tokens stored in PostgreSQL.
  */
 export function hashResetToken(rawToken: string): string {

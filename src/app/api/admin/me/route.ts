@@ -1,12 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { isAuthenticatedAdmin, isAuthenticatedSuperAdmin } from '@/lib/auth';
+import { verifyActiveSession } from '@/lib/session-guard';
 
 export async function GET(req: NextRequest) {
-  const isSuper = isAuthenticatedSuperAdmin(req);
-  const authenticated = isSuper || isAuthenticatedAdmin(req);
+  const session = await verifyActiveSession(req, 'admin');
   return NextResponse.json({
     success: true,
-    authenticated,
-    isSuperAdmin: isSuper
+    authenticated: session.valid,
+    isSuperAdmin: session.valid && session.role === 'super_admin',
   });
 }
