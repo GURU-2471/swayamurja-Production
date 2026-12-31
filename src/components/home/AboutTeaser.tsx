@@ -93,26 +93,39 @@ export const AboutTeaser: React.FC = () => {
                 </p>
               </div>
 
-              {/* Key Highlights Metrics */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-slate-800 tabular-nums">
+              {/* Key Highlights Metrics — All in One Horizontal Row with + Signs */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-4 border-t border-slate-800 tabular-nums">
                 <div className="text-center sm:text-left">
-                  <div className="text-xl sm:text-2xl font-bold text-amber-400 font-['Outfit']">1,750+ MW</div>
-                  <div className="text-xs text-slate-300 font-medium">{isMr ? 'सल्लागार सेवा' : 'Advisory Services'}</div>
-                </div>
-                <div className="text-center sm:text-left space-y-1">
-                  <div className="text-xs font-bold text-emerald-400">
-                    {isMr ? '६१० - पूर्ण प्रकल्प' : '610 - Completed Projects'}
+                  <div className="text-lg sm:text-xl xl:text-2xl font-extrabold text-amber-400 font-['Outfit'] whitespace-nowrap">
+                    1,750+ MW
                   </div>
-                  <div className="text-xs font-semibold text-amber-300">
-                    {isMr ? '२० - सुरू असलेले प्रकल्प' : '20 - Projects Being Implemented'}
-                  </div>
-                  <div className="text-xs font-semibold text-slate-200">
-                    {isMr ? '४० - नियोजित प्रकल्प' : '40 - Projects in Pipeline'}
+                  <div className="text-[11px] sm:text-xs text-slate-300 font-medium mt-0.5 leading-snug">
+                    {isMr ? 'सल्लागार सेवा' : 'Advisory Services'}
                   </div>
                 </div>
                 <div className="text-center sm:text-left">
-                  <div className="text-xl sm:text-2xl font-bold text-white font-['Outfit']">70+</div>
-                  <div className="text-xs text-slate-300 font-medium">{isMr ? 'टीम' : 'Team'}</div>
+                  <div className="text-lg sm:text-xl xl:text-2xl font-extrabold text-emerald-400 font-['Outfit'] whitespace-nowrap">
+                    610+
+                  </div>
+                  <div className="text-[11px] sm:text-xs text-slate-300 font-medium mt-0.5 leading-snug">
+                    {isMr ? 'पूर्ण प्रकल्प' : 'Completed Projects'}
+                  </div>
+                </div>
+                <div className="text-center sm:text-left">
+                  <div className="text-lg sm:text-xl xl:text-2xl font-extrabold text-amber-300 font-['Outfit'] whitespace-nowrap">
+                    20+
+                  </div>
+                  <div className="text-[11px] sm:text-xs text-slate-300 font-medium mt-0.5 leading-snug">
+                    {isMr ? 'सुरू असलेले प्रकल्प' : 'Being Implemented'}
+                  </div>
+                </div>
+                <div className="text-center sm:text-left">
+                  <div className="text-lg sm:text-xl xl:text-2xl font-extrabold text-sky-300 font-['Outfit'] whitespace-nowrap">
+                    40+
+                  </div>
+                  <div className="text-[11px] sm:text-xs text-slate-300 font-medium mt-0.5 leading-snug">
+                    {isMr ? 'नियोजित प्रकल्प' : 'Projects in Pipeline'}
+                  </div>
                 </div>
               </div>
 

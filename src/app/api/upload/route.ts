@@ -165,6 +165,8 @@ export async function POST(req: NextRequest) {
     // 5. Randomized safe filename (prevents path traversal & name collisions)
     const canonicalExt = isVideo
       ? VIDEO_MIME_TO_EXT[mimeType][0]
+      : isPdf
+      ? PDF_MIME_TO_EXT[mimeType][0]
       : IMAGE_MIME_TO_EXT[mimeType][0];
     const filename = `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${canonicalExt}`;
     const filePath = path.join(uploadsDir, filename);

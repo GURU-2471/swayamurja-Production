@@ -69,7 +69,7 @@ const RealSolarEngineeringShowcase: React.FC<RealSolarShowcaseProps> = ({
             onError={(e) => {
               e.currentTarget.src = '/uploads/projects/krishna-vishwa-vidyapeeth-1000kw.jpg';
             }}
-            className="w-full h-full object-cover transition-transform duration-700 ease-out group-"
+            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
 
           {/* Subtle gradient vignette for readable caption contrast */}
@@ -119,7 +119,7 @@ const RealSolarEngineeringShowcase: React.FC<RealSolarShowcaseProps> = ({
             <span className="font-semibold">{current.spec}</span>
           </div>
           <div className="flex items-center gap-1 font-bold text-[11px]" style={{ color: primaryColor }}>
-            <span>99.4% Availability</span>
+            <span>ISO 9001:2015</span>
           </div>
         </div>
       </div>
@@ -288,7 +288,7 @@ export const Hero: React.FC = () => {
 
             {/* Social proof strip (CMS-driven from content.stats with tabular-nums) */}
             <div
-              className={`flex flex-wrap items-center gap-8 pt-4 border-t ${
+              className={`flex flex-wrap items-center gap-8 sm:gap-10 pt-4 border-t ${
                 isLight ? 'border-slate-200' : 'border-slate-800/80'
               }`}
             >
@@ -303,13 +303,7 @@ export const Hero: React.FC = () => {
                   val: content?.stats?.clients || '610+',
                   l: isMr
                     ? content?.stats?.clientsLabel?.mr || 'पूर्ण प्रकल्प'
-                    : content?.stats?.clientsLabel?.en || 'Clean Energy Projects',
-                },
-                {
-                  val: content?.stats?.uptime || '99.4%',
-                  l: isMr
-                    ? content?.stats?.uptimeLabel?.mr || 'अपटाइम गुणवत्ता हमी'
-                    : content?.stats?.uptimeLabel?.en || 'SCADA Plant Availability',
+                    : content?.stats?.clientsLabel?.en || 'Completed Clean Energy Projects',
                 },
               ].map((stat, i) => {
                 const match = String(stat.val).match(/^([0-9,]+)(.*)$/);

@@ -1,19 +1,114 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useContent } from '@/context/ContentContext';
-import { FolderGit2, MapPin, ExternalLink, Zap } from 'lucide-react';
+import {
+  FolderGit2,
+  MapPin,
+  ExternalLink,
+  Zap,
+  Factory,
+  Sun,
+  GraduationCap,
+  Home,
+} from 'lucide-react';
 import { CMSProject } from '@/lib/content-store';
 import { ProjectLifecycleCategory } from '@/lib/types';
 
 const FALLBACK_IMG = '/uploads/projects/krishna-vishwa-vidyapeeth-1000kw.jpg';
+
+type ProjectSectorId = 'commercial_industrial' | 'utility' | 'institutional' | 'residential_community';
+
+interface SectorDefinition {
+  id: ProjectSectorId;
+  titleEn: string;
+  titleMr: string;
+  subtitleEn: string;
+  subtitleMr: string;
+  badgeCls: string;
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+const PROJECT_SECTORS: SectorDefinition[] = [
+  {
+    id: 'commercial_industrial',
+    titleEn: 'Commercial & Industrial (C&I)',
+    titleMr: 'व्यावसायिक व औद्योगिक (C&I)',
+    subtitleEn: 'Factories, manufacturing plants & hospitality rooftop solar',
+    subtitleMr: 'कारखाने, उत्पादन युनिट्स आणि हॉस्पिटॅलिटी रूफटॉप सोलर',
+    badgeCls: 'bg-amber-50 text-amber-800 border-amber-200',
+    icon: Factory,
+  },
+  {
+    id: 'utility',
+    titleEn: 'Utility-Scale Solar Parks',
+    titleMr: 'युटिलिटी-स्केल सोलर पार्क',
+    subtitleEn: 'Megawatt-scale ground-mounted solar parks tied to 33kV grid',
+    subtitleMr: '३३ केव्ही ग्रीडशी जोडलेले मेगावॅट क्षमतेचे ग्राउंड-माउंटेड सोलर पार्क',
+    badgeCls: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    icon: Sun,
+  },
+  {
+    id: 'institutional',
+    titleEn: 'Institutional & Educational',
+    titleMr: 'शैक्षणिक व संस्थात्मक प्रकल्प',
+    subtitleEn: 'Universities, medical campuses & international schools',
+    subtitleMr: 'विद्यापीठे, वैद्यकीय संकुले आणि शैक्षणिक संस्था',
+    badgeCls: 'bg-sky-50 text-sky-800 border-sky-200',
+    icon: GraduationCap,
+  },
+  {
+    id: 'residential_community',
+    titleEn: 'Housing Societies & Community',
+    titleMr: 'गृहनिर्माण संस्था व सामाजिक प्रकल्प',
+    subtitleEn: 'Net-metered society rooftops, homes & community trusts',
+    subtitleMr: 'नेट-मीटरिंग हौसिंग सोसायट्या, निवासस्थाने आणि ट्रस्ट प्रकल्प',
+    badgeCls: 'bg-teal-50 text-teal-800 border-teal-200',
+    icon: Home,
+  },
+];
 
 function normalizeProjectCategory(category?: string): ProjectLifecycleCategory {
   if (category === 'being_implemented' || category === 'pipeline') {
     return category;
   }
   return 'completed';
+}
+
+function classifyProjectSector(project: CMSProject): ProjectSectorId {
+  const haystack = `${project.id} ${project.titleEn} ${project.highlightEn || ''} ${project.capacity}`.toLowerCase();
+
+  if (
+    haystack.includes('utility') ||
+    haystack.includes('ground-mounted') ||
+    haystack.includes('solar park') ||
+    haystack.includes('mskvy') ||
+    haystack.includes('13 mw')
+  ) {
+    return 'utility';
+  }
+  if (
+    haystack.includes('university') ||
+    haystack.includes('vidyapeeth') ||
+    haystack.includes('school') ||
+    haystack.includes('college') ||
+    haystack.includes('institutional') ||
+    haystack.includes('hospital')
+  ) {
+    return 'institutional';
+  }
+  if (
+    haystack.includes('society') ||
+    haystack.includes('residential') ||
+    haystack.includes('temple') ||
+    haystack.includes('community') ||
+    haystack.includes('bungalow') ||
+    haystack.includes('home')
+  ) {
+    return 'residential_community';
+  }
+  return 'commercial_industrial';
 }
 
 export const ProjectsGallery: React.FC = () => {
@@ -37,10 +132,14 @@ export const ProjectsGallery: React.FC = () => {
     }
   }, [filter, visibility.showBeingImplemented, visibility.showPipeline]);
 
-  const projects = (content?.projects || []).map((p) => ({
-    ...p,
-    category: normalizeProjectCategory(p.category),
-  }));
+  const projects = useMemo(
+    () =>
+      (content?.projects || []).map((p) => ({
+        ...p,
+        category: normalizeProjectCategory(p.category),
+      })),
+    [content?.projects]
+  );
 
   const tabs: { id: ProjectLifecycleCategory; label: string; enabled: boolean }[] = [
     {
@@ -61,7 +160,17 @@ export const ProjectsGallery: React.FC = () => {
   ];
 
   const visibleTabs = tabs.filter((t) => t.enabled);
-  const filtered = projects.filter((p) => p.category === filter);
+  const filtered = useMemo(
+    () => projects.filter((p) => p.category === filter),
+    [projects, filter]
+  );
+
+  const groupedBySector = useMemo(() => {
+    return PROJECT_SECTORS.map((sector) => ({
+      sector,
+      items: filtered.filter((p) => classifyProjectSector(p) === sector.id),
+    })).filter((group) => group.items.length > 0);
+  }, [filtered]);
 
   const getCategoryBadgeLabel = (cat: ProjectLifecycleCategory) => {
     if (cat === 'being_implemented') {
@@ -74,43 +183,34 @@ export const ProjectsGallery: React.FC = () => {
   };
 
   return (
-    <section id="projects" className="py-24 bg-[#f8faf9] relative scroll-mt-24">
+    <section id="projects" className="py-18 sm:py-22 bg-[#f8faf9] relative scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold tracking-normal">
+        {/* Compact Header Badge + Lifecycle Tabs (No redundant Portfolio Title/Subtitle) */}
+        <div className="text-center max-w-3xl mx-auto mb-10 space-y-5">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold tracking-normal border border-emerald-200">
             <FolderGit2 className="w-3.5 h-3.5 text-emerald-700" />
             <span>{isMr ? 'आमचे प्रकल्प' : 'OUR PROJECTS'}</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 font-['Outfit']">
-            {isMr ? 'आमचे गौरवशाली प्रकल्प दालन' : 'Our Landmark Solar Portfolio'}
-          </h2>
-          <p className="text-slate-600 text-base sm:text-lg">
-            {isMr
-              ? 'महाराष्ट्रातील युटिलिटी, व्यावसायिक आणि निवासी क्षेत्रातील निवडक प्रकल्प.'
-              : 'A selection of high-yield solar plants across Maharashtra and India.'}
-          </p>
+
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
+            {visibleTabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setFilter(tab.id)}
+                className={`min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+                  filter === tab.id
+                    ? 'bg-emerald-800 text-white shadow-md'
+                    : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Lifecycle Filter Pills (Completed always shown; Ongoing & Pipeline toggled by Admin/Super Admin) */}
-        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12">
-          {visibleTabs.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setFilter(tab.id)}
-              className={`min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
-                filter === tab.id
-                  ? 'bg-emerald-800 text-white shadow-md'
-                  : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Cards Grid (with graceful fallback if an enabled Ongoing/Pipeline tab has 0 items yet) */}
+        {/* Sector-Grouped Project Rows */}
         {filtered.length === 0 ? (
           <div className="bg-white rounded-3xl border border-slate-200 p-10 sm:p-14 text-center max-w-2xl mx-auto shadow-xs space-y-4">
             <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto border border-emerald-200">
@@ -145,72 +245,136 @@ export const ProjectsGallery: React.FC = () => {
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filtered.map((item: CMSProject) => {
-              const title = isMr ? item.titleMr || item.titleEn : item.titleEn;
-              const location = isMr ? item.locationMr || item.locationEn : item.locationEn;
-              const highlight = isMr
-                ? item.highlightMr || item.highlightEn
-                : item.highlightEn || item.highlightMr;
-
+          <div className="space-y-12">
+            {groupedBySector.map(({ sector, items }) => {
+              const SectorIcon = sector.icon;
               return (
-                <div
-                  key={item.id}
-                  className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-lg hover:border-emerald-300 transition-[box-shadow,border-color] duration-200 flex flex-col justify-between group"
-                >
-                  {/* Project Card Image */}
-                  <div className="h-52 w-full overflow-hidden relative bg-slate-200">
-                    <img
-                      src={item.image || FALLBACK_IMG}
-                      alt={title}
-                      width={600}
-                      height={400}
-                      loading="lazy"
-                      decoding="async"
-                      onError={(e) => {
-                        e.currentTarget.src = FALLBACK_IMG;
-                      }}
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute top-4 left-4">
-                      <span className="text-[11px] font-bold tracking-normal px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-emerald-300 border border-slate-700">
-                        {getCategoryBadgeLabel(item.category)}
+                <div key={sector.id} className="space-y-5">
+                  {/* Sector Section Heading Row */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-slate-200/90">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${sector.badgeCls}`}
+                      >
+                        <SectorIcon className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 font-['Outfit'] leading-tight">
+                          {isMr ? sector.titleMr : sector.titleEn}
+                        </h3>
+                        <p className="text-xs text-slate-500 mt-0.5">
+                          {isMr ? sector.subtitleMr : sector.subtitleEn}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="inline-flex w-fit items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 tabular-nums">
+                      <span>{items.length}</span>
+                      <span>
+                        {isMr
+                          ? 'प्रकल्प'
+                          : items.length === 1
+                          ? 'Project'
+                          : 'Projects'}
                       </span>
-                    </div>
-                    <div className="absolute bottom-3 right-3 bg-emerald-950/80 backdrop-blur-md px-3 py-1 rounded-xl text-amber-300 text-xs font-extrabold font-['Outfit'] border border-emerald-700">
-                      {item.capacity}
-                    </div>
-                  </div>
-
-                  <div className="p-7">
-                    <h3 className="text-lg font-bold text-slate-900 font-['Outfit'] mb-2 group-hover:text-emerald-800 transition-colors">
-                      {title}
-                    </h3>
-
-                    {location && location.trim().length > 0 && (
-                      <p className="text-xs text-slate-500 flex items-center gap-1.5 mb-4">
-                        <MapPin className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>{location}</span>
-                      </p>
-                    )}
-
-                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-100">
-                      {highlight || 'Commissioned with high-performance Tier-1 modules.'}
-                    </p>
-                  </div>
-
-                  <div className="p-7 pt-0 border-t border-slate-100 mt-2 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-emerald-700 flex items-center gap-1">
-                      <Zap className="w-3.5 h-3.5" />
-                      <span>{isMr ? 'MNRE मानकानुसार प्रमाणित' : 'MNRE Certified EPC'}</span>
                     </span>
-                    <a
-                      href="#contact"
-                      className="min-h-[40px] px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-emerald-50 text-xs font-bold text-slate-800 hover:text-emerald-800 inline-flex items-center gap-1.5 transition-colors"
-                    >
-                      <span>{isMr ? 'माहिती विचारा' : 'Enquire'}</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
+                  </div>
+
+                  {/* Sector Cards Row */}
+                  <div
+                    className={`grid grid-cols-1 gap-6 ${
+                      items.length === 1
+                        ? 'md:grid-cols-1 max-w-4xl'
+                        : items.length === 2
+                        ? 'md:grid-cols-2'
+                        : 'md:grid-cols-2 lg:grid-cols-3'
+                    }`}
+                  >
+                    {items.map((item: CMSProject) => {
+                      const title = isMr ? item.titleMr || item.titleEn : item.titleEn;
+                      const location = isMr ? item.locationMr || item.locationEn : item.locationEn;
+                      const highlight = isMr
+                        ? item.highlightMr || item.highlightEn
+                        : item.highlightEn || item.highlightMr;
+                      const isFeaturedSingle = items.length === 1;
+
+                      return (
+                        <div
+                          key={item.id}
+                          className={`bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-lg hover:border-emerald-300 transition-[box-shadow,border-color] duration-200 group ${
+                            isFeaturedSingle
+                              ? 'grid grid-cols-1 md:grid-cols-12'
+                              : 'flex flex-col justify-between'
+                          }`}
+                        >
+                          {/* Project Card Image */}
+                          <div
+                            className={`overflow-hidden relative bg-slate-200 ${
+                              isFeaturedSingle
+                                ? 'md:col-span-5 min-h-[220px] h-full'
+                                : 'h-52 w-full'
+                            }`}
+                          >
+                            <img
+                              src={item.image || FALLBACK_IMG}
+                              alt={title}
+                              width={600}
+                              height={400}
+                              loading="lazy"
+                              decoding="async"
+                              onError={(e) => {
+                                e.currentTarget.src = FALLBACK_IMG;
+                              }}
+                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                            <div className="absolute top-3.5 left-3.5">
+                              <span className="text-[11px] font-bold tracking-normal px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-emerald-300 border border-slate-700">
+                                {getCategoryBadgeLabel(item.category)}
+                              </span>
+                            </div>
+                            <div className="absolute bottom-3 right-3 bg-emerald-950/85 backdrop-blur-md px-3 py-1 rounded-xl text-amber-300 text-xs font-extrabold font-['Outfit'] border border-emerald-700">
+                              {item.capacity}
+                            </div>
+                          </div>
+
+                          <div
+                            className={`flex flex-col justify-between ${
+                              isFeaturedSingle ? 'md:col-span-7' : 'flex-1'
+                            }`}
+                          >
+                            <div className="p-6">
+                              <h4 className="text-lg font-bold text-slate-900 font-['Outfit'] mb-2 group-hover:text-emerald-800 transition-colors">
+                                {title}
+                              </h4>
+
+                              {location && location.trim().length > 0 && (
+                                <p className="text-xs text-slate-500 flex items-center gap-1.5 mb-3.5">
+                                  <MapPin className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                                  <span>{location}</span>
+                                </p>
+                              )}
+
+                              <p className="text-slate-600 text-xs sm:text-sm leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                                {highlight || 'Commissioned with high-performance Tier-1 modules.'}
+                              </p>
+                            </div>
+
+                            <div className="px-6 py-4 border-t border-slate-100 flex items-center justify-between">
+                              <span className="text-xs font-semibold text-emerald-700 flex items-center gap-1">
+                                <Zap className="w-3.5 h-3.5" />
+                                <span>{isMr ? 'MNRE मानकानुसार प्रमाणित' : 'MNRE Certified EPC'}</span>
+                              </span>
+                              <a
+                                href="#contact"
+                                className="min-h-[40px] px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-emerald-50 text-xs font-bold text-slate-800 hover:text-emerald-800 inline-flex items-center gap-1.5 transition-colors"
+                              >
+                                <span>{isMr ? 'माहिती विचारा' : 'Enquire'}</span>
+                                <ExternalLink className="w-3.5 h-3.5" />
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               );

@@ -1,17 +1,14 @@
 'use client';
 
 import React, { useState, useMemo, useRef } from 'react';
+import Image from 'next/image';
 import { useLanguage } from '@/context/LanguageContext';
-import { useContent } from '@/context/ContentContext';
-import { generateSolarProposalPDF } from '@/lib/pdf-proposal-generator';
 import {
   Calculator,
   RotateCcw,
   Copy,
   Check,
   ArrowRight,
-  FileText,
-  Sun,
 } from 'lucide-react';
 
 type CalcSegment = 'individual' | 'society' | 'commercial';
@@ -97,7 +94,6 @@ function calcSocietySubsidy(kw: number): number {
 
 export const SolarCalculator: React.FC = () => {
   const { language } = useLanguage();
-  const { content } = useContent();
   const isMr = language === 'mr';
 
   const [category, setCategory] = useState<CalcSegment>('individual');
@@ -185,13 +181,6 @@ export const SolarCalculator: React.FC = () => {
     const socSub = calcSocietySubsidy(displayKw);
 
     const estBill = estimateMsedclBill(units, category);
-    const effectiveTariff = units > 0 ? Number((estBill / units).toFixed(2)) : 9.5;
-    const monthlySavings = Math.round(estBill * 0.9);
-    const annualSavings = monthlySavings * 12;
-    const lifetimeSavingsLakhs = Number(((annualSavings * 25) / 100000).toFixed(1));
-    const grossCost = Math.round(displayKw * (category === 'commercial' ? 46000 : 58000));
-    const netCost = Math.max(0, grossCost - (category === 'individual' ? indSub : category === 'society' ? socSub : 0));
-    const paybackYears = annualSavings > 0 ? Number((netCost / annualSavings).toFixed(1)) : 3.2;
 
     const activeLine =
       category === 'individual'
@@ -237,11 +226,6 @@ export const SolarCalculator: React.FC = () => {
       indSub,
       socSub,
       estBill,
-      effectiveTariff,
-      monthlySavings,
-      annualSavings,
-      lifetimeSavingsLakhs,
-      paybackYears,
       summaryText,
     };
   }, [monthlyUnits, specGen, factor, areaFactor, category]);
@@ -287,54 +271,38 @@ export const SolarCalculator: React.FC = () => {
     );
   };
 
-  const handleDownloadPdf = () => {
-    const mappedCat =
-      category === 'individual' ? 'residential' : category === 'society' ? 'housing' : 'commercial';
-    const subVal = category === 'individual' ? metrics.indSub : category === 'society' ? metrics.socSub : 0;
-    const subText =
-      category === 'individual'
-        ? `${fmtINR(metrics.indSub)} PM Surya Ghar Subsidy`
-        : category === 'society'
-        ? `${fmtINR(metrics.socSub)} Housing Society Subsidy (@ ₹18,000/kW)`
-        : '40% Accelerated Tax Depreciation (Sec. 32)';
-
-    generateSolarProposalPDF({
-      category: mappedCat,
-      monthlyBill: metrics.estBill,
-      tariffRate: metrics.effectiveTariff,
-      kw: metrics.displayKw,
-      roofSqft: metrics.areaSqFt,
-      subsidy: subVal,
-      subsidyText: subText,
-      monthlySavings: metrics.monthlySavings,
-      annualSavings: metrics.annualSavings,
-      lifetimeSavingsLakhs: metrics.lifetimeSavingsLakhs,
-      paybackYears: metrics.paybackYears.toFixed(1),
-      co2Tons: metrics.co2MetricTons.toFixed(1),
-      isMarathi: isMr,
-      companyContact: content?.companyContact,
-    });
-  };
-
   const isInd = category === 'individual';
   const isSoc = category === 'society';
   const isCom = category === 'commercial';
 
   return (
-    <section id="calculator" className="py-20 sm:py-24 bg-[#f4f7fa] relative overflow-hidden scroll-mt-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        {/* Header Card */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <section
+      id="calculator"
+      className="py-20 sm:py-24 bg-gradient-to-b from-emerald-950 via-[#0a4a32] to-emerald-950 relative overflow-hidden scroll-mt-24"
+    >
+      {/* Subtle Decorative Green Radial Depth */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(52,211,153,0.16),_transparent_55%),radial-gradient(ellipse_at_bottom_right,_rgba(245,158,11,0.12),_transparent_50%)]" />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        {/* Header Card with Official SwayamUrja Logo */}
+        <div className="bg-white/95 backdrop-blur-sm border border-emerald-200/80 rounded-2xl p-5 sm:p-7 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#1B365D] to-[#2C5282] text-amber-400 flex items-center justify-center shrink-0 shadow-md">
-              <Sun className="w-6 h-6" />
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0 shadow-xs p-2">
+              <Image
+                src="/assets/logo-emblem.webp"
+                alt="SwayamUrja Renewable Energy Logo"
+                width={52}
+                height={52}
+                className="w-full h-full object-contain"
+                unoptimized
+              />
             </div>
             <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold mb-1">
-                <Calculator className="w-3 h-3 text-emerald-600" />
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-200 text-[11px] font-bold mb-1">
+                <Calculator className="w-3 h-3 text-emerald-700" />
                 <span>{isMr ? 'सोलर ऊर्जा व लाभ कॅल्क्युलेटर' : 'INSTANT SIZING & BENEFIT ENGINE'}</span>
               </div>
-              <h2 className="text-xl sm:text-3xl font-extrabold text-[#1B365D] font-['Outfit'] tracking-tight leading-tight">
+              <h2 className="text-xl sm:text-3xl font-extrabold text-[#083825] font-['Outfit'] tracking-tight leading-tight">
                 {isMr ? 'सोलर ऊर्जा व बचत कॅल्क्युलेटर' : 'Solar Energy & Benefit Calculator'}
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
@@ -349,13 +317,16 @@ export const SolarCalculator: React.FC = () => {
         {/* Two-Column Engineering Workspace */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* LEFT COLUMN: INPUTS CARD */}
-          <div className="lg:col-span-5 xl:col-span-4 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-md space-y-5">
+          <div className="lg:col-span-5 xl:col-span-4 bg-white border border-emerald-200/80 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
             {/* 1. Consumer Segment */}
             <div className="space-y-2">
-              <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#2C5282]">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">
                 {isMr ? '१. ग्राहक प्रकार (Segment)' : '1. Consumer Segment'}
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200" role="tablist">
+              <div
+                className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 bg-emerald-50/80 p-1.5 rounded-xl border border-emerald-200/70"
+                role="tablist"
+              >
                 {[
                   { id: 'individual' as const, en: 'Individual Residential', mr: 'वैयक्तिक निवासी' },
                   { id: 'society' as const, en: 'Housing Society', mr: 'गृहनिर्माण संस्था' },
@@ -369,8 +340,8 @@ export const SolarCalculator: React.FC = () => {
                     onClick={() => handleSegmentChange(seg.id)}
                     className={`min-h-[44px] px-2.5 py-2 rounded-lg text-xs font-bold leading-snug text-center transition-all cursor-pointer ${
                       category === seg.id
-                        ? 'bg-[#1B365D] text-white shadow-sm'
-                        : 'text-slate-600 hover:text-[#1B365D] hover:bg-white/60'
+                        ? 'bg-[#0e5a3c] text-white shadow-sm'
+                        : 'text-slate-700 hover:text-emerald-900 hover:bg-white/70'
                     }`}
                   >
                     {isMr ? seg.mr : seg.en}
@@ -381,17 +352,17 @@ export const SolarCalculator: React.FC = () => {
 
             {/* 2. Consumption Input Mode */}
             <div className="space-y-2">
-              <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#2C5282]">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">
                 {isMr ? '२. वीज वापर इनपुट पद्धत' : '2. Consumption Input Mode'}
               </div>
-              <div className="grid grid-cols-2 gap-1.5 bg-slate-50 p-1 rounded-xl border border-slate-200">
+              <div className="grid grid-cols-2 gap-1.5 bg-emerald-50/60 p-1 rounded-xl border border-emerald-200/70">
                 <button
                   type="button"
                   onClick={() => handleModeChange('units')}
                   className={`min-h-[44px] px-3 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                     inputMode === 'units'
-                      ? 'bg-white text-[#1B365D] shadow-xs border border-slate-200'
-                      : 'text-slate-600 hover:text-[#1B365D]'
+                      ? 'bg-white text-[#083825] shadow-xs border border-emerald-300'
+                      : 'text-slate-600 hover:text-emerald-900'
                   }`}
                 >
                   {isMr ? 'मासिक युनिट्स (kWh)' : 'Monthly Units (kWh)'}
@@ -401,8 +372,8 @@ export const SolarCalculator: React.FC = () => {
                   onClick={() => handleModeChange('bill')}
                   className={`min-h-[44px] px-3 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                     inputMode === 'bill'
-                      ? 'bg-white text-[#1B365D] shadow-xs border border-slate-200'
-                      : 'text-slate-600 hover:text-[#1B365D]'
+                      ? 'bg-white text-[#083825] shadow-xs border border-emerald-300'
+                      : 'text-slate-600 hover:text-emerald-900'
                   }`}
                 >
                   {isMr ? 'मासिक बिल (₹)' : 'Monthly Bill (₹)'}
@@ -412,7 +383,7 @@ export const SolarCalculator: React.FC = () => {
 
             {/* 3. Average Monthly Consumption / Bill Input + Slider */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between gap-2 text-[11px] font-extrabold uppercase tracking-wider text-[#2C5282]">
+              <div className="flex items-center justify-between gap-2 text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">
                 <span>
                   {inputMode === 'units'
                     ? isMr
@@ -422,7 +393,7 @@ export const SolarCalculator: React.FC = () => {
                     ? '३. सरासरी मासिक वीज बिल'
                     : '3. Average Monthly Electricity Bill'}
                 </span>
-                <span className="text-[#1B365D] font-extrabold tabular-nums normal-case">
+                <span className="text-[#083825] font-extrabold tabular-nums normal-case">
                   {metrics.annualUnits.toLocaleString('en-IN')} kWh / yr
                 </span>
               </div>
@@ -438,9 +409,9 @@ export const SolarCalculator: React.FC = () => {
                       max={200000}
                       step={10}
                       onChange={(e) => handleUnitsChange(e.target.value)}
-                      className="w-full min-h-[46px] pl-3.5 pr-14 py-2.5 text-base font-extrabold text-[#1B365D] bg-slate-50 border border-slate-300 rounded-xl focus:border-amber-500 focus:bg-white focus:outline-hidden tabular-nums"
+                      className="w-full min-h-[46px] pl-3.5 pr-14 py-2.5 text-base font-extrabold text-[#083825] bg-emerald-50/40 border border-emerald-300 rounded-xl focus:border-emerald-600 focus:bg-white focus:outline-hidden tabular-nums"
                     />
-                    <span className="absolute right-3.5 text-xs font-bold text-slate-500 pointer-events-none">
+                    <span className="absolute right-3.5 text-xs font-bold text-emerald-800 pointer-events-none">
                       kWh
                     </span>
                   </div>
@@ -453,7 +424,7 @@ export const SolarCalculator: React.FC = () => {
                       step={10}
                       value={Math.min(Math.max(monthlyUnits, 50), 50000)}
                       onChange={(e) => handleUnitsChange(e.target.value)}
-                      className="w-full h-2.5 bg-slate-200 rounded-lg accent-amber-600 cursor-pointer"
+                      className="w-full h-2.5 bg-emerald-100 rounded-lg accent-emerald-700 cursor-pointer"
                     />
                   </div>
                   <div className="flex justify-between text-[11px] text-slate-500 tabular-nums">
@@ -466,7 +437,7 @@ export const SolarCalculator: React.FC = () => {
               ) : (
                 <div>
                   <div className="relative flex items-center">
-                    <span className="absolute left-3.5 text-sm font-bold text-slate-500 pointer-events-none">
+                    <span className="absolute left-3.5 text-sm font-bold text-emerald-800 pointer-events-none">
                       ₹
                     </span>
                     <input
@@ -477,9 +448,9 @@ export const SolarCalculator: React.FC = () => {
                       max={5000000}
                       step={100}
                       onChange={(e) => handleBillChange(e.target.value)}
-                      className="w-full min-h-[46px] pl-8 pr-14 py-2.5 text-base font-extrabold text-[#1B365D] bg-slate-50 border border-slate-300 rounded-xl focus:border-amber-500 focus:bg-white focus:outline-hidden tabular-nums"
+                      className="w-full min-h-[46px] pl-8 pr-14 py-2.5 text-base font-extrabold text-[#083825] bg-emerald-50/40 border border-emerald-300 rounded-xl focus:border-emerald-600 focus:bg-white focus:outline-hidden tabular-nums"
                     />
-                    <span className="absolute right-3.5 text-xs font-bold text-slate-500 pointer-events-none">
+                    <span className="absolute right-3.5 text-xs font-bold text-emerald-800 pointer-events-none">
                       / mo
                     </span>
                   </div>
@@ -492,7 +463,7 @@ export const SolarCalculator: React.FC = () => {
                       step={250}
                       value={Math.min(Math.max(monthlyBill, 500), 750000)}
                       onChange={(e) => handleBillChange(e.target.value)}
-                      className="w-full h-2.5 bg-slate-200 rounded-lg accent-amber-600 cursor-pointer"
+                      className="w-full h-2.5 bg-emerald-100 rounded-lg accent-emerald-700 cursor-pointer"
                     />
                   </div>
                   <div className="flex justify-between text-[11px] text-slate-500 tabular-nums">
@@ -501,7 +472,7 @@ export const SolarCalculator: React.FC = () => {
                     <span>₹4.0L</span>
                     <span>₹7.5L</span>
                   </div>
-                  <div className="mt-2.5 text-xs text-[#2C5282] bg-blue-50 border border-blue-100 rounded-lg px-3 py-2">
+                  <div className="mt-2.5 text-xs text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">
                     {isMr ? 'अंदाजित MSEDCL FY 2026-27 वापर: ' : 'Est. MSEDCL FY 2026-27 Consumption: '}
                     <strong>{Math.round(metrics.units).toLocaleString('en-IN')} kWh / {isMr ? 'महिना' : 'month'}</strong>
                   </div>
@@ -510,7 +481,7 @@ export const SolarCalculator: React.FC = () => {
             </div>
 
             {/* 4, 5, 6. Engineering & Sizing Parameters */}
-            <div className="pt-4 border-t border-slate-200 space-y-3">
+            <div className="pt-4 border-t border-emerald-100 space-y-3">
               <div className="space-y-1">
                 <label htmlFor="specGenInput" className="flex items-center justify-between text-xs font-bold text-slate-800">
                   <span>{isMr ? '४. वार्षिक वीज निर्मिती दर' : '4. Specific Annual Generation'}</span>
@@ -523,8 +494,9 @@ export const SolarCalculator: React.FC = () => {
                   min={800}
                   max={2200}
                   step={10}
-                  onChange={(e) => setSpecGen(Number(e.target.value) || 1450)}
-                  className="w-full min-h-[42px] px-3 py-2 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-300 rounded-lg focus:border-[#2C5282] focus:bg-white focus:outline-hidden tabular-nums"
+                  onChange={(e) => setSpecGen(e.target.value === '' ? 0 : Number(e.target.value))}
+                  onBlur={() => { if (!specGen || specGen < 100) setSpecGen(1450); }}
+                  className="w-full min-h-[42px] px-3 py-2 text-sm font-bold text-slate-900 bg-emerald-50/40 border border-emerald-200 rounded-lg focus:border-emerald-600 focus:bg-white focus:outline-hidden tabular-nums"
                 />
               </div>
 
@@ -540,8 +512,9 @@ export const SolarCalculator: React.FC = () => {
                   min={0.8}
                   max={2.0}
                   step={0.05}
-                  onChange={(e) => setFactor(Number(e.target.value) || 1.2)}
-                  className="w-full min-h-[42px] px-3 py-2 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-300 rounded-lg focus:border-[#2C5282] focus:bg-white focus:outline-hidden tabular-nums"
+                  onChange={(e) => setFactor(e.target.value === '' ? 0 : Number(e.target.value))}
+                  onBlur={() => { if (!factor || factor < 0.1) setFactor(1.2); }}
+                  className="w-full min-h-[42px] px-3 py-2 text-sm font-bold text-slate-900 bg-emerald-50/40 border border-emerald-200 rounded-lg focus:border-emerald-600 focus:bg-white focus:outline-hidden tabular-nums"
                 />
               </div>
 
@@ -557,8 +530,9 @@ export const SolarCalculator: React.FC = () => {
                   min={50}
                   max={160}
                   step={5}
-                  onChange={(e) => setAreaFactor(Number(e.target.value) || 90)}
-                  className="w-full min-h-[42px] px-3 py-2 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-300 rounded-lg focus:border-[#2C5282] focus:bg-white focus:outline-hidden tabular-nums"
+                  onChange={(e) => setAreaFactor(e.target.value === '' ? 0 : Number(e.target.value))}
+                  onBlur={() => { if (!areaFactor || areaFactor < 10) setAreaFactor(90); }}
+                  className="w-full min-h-[42px] px-3 py-2 text-sm font-bold text-slate-900 bg-emerald-50/40 border border-emerald-200 rounded-lg focus:border-emerald-600 focus:bg-white focus:outline-hidden tabular-nums"
                 />
               </div>
             </div>
@@ -567,7 +541,7 @@ export const SolarCalculator: React.FC = () => {
             <button
               type="button"
               onClick={handleReset}
-              className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#1B365D] border border-slate-300 text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#083825] border border-emerald-200 text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>{isMr ? 'मूळ मूल्यांवर रीसेट करा (३०० kWh)' : 'Reset to Default (300 kWh)'}</span>
@@ -578,25 +552,25 @@ export const SolarCalculator: React.FC = () => {
           <div className="lg:col-span-7 xl:col-span-8 space-y-5">
             {/* 4-Card KPI Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 tabular-nums">
-              {/* Card 1: Required Solar Capacity */}
-              <div className="rounded-2xl p-5 bg-gradient-to-br from-[#1B365D] to-[#122542] text-white border border-slate-800 shadow-md flex flex-col justify-between gap-3">
+              {/* Card 1: Required Solar Capacity (Deep Emerald Forest Card) */}
+              <div className="rounded-2xl p-5 bg-gradient-to-br from-[#064e3b] via-[#0e5a3c] to-[#083825] text-white border border-emerald-500/40 shadow-lg flex flex-col justify-between gap-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wide text-slate-300">
+                  <span className="text-[11px] font-bold uppercase tracking-wide text-emerald-200">
                     {isMr ? 'आवश्यक सोलर क्षमता' : 'Required Solar Capacity'}
                   </span>
-                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-amber-300 border border-white/15">
+                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/15 text-amber-300 border border-white/20">
                     {metrics.exactWatts.toLocaleString('en-IN')} Wp DC
                   </span>
                 </div>
                 <div className="text-3xl sm:text-4xl font-extrabold font-['Outfit'] tracking-tight text-amber-400">
                   {metrics.displayKw.toFixed(2)} kWp
                 </div>
-                <div className="space-y-1.5 text-xs text-slate-200">
+                <div className="space-y-1.5 text-xs text-emerald-100">
                   <div>
                     {isMr ? 'अंदाजित वार्षिक निर्मिती: ' : 'Est. Annual Generation: '}
                     <strong className="text-white">{metrics.annualGen.toLocaleString('en-IN')} kWh/yr</strong>
                   </div>
-                  <div className="inline-block font-mono text-[11px] px-2.5 py-1 rounded-md bg-black/25 text-emerald-300 border border-white/10">
+                  <div className="inline-block font-mono text-[11px] px-2.5 py-1 rounded-md bg-black/30 text-emerald-300 border border-white/10">
                     ({Math.round(metrics.units).toLocaleString('en-IN')} × 12 × {metrics.safeFactor.toFixed(2)}) ÷{' '}
                     {metrics.safeSpecGen.toLocaleString('en-IN')} = {metrics.exactKw.toFixed(3)} kWp
                   </div>
@@ -604,16 +578,16 @@ export const SolarCalculator: React.FC = () => {
               </div>
 
               {/* Card 2: Shadow-Free Area Required */}
-              <div className="rounded-2xl p-5 bg-white border border-slate-200 shadow-xs flex flex-col justify-between gap-3">
+              <div className="rounded-2xl p-5 bg-white border border-emerald-200/80 shadow-md flex flex-col justify-between gap-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wide text-slate-500">
+                  <span className="text-[11px] font-bold uppercase tracking-wide text-emerald-800">
                     {isMr ? 'सावलीमुक्त जागा' : 'Shadow-Free Area Required'}
                   </span>
-                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
                     @ {metrics.safeAreaFactor} sq.ft./kWp
                   </span>
                 </div>
-                <div className="text-3xl sm:text-4xl font-extrabold font-['Outfit'] text-[#1B365D]">
+                <div className="text-3xl sm:text-4xl font-extrabold font-['Outfit'] text-[#083825]">
                   {metrics.areaSqFt.toLocaleString('en-IN')} sq.ft.
                 </div>
                 <div className="text-xs text-slate-600 leading-relaxed">
@@ -624,9 +598,9 @@ export const SolarCalculator: React.FC = () => {
               </div>
 
               {/* Card 3: 25-Year CO2 Offset */}
-              <div className="rounded-2xl p-5 bg-white border border-slate-200 shadow-xs flex flex-col justify-between gap-3">
+              <div className="rounded-2xl p-5 bg-white border border-emerald-200/80 shadow-md flex flex-col justify-between gap-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wide text-slate-500">
+                  <span className="text-[11px] font-bold uppercase tracking-wide text-emerald-800">
                     {isMr ? '२५ वर्षे CO₂ उत्सर्जन कपात' : '25-Year CO₂ Offset'}
                   </span>
                   <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -645,16 +619,16 @@ export const SolarCalculator: React.FC = () => {
               </div>
 
               {/* Card 4: No. of Trees Saved */}
-              <div className="rounded-2xl p-5 bg-white border border-slate-200 shadow-xs flex flex-col justify-between gap-3">
+              <div className="rounded-2xl p-5 bg-white border border-emerald-200/80 shadow-md flex flex-col justify-between gap-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wide text-slate-500">
+                  <span className="text-[11px] font-bold uppercase tracking-wide text-emerald-800">
                     {isMr ? 'वाचवलेली झाडे (२५ वर्षे)' : 'No. of Trees Saved (25 Yrs)'}
                   </span>
                   <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
                     {isMr ? 'पर्यावरण प्रभाव' : 'Ecological Impact'}
                   </span>
                 </div>
-                <div className="text-3xl sm:text-4xl font-extrabold font-['Outfit'] text-[#1B365D]">
+                <div className="text-3xl sm:text-4xl font-extrabold font-['Outfit'] text-[#083825]">
                   ~{metrics.treesStandard.toLocaleString('en-IN')} {isMr ? 'झाडे' : 'Trees'}
                 </div>
                 <div className="text-xs text-slate-600 leading-relaxed">
@@ -666,12 +640,12 @@ export const SolarCalculator: React.FC = () => {
             </div>
 
             {/* Government Subsidy & Tax Depreciation Eligibility Card */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+            <div className="bg-white border border-emerald-200/80 rounded-2xl p-5 sm:p-6 shadow-md space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-base sm:text-lg font-extrabold text-[#1B365D] font-['Outfit']">
+                <h3 className="text-base sm:text-lg font-extrabold text-[#083825] font-['Outfit']">
                   {isMr ? 'शासकीय अनुदान आणि कर घसारा पात्रता' : 'Government Subsidy & Tax Depreciation Eligibility'}
                 </h3>
-                <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 text-[#1B365D] border border-slate-200">
+                <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200">
                   {isMr ? 'सक्रिय विभाग: ' : 'Active Segment: '}
                   {isInd
                     ? isMr
@@ -691,8 +665,8 @@ export const SolarCalculator: React.FC = () => {
               <div
                 className={`rounded-xl p-4 sm:p-5 border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                   isCom
-                    ? 'bg-amber-50/80 border-amber-300 text-amber-950'
-                    : 'bg-emerald-50/80 border-emerald-300 text-emerald-950'
+                    ? 'bg-amber-50/90 border-amber-300 text-amber-950'
+                    : 'bg-emerald-50/90 border-emerald-300 text-emerald-950'
                 }`}
               >
                 <div className="space-y-1">
@@ -740,7 +714,7 @@ export const SolarCalculator: React.FC = () => {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 tabular-nums">
                 <div
                   className={`rounded-xl p-4 border transition-colors ${
-                    isInd ? 'border-emerald-500 bg-emerald-50/40 ring-1 ring-emerald-500/30' : 'border-slate-200 bg-slate-50/60'
+                    isInd ? 'border-emerald-600 bg-emerald-50/50 ring-1 ring-emerald-500/30' : 'border-slate-200 bg-slate-50/60'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -753,17 +727,25 @@ export const SolarCalculator: React.FC = () => {
                       </span>
                     )}
                   </div>
-                  <div className="text-xl font-extrabold text-[#1B365D] font-['Outfit'] mb-1.5">
+                  <div className="text-xl font-extrabold text-[#083825] font-['Outfit'] mb-1.5">
                     {fmtINR(metrics.indSub)}
                   </div>
                   <p className="text-[11px] text-slate-600 leading-relaxed">
-                    <strong>PM Surya Ghar: Muft Bijli Yojana</strong> — ₹30,000/kW (first 2 kW) + ₹18,000/kW (3rd kW), fixed cap of <strong>₹78,000</strong> above 3 kW.
+                    {isMr ? (
+                      <>
+                        <strong>पीएम सूर्य घर योजना</strong> — पहिल्या २ kW साठी ₹३०,०००/kW + ३ऱ्या kW साठी ₹१८,०००/kW, ३ kW वरील कमाल मर्यादा <strong>₹७८,०००</strong>.
+                      </>
+                    ) : (
+                      <>
+                        <strong>PM Surya Ghar: Muft Bijli Yojana</strong> — ₹30,000/kW (first 2 kW) + ₹18,000/kW (3rd kW), fixed cap of <strong>₹78,000</strong> above 3 kW.
+                      </>
+                    )}
                   </p>
                 </div>
 
                 <div
                   className={`rounded-xl p-4 border transition-colors ${
-                    isSoc ? 'border-emerald-500 bg-emerald-50/40 ring-1 ring-emerald-500/30' : 'border-slate-200 bg-slate-50/60'
+                    isSoc ? 'border-emerald-600 bg-emerald-50/50 ring-1 ring-emerald-500/30' : 'border-slate-200 bg-slate-50/60'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -776,17 +758,25 @@ export const SolarCalculator: React.FC = () => {
                       </span>
                     )}
                   </div>
-                  <div className="text-xl font-extrabold text-[#1B365D] font-['Outfit'] mb-1.5">
+                  <div className="text-xl font-extrabold text-[#083825] font-['Outfit'] mb-1.5">
                     {fmtINR(metrics.socSub)}
                   </div>
                   <p className="text-[11px] text-slate-600 leading-relaxed">
-                    <strong>₹18,000 / kW up to 500 kW</strong> — Common area / EV charging solar capped at <strong>₹90,00,000</strong> (₹90.00 Lakhs max).
+                    {isMr ? (
+                      <>
+                        <strong>₹१८,००० / kW (५०० kW पर्यंत)</strong> — कॉमन एरिया व EV चार्जिंगसाठी कमाल <strong>₹९०,००,०००</strong> (₹९० लाख) अनुदान.
+                      </>
+                    ) : (
+                      <>
+                        <strong>₹18,000 / kW up to 500 kW</strong> — Common area / EV charging solar capped at <strong>₹90,00,000</strong> (₹90.00 Lakhs max).
+                      </>
+                    )}
                   </p>
                 </div>
 
                 <div
                   className={`rounded-xl p-4 border transition-colors ${
-                    isCom ? 'border-amber-500 bg-amber-50/40 ring-1 ring-amber-500/30' : 'border-slate-200 bg-slate-50/60'
+                    isCom ? 'border-amber-500 bg-amber-50/50 ring-1 ring-amber-500/30' : 'border-slate-200 bg-slate-50/60'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -803,40 +793,37 @@ export const SolarCalculator: React.FC = () => {
                     40% Tax Depreciation
                   </div>
                   <p className="text-[11px] text-slate-600 leading-relaxed">
-                    <strong>Accelerated Depreciation (Sec. 32)</strong> — No direct CFA subsidy; eligible for <strong>40% Accelerated Depreciation</strong> (Income Tax WDV).
+                    {isMr ? (
+                      <>
+                        <strong>अ‍ॅक्सिलरेटेड डेप्रिसिएशन (कलम ३२)</strong> — थेट अनुदान नाही; आयकर WDV अंतर्गत <strong>४०% कर घसारा</strong> लाभ पात्र.
+                      </>
+                    ) : (
+                      <>
+                        <strong>Accelerated Depreciation (Sec. 32)</strong> — No direct CFA subsidy; eligible for <strong>40% Accelerated Depreciation</strong> (Income Tax WDV).
+                      </>
+                    )}
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Action Bar: Claim Free Site Survey + Download PDF + Copy Summary */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-3">
-              <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 flex-1">
-                <a
-                  href="#contact"
-                  onClick={handleClaimSurvey}
-                  className="min-h-[44px] px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-sm transition-colors"
-                >
-                  <span>{isMr ? 'मोफत साईट सर्वेक्षण व सबसिडी मिळवा' : 'Claim Free Site Survey & Subsidy'}</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
-                </a>
-
-                <button
-                  type="button"
-                  onClick={handleDownloadPdf}
-                  className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#1B365D] hover:bg-[#122542] text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                >
-                  <FileText className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>{isMr ? 'फिजिबिलिटी अहवाल (PDF)' : 'Download PDF Report'}</span>
-                </button>
-              </div>
+            {/* Action Bar: Claim Free Site Survey + Copy Summary (Download PDF removed per client request) */}
+            <div className="bg-white border border-emerald-200/80 rounded-2xl p-4 sm:p-5 shadow-md flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-3">
+              <a
+                href="#contact"
+                onClick={handleClaimSurvey}
+                className="min-h-[46px] px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-sm transition-colors flex-1 sm:flex-initial"
+              >
+                <span>{isMr ? 'मोफत साईट सर्वेक्षण व सबसिडी मिळवा' : 'Claim Free Site Survey & Subsidy'}</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </a>
 
               <button
                 type="button"
                 onClick={handleCopySummary}
-                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#1B365D] border border-slate-300 font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="min-h-[46px] px-5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#083825] border border-emerald-200 font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
-                {toastMsg ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                {toastMsg ? <Check className="w-4 h-4 text-emerald-700" /> : <Copy className="w-4 h-4" />}
                 <span>{isMr ? 'सारांश कॉपी करा' : 'Copy Summary'}</span>
               </button>
             </div>
@@ -849,7 +836,7 @@ export const SolarCalculator: React.FC = () => {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 bg-[#1B365D] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-xl border border-white/15"
+          className="fixed bottom-5 right-5 z-50 bg-[#083825] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-xl border border-emerald-400/30"
         >
           {toastMsg}
         </div>

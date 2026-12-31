@@ -40,6 +40,8 @@ import {
   ENGINEERING_STRENGTHS,
   AWARDS_TIMELINE,
 } from '@/lib/about-us-data';
+import { OurStrengthsShowcase } from '@/components/home/OurStrengthsShowcase';
+import { AwardsCarousel } from '@/components/home/AwardsCarousel';
 
 const TEAM_PHOTO_SLIDES = [
   {
@@ -654,6 +656,11 @@ export const AboutUsSection: React.FC = () => {
         </div>
 
         {/* ══════════════════════════════════════════════
+            3B. OUR STRENGTHS — INTEGRATED ENERGY SOLUTIONS (ANIMATED SHOWCASE)
+        ══════════════════════════════════════════════ */}
+        <OurStrengthsShowcase />
+
+        {/* ══════════════════════════════════════════════
             4. 9 ENGINEERING STRENGTHS & PEC POWER SYNERGY
         ══════════════════════════════════════════════ */}
         <div className="space-y-12">
@@ -741,14 +748,8 @@ export const AboutUsSection: React.FC = () => {
             </h2>
           </div>
 
-          {/* Real Award Trophies & Certificates Showcase Strip */}
-          <div className="rounded-2xl border border-amber-200/80 bg-white p-3 sm:p-5 shadow-xs overflow-hidden">
-            <img
-              src="/uploads/about/awards-trophy-strip.webp"
-              alt={isMr ? 'स्वयम्ऊर्जा पुरस्कार आणि सन्मानचिन्हे' : 'SwayamUrja Renewable Energy Awards & Recognitions'}
-              className="w-full h-auto block rounded-xl"
-            />
-          </div>
+          {/* Interactive Infinite Scrolling Certificate & Trophy Showcase (like ClientsSlider) */}
+          <AwardsCarousel />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 tabular-nums">
             {AWARDS_TIMELINE.map((group) => (
