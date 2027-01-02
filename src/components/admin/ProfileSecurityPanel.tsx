@@ -5,7 +5,6 @@ import {
   User,
   Mail,
   Phone,
-  Lock,
   ShieldCheck,
   Save,
   CheckCircle2,

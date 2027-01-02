@@ -154,7 +154,6 @@ export default function SuperAdminPage() {
   const [uploadingTeamPhoto, setUploadingTeamPhoto] = useState<boolean>(false);
 
   // Blog LinkedIn URL
-  const [linkedInUrl, setLinkedInUrl] = useState<string>('https://www.linkedin.com/company/swayamurja-renewable-energy-pvt-ltd/');
 
   // Homepage Containers & Video Layout State
   const [layoutSections, setLayoutSections] = useState<HomepageSection[]>(DEFAULT_LAYOUT_SECTIONS);
@@ -267,9 +266,6 @@ export default function SuperAdminPage() {
         }
         if (data.content.aboutUs) {
           setAboutUsForm(data.content.aboutUs);
-        }
-        if (data.content.blogLinkedInUrl) {
-          setLinkedInUrl(data.content.blogLinkedInUrl);
         }
       }
     } catch (err) {
@@ -519,8 +515,7 @@ export default function SuperAdminPage() {
       if (data.success) {
         setCmsContent(data.content);
         if (data.content.aboutUs) setAboutUsForm(data.content.aboutUs);
-        if (data.content.blogLinkedInUrl) setLinkedInUrl(data.content.blogLinkedInUrl);
-        try {
+          try {
           localStorage.setItem('swayamurja_cms_updated', Date.now().toString());
         } catch (_) {}
         setSaveSuccess('✓ Content updated and live on website!');
@@ -763,12 +758,6 @@ export default function SuperAdminPage() {
     const updatedAbout = { ...aboutUsForm, teamMembers: updated };
     setAboutUsForm(updatedAbout as any);
     await saveContentUpdate({ aboutUs: updatedAbout });
-  };
-
-  const handleSaveLinkedInUrl = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!linkedInUrl) return;
-    await saveContentUpdate({ blogLinkedInUrl: linkedInUrl });
   };
 
   const handleApplyThemePreset = async (presetTheme: SiteTheme) => {

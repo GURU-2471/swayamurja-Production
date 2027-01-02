@@ -11,9 +11,6 @@ import {
   Quote,
   Award,
   ShieldCheck,
-  Zap,
-  SunMedium,
-  Users,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -37,7 +34,6 @@ import { DEFAULT_DOWNLOADS } from '@/lib/cms-extended-defaults';
 import {
   CEO_DOSSIER,
   EMPANELMENTS,
-  ENGINEERING_STRENGTHS,
 } from '@/lib/about-us-data';
 import { OurStrengthsShowcase } from '@/components/home/OurStrengthsShowcase';
 import { AwardsCarousel } from '@/components/home/AwardsCarousel';

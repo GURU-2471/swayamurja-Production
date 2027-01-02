@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
 import { useContent } from '@/context/ContentContext';
 import { DEFAULT_THEME, SiteTheme } from '@/lib/theme-presets';
-import { Zap, Factory, Building2, ArrowRight, CheckCircle, ShieldCheck, Award } from 'lucide-react';
+import { Zap, Factory, Building2, ArrowRight, ShieldCheck, Award } from 'lucide-react';
 
 /* ─── Real Solar Engineering Showcase (Authentic Photography + Verified EPC Credentials) ─── */
 interface RealSolarShowcaseProps {
