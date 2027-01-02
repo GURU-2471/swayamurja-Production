@@ -38,7 +38,6 @@ import {
   CEO_DOSSIER,
   EMPANELMENTS,
   ENGINEERING_STRENGTHS,
-  AWARDS_TIMELINE,
 } from '@/lib/about-us-data';
 import { OurStrengthsShowcase } from '@/components/home/OurStrengthsShowcase';
 import { AwardsCarousel } from '@/components/home/AwardsCarousel';
@@ -750,45 +749,6 @@ export const AboutUsSection: React.FC = () => {
 
           {/* Interactive Infinite Scrolling Certificate & Trophy Showcase (like ClientsSlider) */}
           <AwardsCarousel />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 tabular-nums">
-            {AWARDS_TIMELINE.map((group) => (
-              <div
-                key={group.year}
-                className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3.5 hover:border-amber-300 transition-colors"
-              >
-                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-900 text-amber-400 text-sm font-bold font-['Outfit']">
-                    <Award className="w-4 h-4" />
-                    {group.year}
-                  </span>
-                  <span className="text-xs font-medium text-slate-400">
-                    {group.items.length}{' '}
-                    {isMr
-                      ? group.items.length > 1
-                        ? 'सन्मान'
-                        : 'सन्मान'
-                      : group.items.length > 1
-                      ? 'Awards'
-                      : 'Award'}
-                  </span>
-                </div>
-
-                <ul className="space-y-3">
-                  {group.items.map((award) => (
-                    <li key={award.title.en} className="space-y-0.5">
-                      <div className="text-sm font-bold text-slate-900 leading-snug">
-                        {isMr ? award.title.mr : award.title.en}
-                      </div>
-                      <div className="text-xs text-slate-500">
-                        {isMr ? award.issuer.mr : award.issuer.en}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* ══════════════════════════════════════════════
