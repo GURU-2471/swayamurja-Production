@@ -95,18 +95,6 @@ export const DEFAULT_PROJECTS: CMSProject[] = [
     image: '/uploads/projects/jhulelal-temple-pune-30kw.jpg',
     highlightEn: 'Community trust rooftop solar providing continuous sustainable green energy for temple premises',
     highlightMr: 'मंदिर परिसर व सामाजिक उपक्रमांसाठी अखंड मोफत स्वच्छ ऊर्जा देणारा ३० किलोवॅट रूफटॉप सौर प्रकल्प'
-  },
-  {
-    id: 'proj-13mw-utility',
-    category: 'completed',
-    titleEn: '13 MW Utility-Scale Ground-Mounted Solar Park',
-    titleMr: '१३ मेगावॅट भव्य युटिलिटी ग्राउंड-माउंटेड सोलर पार्क',
-    capacity: '13 MW (13,000 kW)',
-    locationEn: 'Tasgaon & Jath, Dist Sangli, Maharashtra',
-    locationMr: 'तासगाव व जत, जि. सांगली, महाराष्ट्र',
-    image: '/uploads/projects/13mw-utility-solar.jpg',
-    highlightEn: 'Megawatt-scale ground-mounted solar park delivering clean power directly into MSEDCL 33kV grid',
-    highlightMr: 'महावितरण ३३ केव्ही ग्रीडशी थेट जोडलेला १३ मेगावॅट क्षमतेचा भव्य युटिलिटी ग्राउंड-माउंटेड सोलर पार्क'
   }
 ];
 

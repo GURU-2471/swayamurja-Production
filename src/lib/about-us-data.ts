@@ -41,7 +41,7 @@ export const CEO_DOSSIER = {
     mr: 'संस्थापक, व्यवस्थापकीय संचालक व मुख्य कार्यकारी अधिकारी',
   },
   photo: '/uploads/team/rahul-nalawade.webp',
-  ceoLinkedIn: 'https://www.linkedin.com/in/rahul-nalawade/',
+  ceoLinkedIn: 'https://www.linkedin.com/in/rahul-nalawade-b7628819',
   companyLinkedIn: 'https://www.linkedin.com/company/swayamurja-renewable-energy-pvt-ltd/',
   gratitudeQuote: {
     en: "Guided by our organizational purpose of contributing to the Nation's growth through sustainable and affordable clean energy solutions, every initiative undertaken by us is focused towards building a greener, brighter, and energy-secure future for generations to come.",

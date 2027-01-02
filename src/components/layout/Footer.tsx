@@ -22,12 +22,8 @@ export const Footer: React.FC = () => {
     'T9, A-1001, Brahma Business Park, New Kalyani Nagar, Wadgaon Sheri, Pune, Maharashtra 411014';
 
   const defaultDesc = isMr 
-    ? 'स्वयम्ऊर्जा ही महाराष्ट्रातील अग्रगण्य स्वच्छ ऊर्जा EPC कंपनी असून रूफटॉप, ग्राउंड-माउंटेड सोलर पार्क, पवन आणि बॅटरी स्टोरेज प्रकल्पांमध्ये कार्यरत आहे.'
-    : 'SwayamUrja Renewable Energy Pvt. Ltd. is Maharashtra’s leading clean-tech EPC company delivering residential rooftop solar, ground-mounted solar parks, wind hybrid installations, and battery energy storage.';
-
-  const extraServicesLine = isMr
-    ? 'तसेच ग्रीन हायड्रोजन, ड्रोन व GIS सेवांमधील सर्वसमावेशक उपाय.'
-    : 'Green Hydrogen, Drone & GIS Services.';
+    ? 'स्वयम्ऊर्जा ही महाराष्ट्रातील अग्रगण्य स्वच्छ ऊर्जा EPC कंपनी असून रूफटॉप, ग्राउंड-माउंटेड सोलर पार्क, पवन, बॅटरी स्टोरेज तसेच ग्रीन हायड्रोजन, ड्रोन व GIS सेवांमध्ये कार्यरत आहे.'
+    : 'SwayamUrja Renewable Energy Pvt. Ltd. is Maharashtra’s leading clean-tech EPC company delivering residential rooftop solar, ground-mounted solar parks, wind hybrid installations, battery energy storage, Green Hydrogen, Drone & GIS Services.';
 
   const companyBio = defaultDesc;
 
@@ -68,9 +64,6 @@ export const Footer: React.FC = () => {
             </Link>
             <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
               {companyBio}
-            </p>
-            <p className="text-emerald-400 text-sm font-semibold leading-relaxed max-w-sm">
-              {extraServicesLine}
             </p>
             <div className="pt-2 text-xs text-slate-400 space-y-1">
               <p>PM Surya Ghar Empaneled Vendor | ISO 9001:2015 by TÜV SÜD</p>
